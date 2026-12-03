@@ -2,5 +2,6 @@
 *.swo
 *~
 *.o
+*.sh
 a.out
 core
