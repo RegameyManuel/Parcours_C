@@ -1,7 +1,18 @@
+# Fichiers temporaires Vim
 *.swp
 *.swo
 *~
+
+# Fichiers de compilation
 *.o
-*.sh
+*.a
+*.so
 a.out
 core
+
+# Script personnel de publication
+/git_merge.sh
+
+# Répertoires de compilation
+build/
+bin/
