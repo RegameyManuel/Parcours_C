@@ -87,3 +87,18 @@ Il ne constitue donc pas une reproduction officielle du programme de formation d
 Ce dépôt est également pour moi un espace de reprise, d'expérimentation et d'approfondissement de mes propres connaissances.
 
 Le contenu est amené à évoluer au fil de mes travaux.
+
+
+## Licences
+
+Copyright © 2026 Manuel Regamey.
+
+Ce projet est distribué sous deux licences complémentaires :
+
+- **Contenus pédagogiques :** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).
+- **Codes sources informatiques :** [MIT](LICENSE-MIT).
+
+Le partage, la réutilisation et l'amélioration de ce parcours sont encouragés, dans le respect des licences associées.
+
+Pour plus d'informations, consulter le fichier [LICENSE.md](LICENSE.md).
+
