@@ -1,20 +1,1060 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Projets de synthèse en C — Parcours C</title><style>
-:root{color-scheme:light;--ink:#172a38;--muted:#506372;--line:#dce4e9;--paper:#fff;--bg:#edf2f5;--blue:#17445c}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1rem}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button,select{cursor:pointer}a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d68a24;outline-offset:3px}.hero{background:linear-gradient(115deg,#112f43,#20566d);color:white;padding:2.6rem max(1.25rem,calc((100vw - 1300px)/2));border-bottom:5px solid #56b5bc}.hero .eyebrow{color:#b4dce4}.eyebrow{font-size:.73rem;font-weight:750;letter-spacing:.11em}.hero h1{font-size:clamp(2rem,4vw,3rem);line-height:1.13;margin:.5rem 0}.hero p{margin:.5rem 0;color:#e3edf2}.hero .meta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.3rem}.meta span{font-size:.85rem;border:1px solid #ffffff50;border-radius:5px;padding:.25rem .65rem}.layout{max-width:1340px;margin:auto;padding:1.5rem 1.25rem 3rem;display:grid;grid-template-columns:270px minmax(0,1fr);gap:1.4rem;align-items:start}aside{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;background:white;border:1px solid var(--line);border-radius:10px;padding:1rem}aside h2{font-size:1rem;margin:0 0 .8rem}nav{display:grid;gap:.35rem}nav a{display:flex;align-items:flex-start;gap:.65rem;text-decoration:none;padding:.55rem;border-radius:5px;font-size:.86rem;line-height:1.35;border-left:3px solid var(--accent)}nav a:hover{background:#edf3f6}.navnum{font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}nav small{display:block;color:var(--muted);font-size:.72rem;margin-top:.2rem}.progress-box{margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}.progress-title{display:flex;align-items:baseline;justify-content:space-between;font-size:.9rem}.progress-title strong{font-size:1.4rem;font-variant-numeric:tabular-nums}.track{background:#e2e8ec;height:9px;overflow:hidden;border-radius:10px;margin:.45rem 0}.fill{height:100%;width:0;background:#28784d;transition:width .2s}.subtle{font-size:.78rem;color:var(--muted);margin:.35rem 0}.tools{background:white;border:1px solid var(--line);border-radius:9px;padding:1rem;margin-bottom:1.2rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}.tools input[type=search]{flex:1 1 200px;min-width:0}.tools input,.tools select,.tools button,.backtop{border:1px solid #c5d2da;border-radius:5px;background:white;color:var(--ink);padding:.5rem .7rem;font-size:.87rem}.tools button:hover,.backtop:hover{background:#e8f0f3}.tools .primary{background:var(--blue);color:white;border-color:var(--blue)}.intro{padding:1rem 1.2rem;background:#fff;border:1px solid var(--line);border-radius:9px;margin-bottom:1.2rem}.intro p{margin:.2rem 0}.level{margin-bottom:1.6rem;scroll-margin-top:1rem}.level-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--accent);color:white;padding:1rem 1.2rem;border-radius:8px 8px 0 0}.level-head h2{font-size:1.27rem;margin:.1rem 0;line-height:1.3}.level-head .eyebrow{opacity:.9}.level-count{font-size:.9rem;white-space:nowrap;font-weight:700;border:1px solid #ffffff70;border-radius:5px;padding:.2rem .55rem}.exercise{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-top:0;padding:1.1rem 1.3rem;scroll-margin-top:1rem}.exercise:last-child{border-radius:0 0 8px 8px}.exercise-head{display:flex;justify-content:space-between;gap:.75rem;align-items:flex-start}.exercise h3{display:flex;align-items:baseline;gap:.6rem;font-size:1.08rem;line-height:1.4;margin:0}.exercise-number{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:800;font-size:1.25rem}.done{display:flex;align-items:center;gap:.3rem;white-space:nowrap;color:var(--muted);font-size:.8rem;cursor:pointer}.done input{accent-color:#28784d;width:17px;height:17px;cursor:pointer}.tech{color:var(--accent);font-size:.86rem;margin:.4rem 0 .8rem;font-weight:500}.statement p{margin:.42rem 0}.exercise.is-done{background:#f4faf6}.exercise.is-done .done{color:#28784d;font-weight:650}[hidden]{display:none!important}.empty{padding:1.5rem;background:white;border-radius:8px}.footer{border-top:1px solid var(--line);padding:1rem 0;color:var(--muted);font-size:.82rem;display:flex;justify-content:space-between;gap:1rem;align-items:center}.backtop{text-decoration:none;white-space:nowrap}.visually-hidden{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}noscript{display:block;background:#fff2cb;padding:1rem;margin-bottom:1rem}@media(max-width:850px){.layout{grid-template-columns:1fr;padding:1rem}aside{position:static;max-height:none}nav{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:2rem 1rem}}@media(max-width:480px){nav{grid-template-columns:1fr}.exercise{padding:1rem}.exercise-head{flex-wrap:wrap}.level-head{padding:.8rem}.footer{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fill{transition:none}}@page{size:A4;margin:14mm}@media print{body{background:white;color:black;font-size:10pt;line-height:1.4}.hero{background:white!important;color:#172a38;padding:0 0 8mm;border-bottom:2px solid #17445c}.hero h1{font-size:23pt}.hero p,.hero .eyebrow{color:#344c5b}.meta span{border-color:#aab8bf}.layout{display:block;max-width:none;padding:0}aside,.tools,.done,.level-count,.footer,.empty,noscript{display:none!important}.intro{border:0;padding:5mm 0;margin:0}.level{margin:0 0 5mm;break-before:page}.level:first-of-type{break-before:auto}.level-head{background:white!important;color:var(--accent);border-bottom:2px solid var(--accent);padding:3mm 0;break-after:avoid}.exercise{border:0;border-bottom:1px solid #dce4e9;border-left:2px solid var(--accent);padding:3mm 4mm;break-inside:avoid;background:white!important}.exercise h3{font-size:11pt}.tech{font-size:9pt;margin:1mm 0 2mm}.statement p{margin:1mm 0}.exercise[hidden],.level[hidden]{display:block!important}}
-</style></head><body id="haut"><header class="hero"><div class="eyebrow">PARCOURS C · Projets</div><h1>Projets de synthèse en C</h1><p>Prolongement du cahier d’inspiration AFPA Brest 2004–2005</p><p>Édition 2026 · Énoncés progressifs, sans corrigés</p><div class="meta"><span>5 projets</span><span>5 projets</span><span>C17 · GCC · Linux</span><span>Hors ligne</span></div></header><div class="layout"><aside aria-label="Sommaire et progression"><div class="progress-box"><div class="progress-title"><span>Ma progression</span><strong id="progress-text" aria-live="polite">0 / 5</strong></div><div class="track" role="progressbar" aria-label="Projets terminés" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progress-track"><div class="fill" id="progress-fill"></div></div><p class="subtle" id="storage-info">Suivi enregistré dans ce navigateur.</p></div><h2>Sommaire</h2><nav><a href="#niveau-1" style="--accent:#176b87"><span class="navnum">01</span><span>Mini-moteur de base de données<small>Projet 01 · <span id="nav-count-1">0/1</span></small></span></a><a href="#niveau-2" style="--accent:#28784d"><span class="navnum">02</span><span>Compression de fichiers<small>Projet 02 · <span id="nav-count-2">0/1</span></small></span></a><a href="#niveau-3" style="--accent:#7652a0"><span class="navnum">03</span><span>Interpréteur de langage<small>Projet 03 · <span id="nav-count-3">0/1</span></small></span></a><a href="#niveau-4" style="--accent:#a34f30"><span class="navnum">04</span><span>Architecture des ordinateurs<small>Projet 04 · <span id="nav-count-4">0/1</span></small></span></a><a href="#niveau-5" style="--accent:#394e91"><span class="navnum">05</span><span>Ordonnancement des systèmes<small>Projet 05 · <span id="nav-count-5">0/1</span></small></span></a></nav></aside><main><div class="intro"><p><strong>Objectif :</strong> Mobiliser les acquis des trois volumes à travers cinq applications complètes, en avançant par versions successives.</p><p>Compiler avec les avertissements activés, documenter les interfaces, vérifier les saisies et allocations, tester les cas limites. Les exercices de système utilisent POSIX lorsque nécessaire.</p><p class="subtle">Extensions pédagogiques de 2026, et non sujets originaux de l’AFPA. Les valeurs d’exemple servent de tests, pas de corrigés.</p></div><div class="tools"><label for="search" class="visually-hidden">Rechercher</label><input id="search" type="search" placeholder="Rechercher un exercice ou une notion…"><label for="filter" class="visually-hidden">Filtrer</label><select id="filter"><option value="all">Tous les projets</option><option value="todo">À faire</option><option value="done">Terminés</option></select><button id="resume" type="button" class="primary">Reprendre</button><button type="button" id="print">Imprimer</button><button type="button" id="reset">Réinitialiser</button></div><noscript>Les énoncés restent accessibles, mais le suivi et les filtres nécessitent JavaScript.</noscript><div id="empty" class="empty" hidden>Aucun résultat.</div><section class="level" id="niveau-1" style="--accent:#176b87" data-level-section="1"><header class="level-head"><div><div class="eyebrow">PROJET 01</div><h2>Mini-moteur de base de données</h2></div><span class="level-count" id="level-count-1">0/1</span></header><article class="exercise" id="ex-1" data-ex="1" data-level="1"><div class="exercise-head"><h3><span class="exercise-number">01</span>Mini-moteur de base de données</h3><label class="done"><input type="checkbox" data-id="1" aria-label="Projet 1 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Fichiers binaires, sérialisation, arbres, tables de hachage.</p><div class="statement"><p>Concevoir un moteur local gérant des enregistrements composés d&#x27;un identifiant uint32_t, d&#x27;un nom et d&#x27;une valeur numérique.</p><p>Version 1 : ajouter, lire, modifier, supprimer et rechercher les enregistrements ; conserver les données entre deux exécutions.</p><p>Définir un format de fichier versionné avec tailles et ordre des octets explicites, sans écrire directement les structures C sur disque.</p><p>Version 2 : construire un index par identifiant à l&#x27;aide d&#x27;une table de hachage et un index ordonné par nom à l&#x27;aide d&#x27;un arbre ; mettre à jour les index après toute modification.</p><p>Version 3 : proposer une commande de compactage, contrôler l&#x27;intégrité du fichier et refuser un fichier tronqué ou invalide sans écraser les données originales.</p><p>Mesurer les recherches séquentielles et indexées sur 100, 1 000 et 10 000 enregistrements.</p><p>Livrer le format documenté, les modules, un Makefile, un outil en ligne de commande et des tests de persistance et d&#x27;erreurs. Aucun moteur de base de données existant ne doit être utilisé.</p></div></article></section><section class="level" id="niveau-2" style="--accent:#28784d" data-level-section="2"><header class="level-head"><div><div class="eyebrow">PROJET 02</div><h2>Compression de fichiers</h2></div><span class="level-count" id="level-count-2">0/1</span></header><article class="exercise" id="ex-2" data-ex="2" data-level="2"><div class="exercise-head"><h3><span class="exercise-number">02</span>Logiciel de compression de fichiers</h3><label class="done"><input type="checkbox" data-id="2" aria-label="Projet 2 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Huffman, fichiers binaires, manipulation de bits, CRC.</p><div class="statement"><p>Créer deux commandes permettant de compresser et décompresser un fichier binaire quelconque.</p><p>Version 1 : calculer les fréquences des 256 octets, construire les codes de Huffman et les tester sur une chaîne.</p><p>Version 2 : stocker les codes ou les informations nécessaires à leur reconstruction dans un en-tête documenté, avec taille originale, nombre de bits utiles et contrôle d&#x27;intégrité. Écrire et lire les bits sans supposer que le dernier octet est complet.</p><p>Version 3 : décompresser en validant les longueurs et les métadonnées ; refuser les fichiers invalides et éviter de laisser un résultat partiel présenté comme valide.</p><p>Tester un fichier vide, un fichier répétitif, un fichier contenant les 256 octets et des données aléatoires.</p><p>Vérifier l&#x27;identité octet par octet après aller-retour et mesurer le taux de compression total, en incluant l&#x27;en-tête.</p><p>Livrer les exécutables, la spécification du format, un Makefile et des tests. Aucune bibliothèque de compression existante ne doit effectuer le codage.</p></div></article></section><section class="level" id="niveau-3" style="--accent:#7652a0" data-level-section="3"><header class="level-head"><div><div class="eyebrow">PROJET 03</div><h2>Interpréteur de langage</h2></div><span class="level-count" id="level-count-3">0/1</span></header><article class="exercise" id="ex-3" data-ex="3" data-level="3"><div class="exercise-head"><h3><span class="exercise-number">03</span>Interpréteur d&#x27;un petit langage</h3><label class="done"><input type="checkbox" data-id="3" aria-label="Projet 3 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Analyse lexicale, syntaxe, arbres, dictionnaires.</p><div class="statement"><p>Concevoir un langage pédagogique avec des entiers signés de 64 bits, des identifiants, les affectations, print, les opérations + - * / et les parenthèses.</p><p>Version 1 : définir une grammaire et produire les jetons avec position ligne-colonne.</p><p>Version 2 : construire un arbre syntaxique et évaluer les expressions en respectant les priorités, les signes unaires et les limites des entiers.</p><p>Version 3 : gérer les variables dans une table de symboles, ajouter les comparaisons, if/else et while avec blocs délimités ; prévoir une limite d&#x27;instructions pour les tests. Exemple de programme attendu : x = 3; while (x &gt; 0) { print x; x = x - 1; }. Le programme doit afficher 3, 2, 1. Signaler les variables non définies, erreurs lexicales, erreurs syntaxiques et opérations invalides avec leur position.</p><p>Livrer grammaire, interpréteur en modules, exemples, Makefile et tests ; aucun générateur de parseur ni évaluateur externe.</p></div></article></section><section class="level" id="niveau-4" style="--accent:#a34f30" data-level-section="4"><header class="level-head"><div><div class="eyebrow">PROJET 04</div><h2>Architecture des ordinateurs</h2></div><span class="level-count" id="level-count-4">0/1</span></header><article class="exercise" id="ex-4" data-ex="4" data-level="4"><div class="exercise-head"><h3><span class="exercise-number">04</span>Émulateur d&#x27;un microprocesseur fictif 8 bits</h3><label class="done"><input type="checkbox" data-id="4" aria-label="Projet 4 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Registres, mémoire, jeu d&#x27;instructions, assembleur.</p><div class="statement"><p>Définir une machine virtuelle avec mémoire de 256 octets, quatre registres de huit bits, compteur ordinal, pile bornée et indicateurs zéro et retenue.</p><p>Version 1 : documenter un jeu d&#x27;instructions et son codage binaire couvrant chargement immédiat, lecture et écriture mémoire, addition, soustraction, opérations logiques, sauts et arrêt. Préciser le comportement lors d&#x27;un débordement et d&#x27;une adresse invalide.</p><p>Version 2 : implémenter le cycle lecture-décodage-exécution, le pas à pas et l&#x27;affichage des registres ; ajouter des appels et retours de sous-programmes avec contrôle de la pile.</p><p>Version 3 : écrire un petit assembleur traduisant les mnémoniques et étiquettes vers le code binaire documenté.</p><p>Tester des programmes calculant une somme, parcourant une zone mémoire et exécutant une boucle conditionnelle.</p><p>Prévoir une limite d&#x27;instructions exécutées et des diagnostics pour les opcodes inconnus.</p><p>Livrer manuel du processeur, assembleur, émulateur, programmes exemples et tests. La machine est fictive, sans matériel nécessaire.</p></div></article></section><section class="level" id="niveau-5" style="--accent:#394e91" data-level-section="5"><header class="level-head"><div><div class="eyebrow">PROJET 05</div><h2>Ordonnancement des systèmes</h2></div><span class="level-count" id="level-count-5">0/1</span></header><article class="exercise" id="ex-5" data-ex="5" data-level="5"><div class="exercise-head"><h3><span class="exercise-number">05</span>Simulateur d&#x27;ordonnanceur</h3><label class="done"><input type="checkbox" data-id="5" aria-label="Projet 5 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Files, priorités, événements, simulation discrète.</p><div class="statement"><p>Simuler un processeur unique et des tâches définies par un identifiant, une date d&#x27;arrivée, une durée de calcul et une priorité.</p><p>Version 1 : implémenter FCFS (premier arrivé, premier servi), puis Round Robin avec quantum entier configurable.</p><p>Version 2 : ajouter un ordonnancement par priorité préemptif, avec une règle déterministe pour les égalités ; représenter les états prête, en cours et terminée.</p><p>Version 3 : simuler des tâches périodiques et des échéances, enregistrer les échéances manquées et étudier les effets de la charge. Calculer temps de réponse, attente, durée de séjour, taux d&#x27;utilisation et nombre de changements de tâche à partir d&#x27;une trace chronologique.</p><p>Tester les arrivées simultanées, les intervalles inactifs et les fins de quantum.</p><p>Comparer les politiques sur les mêmes scénarios et expliquer les situations de famine.</p><p>Livrer un simulateur modulaire, un diagramme temporel textuel, un Makefile et des tests. Il s&#x27;agit d&#x27;une simulation, sans threads ni garanties de temps réel matériel.</p></div></article></section><footer class="footer"><span>Parcours C · Prolongement pédagogique · 2026</span><a class="backtop" href="#haut">Retour en haut ↑</a></footer></main></div><script>
-'use strict';
-const KEY='c-brest-2026-projets-v1';
-const checks=[...document.querySelectorAll('input[data-id]')];
-const cards=[...document.querySelectorAll('.exercise')];
-const sections=[...document.querySelectorAll('.level')];
-let done=new Set();
-function storageWarning(){document.getElementById('storage-info').textContent='Stockage local indisponible : suivi valable pour cette ouverture uniquement.';}
-try{const saved=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(saved))done=new Set(saved.filter(n=>Number.isInteger(n)&&checks.some(c=>Number(c.dataset.id)===n)));}catch(e){storageWarning();}
-function save(){try{localStorage.setItem(KEY,JSON.stringify([...done]));}catch(e){storageWarning();}}
-const search=document.getElementById('search'),filter=document.getElementById('filter');
-function normalize(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
-function applyFilter(){const q=normalize(search.value.trim());let count=0;cards.forEach(c=>{const d=done.has(Number(c.dataset.ex));const matches=normalize(c.textContent).includes(q)&&(filter.value==='all'||(filter.value==='done'?d:!d));c.hidden=!matches;if(matches)count++;});sections.forEach(s=>s.hidden=![...s.querySelectorAll('.exercise')].some(c=>!c.hidden));document.getElementById('empty').hidden=count!==0;}
-function update(){checks.forEach(c=>{c.checked=done.has(Number(c.dataset.id));c.closest('article').classList.toggle('is-done',c.checked);});document.getElementById('progress-text').textContent=done.size+' / 5';document.getElementById('progress-fill').style.width=(done.size/5*100)+'%';document.getElementById('progress-track').setAttribute('aria-valuenow',done.size);sections.forEach(s=>{const list=[...s.querySelectorAll('.exercise')];const txt=list.filter(c=>done.has(Number(c.dataset.ex))).length+'/'+list.length;document.getElementById('level-count-'+s.dataset.levelSection).textContent=txt;document.getElementById('nav-count-'+s.dataset.levelSection).textContent=txt;});applyFilter();}
-checks.forEach(c=>c.addEventListener('change',()=>{const id=Number(c.dataset.id);if(c.checked)done.add(id);else done.delete(id);save();update();}));search.addEventListener('input',applyFilter);filter.addEventListener('change',applyFilter);
-document.getElementById('resume').addEventListener('click',()=>{search.value='';filter.value='all';applyFilter();const next=cards.find(c=>!done.has(Number(c.dataset.ex)));if(next){next.scrollIntoView({block:'start'});next.querySelector('input').focus({preventScroll:true});}else alert('Les 5 projets sont terminés !');});
-document.getElementById('reset').addEventListener('click',()=>{if(confirm('Effacer les marques de progression de ce cahier ?')){done.clear();save();update();}});document.getElementById('print').addEventListener('click',()=>window.print());document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{if(document.querySelector(a.getAttribute('href')).hidden){search.value='';filter.value='all';applyFilter();}}));update();
-</script></body></html>
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Projets de synthèse en C — Parcours C</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #172a38;
+        --muted: #506372;
+        --line: #dce4e9;
+        --paper: #fff;
+        --bg: #edf2f5;
+        --blue: #17445c;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 1rem;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.6 system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button,
+      select {
+        cursor: pointer;
+      }
+      a {
+        color: inherit;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #d68a24;
+        outline-offset: 3px;
+      }
+      .hero {
+        background: linear-gradient(115deg, #112f43, #20566d);
+        color: white;
+        padding: 2.6rem max(1.25rem, calc((100vw - 1300px) / 2));
+        border-bottom: 5px solid #56b5bc;
+      }
+      .hero .eyebrow {
+        color: #b4dce4;
+      }
+      .eyebrow {
+        font-size: 0.73rem;
+        font-weight: 750;
+        letter-spacing: 0.11em;
+      }
+      .hero h1 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        line-height: 1.13;
+        margin: 0.5rem 0;
+      }
+      .hero p {
+        margin: 0.5rem 0;
+        color: #e3edf2;
+      }
+      .hero .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: 1.3rem;
+      }
+      .meta span {
+        font-size: 0.85rem;
+        border: 1px solid #ffffff50;
+        border-radius: 5px;
+        padding: 0.25rem 0.65rem;
+      }
+      .layout {
+        max-width: 1340px;
+        margin: auto;
+        padding: 1.5rem 1.25rem 3rem;
+        display: grid;
+        grid-template-columns: 270px minmax(0, 1fr);
+        gap: 1.4rem;
+        align-items: start;
+      }
+      aside {
+        position: sticky;
+        top: 1rem;
+        max-height: calc(100vh - 2rem);
+        overflow: auto;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 1rem;
+      }
+      aside h2 {
+        font-size: 1rem;
+        margin: 0 0 0.8rem;
+      }
+      nav {
+        display: grid;
+        gap: 0.35rem;
+      }
+      nav a {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.65rem;
+        text-decoration: none;
+        padding: 0.55rem;
+        border-radius: 5px;
+        font-size: 0.86rem;
+        line-height: 1.35;
+        border-left: 3px solid var(--accent);
+      }
+      nav a:hover {
+        background: #edf3f6;
+      }
+      .navnum {
+        font-weight: 800;
+        color: var(--accent);
+        font-variant-numeric: tabular-nums;
+      }
+      nav small {
+        display: block;
+        color: var(--muted);
+        font-size: 0.72rem;
+        margin-top: 0.2rem;
+      }
+      .progress-box {
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--line);
+      }
+      .progress-title {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        font-size: 0.9rem;
+      }
+      .progress-title strong {
+        font-size: 1.4rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .track {
+        background: #e2e8ec;
+        height: 9px;
+        overflow: hidden;
+        border-radius: 10px;
+        margin: 0.45rem 0;
+      }
+      .fill {
+        height: 100%;
+        width: 0;
+        background: #28784d;
+        transition: width 0.2s;
+      }
+      .subtle {
+        font-size: 0.78rem;
+        color: var(--muted);
+        margin: 0.35rem 0;
+      }
+      .tools {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 1rem;
+        margin-bottom: 1.2rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        align-items: center;
+      }
+      .tools input[type="search"] {
+        flex: 1 1 200px;
+        min-width: 0;
+      }
+      .tools input,
+      .tools select,
+      .tools button,
+      .backtop {
+        border: 1px solid #c5d2da;
+        border-radius: 5px;
+        background: white;
+        color: var(--ink);
+        padding: 0.5rem 0.7rem;
+        font-size: 0.87rem;
+      }
+      .tools button:hover,
+      .backtop:hover {
+        background: #e8f0f3;
+      }
+      .tools .primary {
+        background: var(--blue);
+        color: white;
+        border-color: var(--blue);
+      }
+      .intro {
+        padding: 1rem 1.2rem;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        margin-bottom: 1.2rem;
+      }
+      .intro p {
+        margin: 0.2rem 0;
+      }
+      .level {
+        margin-bottom: 1.6rem;
+        scroll-margin-top: 1rem;
+      }
+      .level-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        background: var(--accent);
+        color: white;
+        padding: 1rem 1.2rem;
+        border-radius: 8px 8px 0 0;
+      }
+      .level-head h2 {
+        font-size: 1.27rem;
+        margin: 0.1rem 0;
+        line-height: 1.3;
+      }
+      .level-head .eyebrow {
+        opacity: 0.9;
+      }
+      .level-count {
+        font-size: 0.9rem;
+        white-space: nowrap;
+        font-weight: 700;
+        border: 1px solid #ffffff70;
+        border-radius: 5px;
+        padding: 0.2rem 0.55rem;
+      }
+      .exercise {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--accent);
+        border-top: 0;
+        padding: 1.1rem 1.3rem;
+        scroll-margin-top: 1rem;
+      }
+      .exercise:last-child {
+        border-radius: 0 0 8px 8px;
+      }
+      .exercise-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.75rem;
+        align-items: flex-start;
+      }
+      .exercise h3 {
+        display: flex;
+        align-items: baseline;
+        gap: 0.6rem;
+        font-size: 1.08rem;
+        line-height: 1.4;
+        margin: 0;
+      }
+      .exercise-number {
+        font-variant-numeric: tabular-nums;
+        color: var(--accent);
+        font-weight: 800;
+        font-size: 1.25rem;
+      }
+      .done {
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+        white-space: nowrap;
+        color: var(--muted);
+        font-size: 0.8rem;
+        cursor: pointer;
+      }
+      .done input {
+        accent-color: #28784d;
+        width: 17px;
+        height: 17px;
+        cursor: pointer;
+      }
+      .tech {
+        color: var(--accent);
+        font-size: 0.86rem;
+        margin: 0.4rem 0 0.8rem;
+        font-weight: 500;
+      }
+      .statement p {
+        margin: 0.42rem 0;
+      }
+      .exercise.is-done {
+        background: #f4faf6;
+      }
+      .exercise.is-done .done {
+        color: #28784d;
+        font-weight: 650;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .empty {
+        padding: 1.5rem;
+        background: white;
+        border-radius: 8px;
+      }
+      .footer {
+        border-top: 1px solid var(--line);
+        padding: 1rem 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        align-items: center;
+      }
+      .backtop {
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .visually-hidden {
+        position: absolute;
+        clip: rect(0, 0, 0, 0);
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+      noscript {
+        display: block;
+        background: #fff2cb;
+        padding: 1rem;
+        margin-bottom: 1rem;
+      }
+      @media (max-width: 850px) {
+        .layout {
+          grid-template-columns: 1fr;
+          padding: 1rem;
+        }
+        aside {
+          position: static;
+          max-height: none;
+        }
+        nav {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .hero {
+          padding: 2rem 1rem;
+        }
+      }
+      @media (max-width: 480px) {
+        nav {
+          grid-template-columns: 1fr;
+        }
+        .exercise {
+          padding: 1rem;
+        }
+        .exercise-head {
+          flex-wrap: wrap;
+        }
+        .level-head {
+          padding: 0.8rem;
+        }
+        .footer {
+          flex-wrap: wrap;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .fill {
+          transition: none;
+        }
+      }
+      @page {
+        size: A4;
+        margin: 14mm;
+      }
+      @media print {
+        body {
+          background: white;
+          color: black;
+          font-size: 10pt;
+          line-height: 1.4;
+        }
+        .hero {
+          background: white !important;
+          color: #172a38;
+          padding: 0 0 8mm;
+          border-bottom: 2px solid #17445c;
+        }
+        .hero h1 {
+          font-size: 23pt;
+        }
+        .hero p,
+        .hero .eyebrow {
+          color: #344c5b;
+        }
+        .meta span {
+          border-color: #aab8bf;
+        }
+        .layout {
+          display: block;
+          max-width: none;
+          padding: 0;
+        }
+        aside,
+        .tools,
+        .done,
+        .level-count,
+        .footer,
+        .empty,
+        noscript {
+          display: none !important;
+        }
+        .intro {
+          border: 0;
+          padding: 5mm 0;
+          margin: 0;
+        }
+        .level {
+          margin: 0 0 5mm;
+          break-before: page;
+        }
+        .level:first-of-type {
+          break-before: auto;
+        }
+        .level-head {
+          background: white !important;
+          color: var(--accent);
+          border-bottom: 2px solid var(--accent);
+          padding: 3mm 0;
+          break-after: avoid;
+        }
+        .exercise {
+          border: 0;
+          border-bottom: 1px solid #dce4e9;
+          border-left: 2px solid var(--accent);
+          padding: 3mm 4mm;
+          break-inside: avoid;
+          background: white !important;
+        }
+        .exercise h3 {
+          font-size: 11pt;
+        }
+        .tech {
+          font-size: 9pt;
+          margin: 1mm 0 2mm;
+        }
+        .statement p {
+          margin: 1mm 0;
+        }
+        .exercise[hidden],
+        .level[hidden] {
+          display: block !important;
+        }
+      }
+    </style>
+  </head>
+  <body id="haut">
+    <header class="hero">
+      <div class="eyebrow">PARCOURS C · Projets</div>
+      <h1>Projets de synthèse en C</h1>
+      <p>Prolongement du cahier d’inspiration AFPA Brest 2004–2005</p>
+      <p>Édition 2026 · Énoncés progressifs, sans corrigés</p>
+      <div class="meta">
+        <span>5 projets</span><span>5 projets</span
+        ><span>C17 · GCC · Linux</span><span>Hors ligne</span>
+      </div>
+    </header>
+    <div class="layout">
+      <aside aria-label="Sommaire et progression">
+        <div class="progress-box">
+          <div class="progress-title">
+            <span>Ma progression</span
+            ><strong id="progress-text" aria-live="polite">0 / 5</strong>
+          </div>
+          <div
+            class="track"
+            role="progressbar"
+            aria-label="Projets terminés"
+            aria-valuemin="0"
+            aria-valuemax="5"
+            aria-valuenow="0"
+            id="progress-track"
+          >
+            <div class="fill" id="progress-fill"></div>
+          </div>
+          <p class="subtle" id="storage-info">
+            Suivi enregistré dans ce navigateur.
+          </p>
+        </div>
+        <h2>Sommaire</h2>
+        <nav>
+          <a href="#niveau-1" style="--accent: #176b87"
+            ><span class="navnum">01</span
+            ><span
+              >Mini-moteur de base de données<small
+                >Projet 01 · <span id="nav-count-1">0/1</span></small
+              ></span
+            ></a
+          ><a href="#niveau-2" style="--accent: #28784d"
+            ><span class="navnum">02</span
+            ><span
+              >Compression de fichiers<small
+                >Projet 02 · <span id="nav-count-2">0/1</span></small
+              ></span
+            ></a
+          ><a href="#niveau-3" style="--accent: #7652a0"
+            ><span class="navnum">03</span
+            ><span
+              >Interpréteur de langage<small
+                >Projet 03 · <span id="nav-count-3">0/1</span></small
+              ></span
+            ></a
+          ><a href="#niveau-4" style="--accent: #a34f30"
+            ><span class="navnum">04</span
+            ><span
+              >Architecture des ordinateurs<small
+                >Projet 04 · <span id="nav-count-4">0/1</span></small
+              ></span
+            ></a
+          ><a href="#niveau-5" style="--accent: #394e91"
+            ><span class="navnum">05</span
+            ><span
+              >Ordonnancement des systèmes<small
+                >Projet 05 · <span id="nav-count-5">0/1</span></small
+              ></span
+            ></a
+          >
+        </nav>
+      </aside>
+      <main>
+        <div class="intro">
+          <p>
+            <strong>Objectif :</strong> Mobiliser les acquis des trois volumes à
+            travers cinq applications complètes, en avançant par versions
+            successives.
+          </p>
+          <p>
+            Compiler avec les avertissements activés, documenter les interfaces,
+            vérifier les saisies et allocations, tester les cas limites. Les
+            exercices de système utilisent POSIX lorsque nécessaire.
+          </p>
+          <p class="subtle">
+            Extensions pédagogiques de 2026, et non sujets originaux de l’AFPA.
+            Les valeurs d’exemple servent de tests, pas de corrigés.
+          </p>
+        </div>
+        <div class="tools">
+          <label for="search" class="visually-hidden">Rechercher</label
+          ><input
+            id="search"
+            type="search"
+            placeholder="Rechercher un exercice ou une notion…"
+          /><label for="filter" class="visually-hidden">Filtrer</label
+          ><select id="filter">
+            <option value="all">Tous les projets</option>
+            <option value="todo">À faire</option>
+            <option value="done">Terminés</option></select
+          ><button id="resume" type="button" class="primary">Reprendre</button
+          ><button type="button" id="print">Imprimer</button
+          ><button type="button" id="reset">Réinitialiser</button>
+        </div>
+        <noscript
+          >Les énoncés restent accessibles, mais le suivi et les filtres
+          nécessitent JavaScript.</noscript
+        >
+        <div id="empty" class="empty" hidden>Aucun résultat.</div>
+        <section
+          class="level"
+          id="niveau-1"
+          style="--accent: #176b87"
+          data-level-section="1"
+        >
+          <header class="level-head">
+            <div>
+              <div class="eyebrow">PROJET 01</div>
+              <h2>Mini-moteur de base de données</h2>
+            </div>
+            <span class="level-count" id="level-count-1">0/1</span>
+          </header>
+          <article class="exercise" id="ex-1" data-ex="1" data-level="1">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">01</span>Mini-moteur de base de
+                données
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="1"
+                  aria-label="Projet 1 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Fichiers binaires, sérialisation,
+              arbres, tables de hachage.
+            </p>
+            <div class="statement">
+              <p>
+                Concevoir un moteur local gérant des enregistrements composés
+                d&#x27;un identifiant uint32_t, d&#x27;un nom et d&#x27;une
+                valeur numérique.
+              </p>
+              <p>
+                Version 1 : ajouter, lire, modifier, supprimer et rechercher les
+                enregistrements ; conserver les données entre deux exécutions.
+              </p>
+              <p>
+                Définir un format de fichier versionné avec tailles et ordre des
+                octets explicites, sans écrire directement les structures C sur
+                disque.
+              </p>
+              <p>
+                Version 2 : construire un index par identifiant à l&#x27;aide
+                d&#x27;une table de hachage et un index ordonné par nom à
+                l&#x27;aide d&#x27;un arbre ; mettre à jour les index après
+                toute modification.
+              </p>
+              <p>
+                Version 3 : proposer une commande de compactage, contrôler
+                l&#x27;intégrité du fichier et refuser un fichier tronqué ou
+                invalide sans écraser les données originales.
+              </p>
+              <p>
+                Mesurer les recherches séquentielles et indexées sur 100, 1 000
+                et 10 000 enregistrements.
+              </p>
+              <p>
+                Livrer le format documenté, les modules, un Makefile, un outil
+                en ligne de commande et des tests de persistance et
+                d&#x27;erreurs. Aucun moteur de base de données existant ne doit
+                être utilisé.
+              </p>
+            </div>
+          </article>
+        </section>
+        <section
+          class="level"
+          id="niveau-2"
+          style="--accent: #28784d"
+          data-level-section="2"
+        >
+          <header class="level-head">
+            <div>
+              <div class="eyebrow">PROJET 02</div>
+              <h2>Compression de fichiers</h2>
+            </div>
+            <span class="level-count" id="level-count-2">0/1</span>
+          </header>
+          <article class="exercise" id="ex-2" data-ex="2" data-level="2">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">02</span>Logiciel de compression
+                de fichiers
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="2"
+                  aria-label="Projet 2 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Huffman, fichiers binaires,
+              manipulation de bits, CRC.
+            </p>
+            <div class="statement">
+              <p>
+                Créer deux commandes permettant de compresser et décompresser un
+                fichier binaire quelconque.
+              </p>
+              <p>
+                Version 1 : calculer les fréquences des 256 octets, construire
+                les codes de Huffman et les tester sur une chaîne.
+              </p>
+              <p>
+                Version 2 : stocker les codes ou les informations nécessaires à
+                leur reconstruction dans un en-tête documenté, avec taille
+                originale, nombre de bits utiles et contrôle d&#x27;intégrité.
+                Écrire et lire les bits sans supposer que le dernier octet est
+                complet.
+              </p>
+              <p>
+                Version 3 : décompresser en validant les longueurs et les
+                métadonnées ; refuser les fichiers invalides et éviter de
+                laisser un résultat partiel présenté comme valide.
+              </p>
+              <p>
+                Tester un fichier vide, un fichier répétitif, un fichier
+                contenant les 256 octets et des données aléatoires.
+              </p>
+              <p>
+                Vérifier l&#x27;identité octet par octet après aller-retour et
+                mesurer le taux de compression total, en incluant
+                l&#x27;en-tête.
+              </p>
+              <p>
+                Livrer les exécutables, la spécification du format, un Makefile
+                et des tests. Aucune bibliothèque de compression existante ne
+                doit effectuer le codage.
+              </p>
+            </div>
+          </article>
+        </section>
+        <section
+          class="level"
+          id="niveau-3"
+          style="--accent: #7652a0"
+          data-level-section="3"
+        >
+          <header class="level-head">
+            <div>
+              <div class="eyebrow">PROJET 03</div>
+              <h2>Interpréteur de langage</h2>
+            </div>
+            <span class="level-count" id="level-count-3">0/1</span>
+          </header>
+          <article class="exercise" id="ex-3" data-ex="3" data-level="3">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">03</span>Interpréteur d&#x27;un
+                petit langage
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="3"
+                  aria-label="Projet 3 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Analyse lexicale, syntaxe, arbres,
+              dictionnaires.
+            </p>
+            <div class="statement">
+              <p>
+                Concevoir un langage pédagogique avec des entiers signés de 64
+                bits, des identifiants, les affectations, print, les opérations
+                + - * / et les parenthèses.
+              </p>
+              <p>
+                Version 1 : définir une grammaire et produire les jetons avec
+                position ligne-colonne.
+              </p>
+              <p>
+                Version 2 : construire un arbre syntaxique et évaluer les
+                expressions en respectant les priorités, les signes unaires et
+                les limites des entiers.
+              </p>
+              <p>
+                Version 3 : gérer les variables dans une table de symboles,
+                ajouter les comparaisons, if/else et while avec blocs délimités
+                ; prévoir une limite d&#x27;instructions pour les tests. Exemple
+                de programme attendu : x = 3; while (x &gt; 0) { print x; x = x
+                - 1; }. Le programme doit afficher 3, 2, 1. Signaler les
+                variables non définies, erreurs lexicales, erreurs syntaxiques
+                et opérations invalides avec leur position.
+              </p>
+              <p>
+                Livrer grammaire, interpréteur en modules, exemples, Makefile et
+                tests ; aucun générateur de parseur ni évaluateur externe.
+              </p>
+            </div>
+          </article>
+        </section>
+        <section
+          class="level"
+          id="niveau-4"
+          style="--accent: #a34f30"
+          data-level-section="4"
+        >
+          <header class="level-head">
+            <div>
+              <div class="eyebrow">PROJET 04</div>
+              <h2>Architecture des ordinateurs</h2>
+            </div>
+            <span class="level-count" id="level-count-4">0/1</span>
+          </header>
+          <article class="exercise" id="ex-4" data-ex="4" data-level="4">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">04</span>Émulateur d&#x27;un
+                microprocesseur fictif 8 bits
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="4"
+                  aria-label="Projet 4 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Registres, mémoire, jeu
+              d&#x27;instructions, assembleur.
+            </p>
+            <div class="statement">
+              <p>
+                Définir une machine virtuelle avec mémoire de 256 octets, quatre
+                registres de huit bits, compteur ordinal, pile bornée et
+                indicateurs zéro et retenue.
+              </p>
+              <p>
+                Version 1 : documenter un jeu d&#x27;instructions et son codage
+                binaire couvrant chargement immédiat, lecture et écriture
+                mémoire, addition, soustraction, opérations logiques, sauts et
+                arrêt. Préciser le comportement lors d&#x27;un débordement et
+                d&#x27;une adresse invalide.
+              </p>
+              <p>
+                Version 2 : implémenter le cycle lecture-décodage-exécution, le
+                pas à pas et l&#x27;affichage des registres ; ajouter des appels
+                et retours de sous-programmes avec contrôle de la pile.
+              </p>
+              <p>
+                Version 3 : écrire un petit assembleur traduisant les
+                mnémoniques et étiquettes vers le code binaire documenté.
+              </p>
+              <p>
+                Tester des programmes calculant une somme, parcourant une zone
+                mémoire et exécutant une boucle conditionnelle.
+              </p>
+              <p>
+                Prévoir une limite d&#x27;instructions exécutées et des
+                diagnostics pour les opcodes inconnus.
+              </p>
+              <p>
+                Livrer manuel du processeur, assembleur, émulateur, programmes
+                exemples et tests. La machine est fictive, sans matériel
+                nécessaire.
+              </p>
+            </div>
+          </article>
+        </section>
+        <section
+          class="level"
+          id="niveau-5"
+          style="--accent: #394e91"
+          data-level-section="5"
+        >
+          <header class="level-head">
+            <div>
+              <div class="eyebrow">PROJET 05</div>
+              <h2>Ordonnancement des systèmes</h2>
+            </div>
+            <span class="level-count" id="level-count-5">0/1</span>
+          </header>
+          <article class="exercise" id="ex-5" data-ex="5" data-level="5">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">05</span>Simulateur
+                d&#x27;ordonnanceur
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="5"
+                  aria-label="Projet 5 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Files, priorités, événements,
+              simulation discrète.
+            </p>
+            <div class="statement">
+              <p>
+                Simuler un processeur unique et des tâches définies par un
+                identifiant, une date d&#x27;arrivée, une durée de calcul et une
+                priorité.
+              </p>
+              <p>
+                Version 1 : implémenter FCFS (premier arrivé, premier servi),
+                puis Round Robin avec quantum entier configurable.
+              </p>
+              <p>
+                Version 2 : ajouter un ordonnancement par priorité préemptif,
+                avec une règle déterministe pour les égalités ; représenter les
+                états prête, en cours et terminée.
+              </p>
+              <p>
+                Version 3 : simuler des tâches périodiques et des échéances,
+                enregistrer les échéances manquées et étudier les effets de la
+                charge. Calculer temps de réponse, attente, durée de séjour,
+                taux d&#x27;utilisation et nombre de changements de tâche à
+                partir d&#x27;une trace chronologique.
+              </p>
+              <p>
+                Tester les arrivées simultanées, les intervalles inactifs et les
+                fins de quantum.
+              </p>
+              <p>
+                Comparer les politiques sur les mêmes scénarios et expliquer les
+                situations de famine.
+              </p>
+              <p>
+                Livrer un simulateur modulaire, un diagramme temporel textuel,
+                un Makefile et des tests. Il s&#x27;agit d&#x27;une simulation,
+                sans threads ni garanties de temps réel matériel.
+              </p>
+            </div>
+          </article>
+        </section>
+        <footer class="footer">
+          <span>Parcours C · Prolongement pédagogique · 2026</span
+          ><a class="backtop" href="#haut">Retour en haut ↑</a>
+        </footer>
+      </main>
+    </div>
+    <script>
+      "use strict";
+      const KEY = "c-brest-2026-projets-v1";
+      const checks = [...document.querySelectorAll("input[data-id]")];
+      const cards = [...document.querySelectorAll(".exercise")];
+      const sections = [...document.querySelectorAll(".level")];
+      let done = new Set();
+      function storageWarning() {
+        document.getElementById("storage-info").textContent =
+          "Stockage local indisponible : suivi valable pour cette ouverture uniquement.";
+      }
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY) || "[]");
+        if (Array.isArray(saved))
+          done = new Set(
+            saved.filter(
+              (n) =>
+                Number.isInteger(n) &&
+                checks.some((c) => Number(c.dataset.id) === n),
+            ),
+          );
+      } catch (e) {
+        storageWarning();
+      }
+      function save() {
+        try {
+          localStorage.setItem(KEY, JSON.stringify([...done]));
+        } catch (e) {
+          storageWarning();
+        }
+      }
+      const search = document.getElementById("search"),
+        filter = document.getElementById("filter");
+      function normalize(t) {
+        return t
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+      }
+      function applyFilter() {
+        const q = normalize(search.value.trim());
+        let count = 0;
+        cards.forEach((c) => {
+          const d = done.has(Number(c.dataset.ex));
+          const matches =
+            normalize(c.textContent).includes(q) &&
+            (filter.value === "all" || (filter.value === "done" ? d : !d));
+          c.hidden = !matches;
+          if (matches) count++;
+        });
+        sections.forEach(
+          (s) =>
+            (s.hidden = ![...s.querySelectorAll(".exercise")].some(
+              (c) => !c.hidden,
+            )),
+        );
+        document.getElementById("empty").hidden = count !== 0;
+      }
+      function update() {
+        checks.forEach((c) => {
+          c.checked = done.has(Number(c.dataset.id));
+          c.closest("article").classList.toggle("is-done", c.checked);
+        });
+        document.getElementById("progress-text").textContent =
+          done.size + " / 5";
+        document.getElementById("progress-fill").style.width =
+          (done.size / 5) * 100 + "%";
+        document
+          .getElementById("progress-track")
+          .setAttribute("aria-valuenow", done.size);
+        sections.forEach((s) => {
+          const list = [...s.querySelectorAll(".exercise")];
+          const txt =
+            list.filter((c) => done.has(Number(c.dataset.ex))).length +
+            "/" +
+            list.length;
+          document.getElementById(
+            "level-count-" + s.dataset.levelSection,
+          ).textContent = txt;
+          document.getElementById(
+            "nav-count-" + s.dataset.levelSection,
+          ).textContent = txt;
+        });
+        applyFilter();
+      }
+      checks.forEach((c) =>
+        c.addEventListener("change", () => {
+          const id = Number(c.dataset.id);
+          if (c.checked) done.add(id);
+          else done.delete(id);
+          save();
+          update();
+        }),
+      );
+      search.addEventListener("input", applyFilter);
+      filter.addEventListener("change", applyFilter);
+      document.getElementById("resume").addEventListener("click", () => {
+        search.value = "";
+        filter.value = "all";
+        applyFilter();
+        const next = cards.find((c) => !done.has(Number(c.dataset.ex)));
+        if (next) {
+          next.scrollIntoView({ block: "start" });
+          next.querySelector("input").focus({ preventScroll: true });
+        } else alert("Les 5 projets sont terminés !");
+      });
+      document.getElementById("reset").addEventListener("click", () => {
+        if (confirm("Effacer les marques de progression de ce cahier ?")) {
+          done.clear();
+          save();
+          update();
+        }
+      });
+      document
+        .getElementById("print")
+        .addEventListener("click", () => window.print());
+      document.querySelectorAll("nav a").forEach((a) =>
+        a.addEventListener("click", () => {
+          if (document.querySelector(a.getAttribute("href")).hidden) {
+            search.value = "";
+            filter.value = "all";
+            applyFilter();
+          }
+        }),
+      );
+      update();
+    </script>
+  </body>
+</html>

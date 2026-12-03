@@ -1,20 +1,2651 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Informatique fondamentale et algorithmique — Parcours C</title><style>
-:root{color-scheme:light;--ink:#172a38;--muted:#506372;--line:#dce4e9;--paper:#fff;--bg:#edf2f5;--blue:#17445c}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1rem}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button,select{cursor:pointer}a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d68a24;outline-offset:3px}.hero{background:linear-gradient(115deg,#112f43,#20566d);color:white;padding:2.6rem max(1.25rem,calc((100vw - 1300px)/2));border-bottom:5px solid #56b5bc}.hero .eyebrow{color:#b4dce4}.eyebrow{font-size:.73rem;font-weight:750;letter-spacing:.11em}.hero h1{font-size:clamp(2rem,4vw,3rem);line-height:1.13;margin:.5rem 0}.hero p{margin:.5rem 0;color:#e3edf2}.hero .meta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.3rem}.meta span{font-size:.85rem;border:1px solid #ffffff50;border-radius:5px;padding:.25rem .65rem}.layout{max-width:1340px;margin:auto;padding:1.5rem 1.25rem 3rem;display:grid;grid-template-columns:270px minmax(0,1fr);gap:1.4rem;align-items:start}aside{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;background:white;border:1px solid var(--line);border-radius:10px;padding:1rem}aside h2{font-size:1rem;margin:0 0 .8rem}nav{display:grid;gap:.35rem}nav a{display:flex;align-items:flex-start;gap:.65rem;text-decoration:none;padding:.55rem;border-radius:5px;font-size:.86rem;line-height:1.35;border-left:3px solid var(--accent)}nav a:hover{background:#edf3f6}.navnum{font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}nav small{display:block;color:var(--muted);font-size:.72rem;margin-top:.2rem}.progress-box{margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}.progress-title{display:flex;align-items:baseline;justify-content:space-between;font-size:.9rem}.progress-title strong{font-size:1.4rem;font-variant-numeric:tabular-nums}.track{background:#e2e8ec;height:9px;overflow:hidden;border-radius:10px;margin:.45rem 0}.fill{height:100%;width:0;background:#28784d;transition:width .2s}.subtle{font-size:.78rem;color:var(--muted);margin:.35rem 0}.tools{background:white;border:1px solid var(--line);border-radius:9px;padding:1rem;margin-bottom:1.2rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}.tools input[type=search]{flex:1 1 200px;min-width:0}.tools input,.tools select,.tools button,.backtop{border:1px solid #c5d2da;border-radius:5px;background:white;color:var(--ink);padding:.5rem .7rem;font-size:.87rem}.tools button:hover,.backtop:hover{background:#e8f0f3}.tools .primary{background:var(--blue);color:white;border-color:var(--blue)}.intro{padding:1rem 1.2rem;background:#fff;border:1px solid var(--line);border-radius:9px;margin-bottom:1.2rem}.intro p{margin:.2rem 0}.level{margin-bottom:1.6rem;scroll-margin-top:1rem}.level-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--accent);color:white;padding:1rem 1.2rem;border-radius:8px 8px 0 0}.level-head h2{font-size:1.27rem;margin:.1rem 0;line-height:1.3}.level-head .eyebrow{opacity:.9}.level-count{font-size:.9rem;white-space:nowrap;font-weight:700;border:1px solid #ffffff70;border-radius:5px;padding:.2rem .55rem}.exercise{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-top:0;padding:1.1rem 1.3rem;scroll-margin-top:1rem}.exercise:last-child{border-radius:0 0 8px 8px}.exercise-head{display:flex;justify-content:space-between;gap:.75rem;align-items:flex-start}.exercise h3{display:flex;align-items:baseline;gap:.6rem;font-size:1.08rem;line-height:1.4;margin:0}.exercise-number{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:800;font-size:1.25rem}.done{display:flex;align-items:center;gap:.3rem;white-space:nowrap;color:var(--muted);font-size:.8rem;cursor:pointer}.done input{accent-color:#28784d;width:17px;height:17px;cursor:pointer}.tech{color:var(--accent);font-size:.86rem;margin:.4rem 0 .8rem;font-weight:500}.statement p{margin:.42rem 0}.exercise.is-done{background:#f4faf6}.exercise.is-done .done{color:#28784d;font-weight:650}[hidden]{display:none!important}.empty{padding:1.5rem;background:white;border-radius:8px}.footer{border-top:1px solid var(--line);padding:1rem 0;color:var(--muted);font-size:.82rem;display:flex;justify-content:space-between;gap:1rem;align-items:center}.backtop{text-decoration:none;white-space:nowrap}.visually-hidden{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}noscript{display:block;background:#fff2cb;padding:1rem;margin-bottom:1rem}@media(max-width:850px){.layout{grid-template-columns:1fr;padding:1rem}aside{position:static;max-height:none}nav{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:2rem 1rem}}@media(max-width:480px){nav{grid-template-columns:1fr}.exercise{padding:1rem}.exercise-head{flex-wrap:wrap}.level-head{padding:.8rem}.footer{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fill{transition:none}}@page{size:A4;margin:14mm}@media print{body{background:white;color:black;font-size:10pt;line-height:1.4}.hero{background:white!important;color:#172a38;padding:0 0 8mm;border-bottom:2px solid #17445c}.hero h1{font-size:23pt}.hero p,.hero .eyebrow{color:#344c5b}.meta span{border-color:#aab8bf}.layout{display:block;max-width:none;padding:0}aside,.tools,.done,.level-count,.footer,.empty,noscript{display:none!important}.intro{border:0;padding:5mm 0;margin:0}.level{margin:0 0 5mm;break-before:page}.level:first-of-type{break-before:auto}.level-head{background:white!important;color:var(--accent);border-bottom:2px solid var(--accent);padding:3mm 0;break-after:avoid}.exercise{border:0;border-bottom:1px solid #dce4e9;border-left:2px solid var(--accent);padding:3mm 4mm;break-inside:avoid;background:white!important}.exercise h3{font-size:11pt}.tech{font-size:9pt;margin:1mm 0 2mm}.statement p{margin:1mm 0}.exercise[hidden],.level[hidden]{display:block!important}}
-</style></head><body id="haut"><header class="hero"><div class="eyebrow">PARCOURS C · Volume III</div><h1>Informatique fondamentale et algorithmique</h1><p>Prolongement du cahier d’inspiration AFPA Brest 2004–2005</p><p>Édition 2026 · Énoncés progressifs, sans corrigés</p><div class="meta"><span>59 exercices</span><span>6 chapitres</span><span>C17 · GCC · Linux</span><span>Hors ligne</span></div></header><div class="layout"><aside aria-label="Sommaire et progression"><div class="progress-box"><div class="progress-title"><span>Ma progression</span><strong id="progress-text" aria-live="polite">0 / 59</strong></div><div class="track" role="progressbar" aria-label="Exercices terminés" aria-valuemin="0" aria-valuemax="59" aria-valuenow="0" id="progress-track"><div class="fill" id="progress-fill"></div></div><p class="subtle" id="storage-info">Suivi enregistré dans ce navigateur.</p></div><h2>Sommaire</h2><nav><a href="#niveau-13" style="--accent:#176b87"><span class="navnum">13</span><span>Complexité algorithmique<small>Ex. 80–88 · <span id="nav-count-13">0/9</span></small></span></a><a href="#niveau-14" style="--accent:#28784d"><span class="navnum">14</span><span>Structures de données linéaires<small>Ex. 89–98 · <span id="nav-count-14">0/10</span></small></span></a><a href="#niveau-15" style="--accent:#7652a0"><span class="navnum">15</span><span>Arbres et structures hiérarchiques<small>Ex. 99–109 · <span id="nav-count-15">0/11</span></small></span></a><a href="#niveau-16" style="--accent:#226e78"><span class="navnum">16</span><span>Tables de hachage<small>Ex. 110–115 · <span id="nav-count-16">0/6</span></small></span></a><a href="#niveau-17" style="--accent:#394e91"><span class="navnum">17</span><span>Théorie des graphes<small>Ex. 116–126 · <span id="nav-count-17">0/11</span></small></span></a><a href="#niveau-18" style="--accent:#a13f62"><span class="navnum">18</span><span>Algorithmique avancée<small>Ex. 127–138 · <span id="nav-count-18">0/12</span></small></span></a></nav></aside><main><div class="intro"><p><strong>Objectif :</strong> Construire les structures de données et les algorithmes fondamentaux, puis raisonner sur leur correction, leur complexité et leurs performances.</p><p>Compiler avec les avertissements activés, documenter les interfaces, vérifier les saisies et allocations, tester les cas limites. Les exercices de système utilisent POSIX lorsque nécessaire.</p><p class="subtle">Extensions pédagogiques de 2026, et non sujets originaux de l’AFPA. Les valeurs d’exemple servent de tests, pas de corrigés.</p></div><div class="tools"><label for="search" class="visually-hidden">Rechercher</label><input id="search" type="search" placeholder="Rechercher un exercice ou une notion…"><label for="filter" class="visually-hidden">Filtrer</label><select id="filter"><option value="all">Tous les exercices</option><option value="todo">À faire</option><option value="done">Terminés</option></select><button id="resume" type="button" class="primary">Reprendre</button><button type="button" id="print">Imprimer</button><button type="button" id="reset">Réinitialiser</button></div><noscript>Les énoncés restent accessibles, mais le suivi et les filtres nécessitent JavaScript.</noscript><div id="empty" class="empty" hidden>Aucun résultat.</div><section class="level" id="niveau-13" style="--accent:#176b87" data-level-section="13"><header class="level-head"><div><div class="eyebrow">CHAPITRE 13 · EX. 80–88</div><h2>Complexité algorithmique</h2></div><span class="level-count" id="level-count-13">0/9</span></header><article class="exercise" id="ex-80" data-ex="80" data-level="13"><div class="exercise-head"><h3><span class="exercise-number">80</span>Recherche séquentielle</h3><label class="done"><input type="checkbox" data-id="80" aria-label="Exercice 80 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Tableaux, comptage des opérations.</p><div class="statement"><p>Écrire une fonction recherchant une valeur dans un tableau non trié. Retourner sa première position ou signaler son absence. Compter les comparaisons et tester les recherches en début, milieu, fin et hors tableau. Déterminer le coût dans les meilleurs et pires cas en fonction de n.</p></div></article><article class="exercise" id="ex-81" data-ex="81" data-level="13"><div class="exercise-head"><h3><span class="exercise-number">81</span>Recherche dichotomique</h3><label class="done"><input type="checkbox" data-id="81" aria-label="Exercice 81 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Tableaux triés, logarithmes, itération.</p><div class="statement"><p>Écrire une recherche dichotomique itérative, puis récursive, sur des entiers triés. En présence de doublons, retourner la première occurrence.</p><p>Traiter les tableaux vides et les valeurs absentes.</p><p>Comparer les nombres de comparaisons avec la recherche séquentielle pour des tailles croissantes. Préciser le prérequis de tri.</p></div></article><article class="exercise" id="ex-82" data-ex="82" data-level="13"><div class="exercise-head"><h3><span class="exercise-number">82</span>Tri par sélection</h3><label class="done"><input type="checkbox" data-id="82" aria-label="Exercice 82 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Tableaux, permutations, complexité.</p><div class="statement"><p>Implémenter le tri par sélection dans les deux sens. Compter les comparaisons et les échanges pour des tableaux aléatoires, croissants et décroissants.</p><p>Vérifier la conservation de tous les éléments. Établir le nombre de comparaisons dans le cas général et examiner la stabilité du tri à l&#x27;aide de couples clé-identifiant.</p></div></article><article class="exercise" id="ex-83" data-ex="83" data-level="13"><div class="exercise-head"><h3><span class="exercise-number">83</span>Tri par insertion</h3><label class="done"><input type="checkbox" data-id="83" aria-label="Exercice 83 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Tableaux, décalages, stabilité.</p><div class="statement"><p>Implémenter un tri par insertion stable. Comptabiliser comparaisons et déplacements.</p><p>Tester des tableaux presque triés et des tableaux inversés.</p><p>Comparer avec le tri par sélection et expliquer le coût des meilleurs et pires cas.</p><p>Vérifier la stabilité avec des clés égales portant des identifiants distincts.</p></div></article><article class="exercise" id="ex-84" data-ex="84" data-level="13"><div class="exercise-head"><h3><span class="exercise-number">84</span>Tri fusion</h3><label class="done"><input type="checkbox" data-id="84" aria-label="Exercice 84 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Récursivité, diviser pour régner.</p><div class="statement"><p>Implémenter un tri fusion stable sur un tableau d&#x27;entiers puis de structures. Allouer un espace de travail réutilisable, contrôler l&#x27;échec d&#x27;allocation et traiter les tailles impaires.</p><p>Mesurer les comparaisons et la mémoire auxiliaire. Justifier la complexité temporelle en analysant les étapes de division et de fusion.</p></div></article><article class="exercise" id="ex-85" data-ex="85" data-level="13"><div class="exercise-head"><h3><span class="exercise-number">85</span>Tri rapide</h3><label class="done"><input type="checkbox" data-id="85" aria-label="Exercice 85 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Partitionnement, récursivité.</p><div class="statement"><p>Implémenter un tri rapide en place.</p><p>Tester au moins deux stratégies de choix du pivot et des données comprenant de nombreux doublons.</p><p>Contrôler que chaque appel réduit effectivement le problème.</p><p>Mesurer comparaisons, échanges et profondeur maximale des appels pour des données triées, inversées et aléatoires.</p><p>Comparer les cas moyens et défavorables.</p></div></article><article class="exercise" id="ex-86" data-ex="86" data-level="13"><div class="exercise-head"><h3><span class="exercise-number">86</span>Tri par comptage</h3><label class="done"><input type="checkbox" data-id="86" aria-label="Exercice 86 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Entiers bornés, fréquences.</p><div class="statement"><p>Trier des entiers appartenant à un intervalle connu, incluant des valeurs négatives. Construire les fréquences et produire une version stable capable de trier des enregistrements par leur clé entière.</p><p>Mesurer le coût en fonction du nombre d&#x27;éléments et de l&#x27;étendue des valeurs. Refuser les intervalles nécessitant une allocation déraisonnable.</p></div></article><article class="exercise" id="ex-87" data-ex="87" data-level="13"><div class="exercise-head"><h3><span class="exercise-number">87</span>Tri par base — Radix sort</h3><label class="done"><input type="checkbox" data-id="87" aria-label="Exercice 87 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Représentation numérique, tri stable.</p><div class="statement"><p>Implémenter un tri par base sur des uint32_t en utilisant des passes stables.</p><p>Tester les valeurs nulles, les valeurs maximales et les doublons.</p><p>Comparer au tri fusion sur plusieurs tailles. Expliquer l&#x27;influence du nombre de passes, de la base choisie et de la mémoire de travail.</p></div></article><article class="exercise" id="ex-88" data-ex="88" data-level="13"><div class="exercise-head"><h3><span class="exercise-number">88</span>Comparateur de performances des algorithmes</h3><label class="done"><input type="checkbox" data-id="88" aria-label="Exercice 88 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Complexité temporelle et spatiale, mesures.</p><div class="statement"><p>Regrouper les tris précédents derrière une interface commune. Générer les mêmes jeux de données pour chaque algorithme : aléatoires, croissants, inversés et à nombreux doublons.</p><p>Comparer comparaisons, déplacements, mémoire auxiliaire et durées sur des tailles de 10 à 100 000 adaptées au coût de chaque tri.</p><p>Vérifier systématiquement l&#x27;ordre et la conservation des valeurs. Présenter les résultats et les confronter aux complexités théoriques.</p></div></article></section><section class="level" id="niveau-14" style="--accent:#28784d" data-level-section="14"><header class="level-head"><div><div class="eyebrow">CHAPITRE 14 · EX. 89–98</div><h2>Structures de données linéaires</h2></div><span class="level-count" id="level-count-14">0/10</span></header><article class="exercise" id="ex-89" data-ex="89" data-level="14"><div class="exercise-head"><h3><span class="exercise-number">89</span>Liste doublement chaînée</h3><label class="done"><input type="checkbox" data-id="89" aria-label="Exercice 89 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Pointeurs précédent et suivant.</p><div class="statement"><p>Créer une liste doublement chaînée d&#x27;entiers possédant une tête et une queue. Fournir l&#x27;insertion et la suppression aux deux extrémités, ainsi que l&#x27;insertion et la suppression autour d&#x27;un nœud connu. Parcourir la liste dans les deux sens.</p><p>Vérifier après chaque opération la cohérence des liens réciproques, y compris pour zéro ou un élément.</p></div></article><article class="exercise" id="ex-90" data-ex="90" data-level="14"><div class="exercise-head"><h3><span class="exercise-number">90</span>Liste circulaire</h3><label class="done"><input type="checkbox" data-id="90" aria-label="Exercice 90 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Chaînage circulaire, invariants.</p><div class="statement"><p>Créer une liste simplement chaînée circulaire et permettre d&#x27;insérer ou supprimer un élément sans casser le cycle. Simuler un tour de rôle entre plusieurs participants.</p><p>Afficher exactement un tour de liste, puis simuler plusieurs tours.</p><p>Prévoir la liste vide et la suppression du dernier nœud. Libérer tous les éléments sans boucle infinie.</p></div></article><article class="exercise" id="ex-91" data-ex="91" data-level="14"><div class="exercise-head"><h3><span class="exercise-number">91</span>Pile LIFO avec tableau</h3><label class="done"><input type="checkbox" data-id="91" aria-label="Exercice 91 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Type abstrait, capacité fixe.</p><div class="statement"><p>Créer une pile d&#x27;entiers de capacité 32 avec opérations empiler, dépiler, consulter le sommet, connaître la taille et tester si elle est vide.</p><p>Définir les erreurs de pile vide ou pleine sans perdre de données.</p><p>Réaliser un menu de test et vérifier l&#x27;ordre de sortie.</p></div></article><article class="exercise" id="ex-92" data-ex="92" data-level="14"><div class="exercise-head"><h3><span class="exercise-number">92</span>Pile LIFO avec liste chaînée</h3><label class="done"><input type="checkbox" data-id="92" aria-label="Exercice 92 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Allocation dynamique, types opaques.</p><div class="statement"><p>Réimplémenter la pile précédente avec une liste chaînée et une interface indépendante de sa représentation. La capacité ne doit plus être fixée à 32 ; traiter les échecs d&#x27;allocation. Réutiliser les mêmes tests et comparer les coûts en mémoire et en temps. Libérer la pile entière.</p></div></article><article class="exercise" id="ex-93" data-ex="93" data-level="14"><div class="exercise-head"><h3><span class="exercise-number">93</span>File FIFO</h3><label class="done"><input type="checkbox" data-id="93" aria-label="Exercice 93 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Tête, queue, complexité.</p><div class="statement"><p>Créer une file chaînée permettant d&#x27;ajouter un élément à la fin et de retirer le plus ancien en O(1). Simuler une file de demandes numérotées arrivant successivement.</p><p>Prévoir les opérations sur file vide et remettre la tête et la queue dans un état cohérent après le dernier retrait.</p><p>Vérifier l&#x27;ordre FIFO.</p></div></article><article class="exercise" id="ex-94" data-ex="94" data-level="14"><div class="exercise-head"><h3><span class="exercise-number">94</span>Tampon circulaire</h3><label class="done"><input type="checkbox" data-id="94" aria-label="Exercice 94 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Ring buffer, indices, modulo.</p><div class="statement"><p>Créer une file FIFO de 16 octets dans un tableau fixe, sans déplacement des données et sans allocation dynamique.</p><p>Définir clairement la distinction entre plein et vide.</p><p>Ajouter lecture et écriture de plusieurs octets avec retour du nombre effectivement traité.</p><p>Tester les franchissements de la fin du tableau et les tentatives de dépassement de capacité.</p></div></article><article class="exercise" id="ex-95" data-ex="95" data-level="14"><div class="exercise-head"><h3><span class="exercise-number">95</span>File à double entrée — Deque</h3><label class="done"><input type="checkbox" data-id="95" aria-label="Exercice 95 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Tableau circulaire ou liste double.</p><div class="statement"><p>Implémenter une file permettant l&#x27;insertion, la consultation et le retrait à chacune des deux extrémités. Utiliser une liste doublement chaînée, puis une version à capacité fixe avec tableau circulaire.</p><p>Tester des séquences alternant les opérations.</p><p>Comparer les invariants et la complexité des deux versions.</p></div></article><article class="exercise" id="ex-96" data-ex="96" data-level="14"><div class="exercise-head"><h3><span class="exercise-number">96</span>Vérificateur de parenthèses</h3><label class="done"><input type="checkbox" data-id="96" aria-label="Exercice 96 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Pile, chaînes.</p><div class="statement"><p>Lire une expression comprenant les délimiteurs (), [] et {}.</p><p>Vérifier que les ouvertures et fermetures sont correctement imbriquées ; ignorer les autres caractères. Signaler la position de la première fermeture incorrecte ou d&#x27;une ouverture restée sans fermeture.</p><p>Tester notamment ([{}]), ([)] et une chaîne vide.</p></div></article><article class="exercise" id="ex-97" data-ex="97" data-level="14"><div class="exercise-head"><h3><span class="exercise-number">97</span>Calculatrice en notation polonaise inverse</h3><label class="done"><input type="checkbox" data-id="97" aria-label="Exercice 97 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Pile, analyse de jetons.</p><div class="statement"><p>Évaluer une expression postfixée composée de nombres réels et des opérateurs +, -, *, /, séparés par des espaces. Par exemple, 2 3 4 * + doit donner 14.</p><p>Traiter les nombres négatifs, les opérateurs sans assez d&#x27;opérandes, les jetons inconnus, la division par zéro et les valeurs résiduelles.</p><p>Ne pas utiliser d&#x27;évaluateur d&#x27;expressions externe.</p></div></article><article class="exercise" id="ex-98" data-ex="98" data-level="14"><div class="exercise-head"><h3><span class="exercise-number">98</span>Interpréteur d&#x27;expressions mathématiques</h3><label class="done"><input type="checkbox" data-id="98" aria-label="Exercice 98 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Piles, analyse lexicale et syntaxique.</p><div class="statement"><p>Lire une expression infixée avec nombres décimaux, parenthèses, opérateurs +, -, *, / et signe unaire. Respecter les priorités et l&#x27;associativité gauche des opérateurs binaires. Construire une représentation postfixée et l&#x27;évaluer avec l&#x27;exercice précédent, en distinguant les opérateurs unaires. Détecter les erreurs syntaxiques et donner leur position.</p><p>Tester 2+3*4, -(2+3)*4 et 8/4/2.</p></div></article></section><section class="level" id="niveau-15" style="--accent:#7652a0" data-level-section="15"><header class="level-head"><div><div class="eyebrow">CHAPITRE 15 · EX. 99–109</div><h2>Arbres et structures hiérarchiques</h2></div><span class="level-count" id="level-count-15">0/11</span></header><article class="exercise" id="ex-99" data-ex="99" data-level="15"><div class="exercise-head"><h3><span class="exercise-number">99</span>Construction d&#x27;un arbre binaire</h3><label class="done"><input type="checkbox" data-id="99" aria-label="Exercice 99 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Structures récursives, allocation.</p><div class="statement"><p>Définir un nœud contenant un entier et deux pointeurs vers ses enfants. Construire dynamiquement un arbre de sept nœuds dont un enfant manque à l&#x27;un des niveaux.</p><p>Afficher les relations parent-enfant. Fournir des fonctions de création et de destruction qui libèrent chaque nœud une seule fois.</p></div></article><article class="exercise" id="ex-100" data-ex="100" data-level="15"><div class="exercise-head"><h3><span class="exercise-number">100</span>Parcours préfixe, infixe et postfixe</h3><label class="done"><input type="checkbox" data-id="100" aria-label="Exercice 100 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Récursivité, parcours d&#x27;arbres.</p><div class="statement"><p>Reprendre l&#x27;arbre précédent et implémenter les trois parcours en profondeur.</p><p>Afficher l&#x27;ordre des valeurs visitées et vérifier que chaque parcours visite chaque nœud une seule fois.</p><p>Ajouter un parcours en largeur avec une file.</p><p>Tester un arbre vide et un arbre réduit à une chaîne.</p></div></article><article class="exercise" id="ex-101" data-ex="101" data-level="15"><div class="exercise-head"><h3><span class="exercise-number">101</span>Analyse de la structure d&#x27;un arbre</h3><label class="done"><input type="checkbox" data-id="101" aria-label="Exercice 101 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Récursivité, hauteur, profondeur.</p><div class="statement"><p>Calculer le nombre de nœuds, le nombre de feuilles, la hauteur en nombre de niveaux et le nombre de nœuds à une profondeur donnée.</p><p>Définir la hauteur de l&#x27;arbre vide à zéro. Déterminer si chaque nœud a zéro ou deux enfants et si l&#x27;arbre est équilibré au sens de la différence de hauteur au plus un.</p><p>Tester plusieurs formes d&#x27;arbre.</p></div></article><article class="exercise" id="ex-102" data-ex="102" data-level="15"><div class="exercise-head"><h3><span class="exercise-number">102</span>Arbre binaire de recherche</h3><label class="done"><input type="checkbox" data-id="102" aria-label="Exercice 102 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Insertion, recherche ordonnée.</p><div class="statement"><p>Créer un arbre binaire de recherche d&#x27;entiers. Insérer les valeurs, rechercher une clé et afficher les clés dans l&#x27;ordre croissant. Représenter les doublons par un compteur associé au nœud.</p><p>Comparer la hauteur et le coût de recherche pour des insertions triées et aléatoires.</p><p>Vérifier l&#x27;invariant d&#x27;ordre.</p></div></article><article class="exercise" id="ex-103" data-ex="103" data-level="15"><div class="exercise-head"><h3><span class="exercise-number">103</span>Suppression dans un arbre binaire de recherche</h3><label class="done"><input type="checkbox" data-id="103" aria-label="Exercice 103 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Pointeurs, réorganisation.</p><div class="statement"><p>Compléter l&#x27;arbre précédent par une suppression d&#x27;occurrence.</p><p>Traiter une clé absente, un nœud feuille, un nœud à un enfant, un nœud à deux enfants et la racine. Décrémenter le compteur avant de supprimer un nœud portant des doublons.</p><p>Vérifier l&#x27;ordre, les effectifs et l&#x27;intégrité de l&#x27;arbre après chaque suppression.</p></div></article><article class="exercise" id="ex-104" data-ex="104" data-level="15"><div class="exercise-head"><h3><span class="exercise-number">104</span>Arbre AVL</h3><label class="done"><input type="checkbox" data-id="104" aria-label="Exercice 104 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Hauteurs, rotations, équilibrage.</p><div class="statement"><p>Transformer l&#x27;arbre de recherche en AVL. Après chaque insertion et suppression, maintenir l&#x27;écart de hauteur des sous-arbres à un au maximum. Implémenter et tester les rotations simples et doubles. Utiliser des séquences provoquant chaque déséquilibre.</p><p>Comparer la hauteur obtenue à celle d&#x27;un arbre de recherche non équilibré.</p></div></article><article class="exercise" id="ex-105" data-ex="105" data-level="15"><div class="exercise-head"><h3><span class="exercise-number">105</span>Tas binaire</h3><label class="done"><input type="checkbox" data-id="105" aria-label="Exercice 105 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Tableau, indices, invariant de tas.</p><div class="statement"><p>Créer un tas minimum d&#x27;entiers stocké dans un tableau dynamique. Fournir insertion, consultation du minimum et extraction du minimum. Construire également un tas à partir d&#x27;un tableau existant.</p><p>Vérifier l&#x27;invariant après chaque opération et comparer le coût d&#x27;une construction globale à celui des insertions successives.</p></div></article><article class="exercise" id="ex-106" data-ex="106" data-level="15"><div class="exercise-head"><h3><span class="exercise-number">106</span>File de priorité</h3><label class="done"><input type="checkbox" data-id="106" aria-label="Exercice 106 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Tas binaire, structures.</p><div class="statement"><p>Utiliser le tas précédent pour stocker des demandes comportant un identifiant, une priorité et un ordre d&#x27;arrivée. Extraire d&#x27;abord la priorité la plus élevée ; à priorité égale, respecter l&#x27;ordre d&#x27;arrivée. Simuler une série de demandes et permettre la modification d&#x27;une priorité.</p><p>Vérifier les résultats face à une file de référence simple.</p></div></article><article class="exercise" id="ex-107" data-ex="107" data-level="15"><div class="exercise-head"><h3><span class="exercise-number">107</span>Arbre d&#x27;expressions arithmétiques</h3><label class="done"><input type="checkbox" data-id="107" aria-label="Exercice 107 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Arbres, piles, analyse syntaxique.</p><div class="statement"><p>Construire un arbre d&#x27;expression à partir de la notation postfixée de l&#x27;exercice 97. Les feuilles portent des nombres et les nœuds internes des opérateurs. Évaluer l&#x27;arbre, reconstruire une expression infixée correctement parenthésée et produire sa notation préfixe. Détecter les entrées invalides et libérer les arbres partiellement construits en cas d&#x27;erreur.</p></div></article><article class="exercise" id="ex-108" data-ex="108" data-level="15"><div class="exercise-head"><h3><span class="exercise-number">108</span>Arbre de Huffman</h3><label class="done"><input type="checkbox" data-id="108" aria-label="Exercice 108 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Fréquences, file de priorité, arbres.</p><div class="statement"><p>À partir d&#x27;une chaîne d&#x27;octets, calculer les fréquences, construire un arbre de Huffman et attribuer des codes binaires préfixes. Encoder et décoder la chaîne, puis vérifier l&#x27;identité des données.</p><p>Définir une règle déterministe pour les égalités de fréquence et traiter les entrées vides ou ne contenant qu&#x27;un symbole.</p><p>Mesurer le nombre de bits codés hors métadonnées.</p></div></article><article class="exercise" id="ex-109" data-ex="109" data-level="15"><div class="exercise-head"><h3><span class="exercise-number">109</span>Dictionnaire basé sur un trie</h3><label class="done"><input type="checkbox" data-id="109" aria-label="Exercice 109 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Arbres préfixes, chaînes.</p><div class="statement"><p>Créer un dictionnaire de mots ASCII minuscules. Fournir insertion, recherche exacte, recherche de préfixe, énumération des mots commençant par un préfixe et suppression. Distinguer une fin de mot d&#x27;un simple préfixe. Libérer les branches devenues inutiles sans supprimer des mots partageant le même préfixe.</p></div></article></section><section class="level" id="niveau-16" style="--accent:#226e78" data-level-section="16"><header class="level-head"><div><div class="eyebrow">CHAPITRE 16 · EX. 110–115</div><h2>Tables de hachage</h2></div><span class="level-count" id="level-count-16">0/6</span></header><article class="exercise" id="ex-110" data-ex="110" data-level="16"><div class="exercise-head"><h3><span class="exercise-number">110</span>Création d&#x27;une fonction de hachage</h3><label class="done"><input type="checkbox" data-id="110" aria-label="Exercice 110 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Entiers non signés, chaînes, modulo.</p><div class="statement"><p>Concevoir deux fonctions déterministes transformant une chaîne d&#x27;octets en entier non signé. Répartir un même corpus de mots dans 101 cases et compter les collisions et les effectifs.</p><p>Comparer les distributions, y compris pour des mots très similaires.</p><p>Ne pas présenter ces fonctions comme des fonctions cryptographiques.</p></div></article><article class="exercise" id="ex-111" data-ex="111" data-level="16"><div class="exercise-head"><h3><span class="exercise-number">111</span>Table de hachage d&#x27;entiers</h3><label class="done"><input type="checkbox" data-id="111" aria-label="Exercice 111 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Tableaux, indexation.</p><div class="statement"><p>Créer une table de 17 cases associant une clé entière non négative à une valeur. Dans cette première version, utiliser un état occupé ou libre et signaler explicitement les collisions sans écraser une clé différente. Fournir insertion, consultation et mise à jour. Construire des jeux d&#x27;essai qui provoquent des collisions.</p></div></article><article class="exercise" id="ex-112" data-ex="112" data-level="16"><div class="exercise-head"><h3><span class="exercise-number">112</span>Collisions par chaînage</h3><label class="done"><input type="checkbox" data-id="112" aria-label="Exercice 112 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Tables de hachage, listes.</p><div class="statement"><p>Remplacer chaque case de la table par une liste de couples clé-valeur. Permettre l&#x27;insertion, la recherche, la mise à jour et la suppression.</p><p>Vérifier les clés partageant une même case et libérer toutes les listes.</p><p>Mesurer la longueur moyenne et maximale des chaînes selon le nombre de clés.</p></div></article><article class="exercise" id="ex-113" data-ex="113" data-level="16"><div class="exercise-head"><h3><span class="exercise-number">113</span>Collisions par adressage ouvert</h3><label class="done"><input type="checkbox" data-id="113" aria-label="Exercice 113 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Sondage linéaire, états de cases.</p><div class="statement"><p>Implémenter une table de hachage à adressage ouvert par sondage linéaire. Distinguer les cases libres, occupées et supprimées afin de préserver les recherches après effacement. Limiter le nombre de sondages à la capacité de la table.</p><p>Tester les collisions, les suppressions intermédiaires et la table pleine.</p></div></article><article class="exercise" id="ex-114" data-ex="114" data-level="16"><div class="exercise-head"><h3><span class="exercise-number">114</span>Redimensionnement d&#x27;une table</h3><label class="done"><input type="checkbox" data-id="114" aria-label="Exercice 114 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Facteur de charge, réhachage.</p><div class="statement"><p>Compléter l&#x27;une des tables précédentes par un agrandissement automatique au-delà d&#x27;un facteur de charge de 0,7. Réinsérer les clés selon la nouvelle capacité et préserver les données si une allocation échoue.</p><p>Mesurer le nombre de sondages ou de comparaisons avant et après agrandissement.</p><p>Vérifier la recherche de toutes les clés après chaque réhachage.</p></div></article><article class="exercise" id="ex-115" data-ex="115" data-level="16"><div class="exercise-head"><h3><span class="exercise-number">115</span>Dictionnaire générique clé-valeur</h3><label class="done"><input type="checkbox" data-id="115" aria-label="Exercice 115 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> void *, callbacks, types opaques.</p><div class="statement"><p>Créer un dictionnaire dont les fonctions de hachage, d&#x27;égalité, de copie et de destruction des clés et valeurs sont fournies par le client.</p><p>Définir précisément la propriété des objets et le comportement lors d&#x27;une mise à jour.</p><p>Tester des clés textuelles et des clés entières avec deux types de valeurs.</p><p>Vérifier les collisions, les suppressions et l&#x27;absence de fuite mémoire.</p></div></article></section><section class="level" id="niveau-17" style="--accent:#394e91" data-level-section="17"><header class="level-head"><div><div class="eyebrow">CHAPITRE 17 · EX. 116–126</div><h2>Théorie des graphes</h2></div><span class="level-count" id="level-count-17">0/11</span></header><article class="exercise" id="ex-116" data-ex="116" data-level="17"><div class="exercise-head"><h3><span class="exercise-number">116</span>Représentation d&#x27;un graphe par matrice</h3><label class="done"><input type="checkbox" data-id="116" aria-label="Exercice 116 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Matrices d&#x27;adjacence, indices.</p><div class="statement"><p>Créer un graphe de n sommets numérotés, représenté par une matrice d&#x27;adjacence. Permettre d&#x27;ajouter et supprimer des arêtes, afficher les voisins et calculer les degrés. Gérer les modes orienté et non orienté, sans boucle ni arête multiple.</p><p>Tester les sommets isolés et vérifier la symétrie en mode non orienté.</p></div></article><article class="exercise" id="ex-117" data-ex="117" data-level="17"><div class="exercise-head"><h3><span class="exercise-number">117</span>Représentation par listes d&#x27;adjacence</h3><label class="done"><input type="checkbox" data-id="117" aria-label="Exercice 117 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Listes chaînées, allocation.</p><div class="statement"><p>Reprendre l&#x27;interface du graphe précédent avec des listes d&#x27;adjacence.</p><p>Ajouter la prise en charge d&#x27;un poids entier par arête et conserver une distinction entre absence d&#x27;arête et poids nul.</p><p>Comparer les coûts mémoire des deux représentations sur des graphes denses et clairsemés.</p><p>Vérifier les opérations et la libération.</p></div></article><article class="exercise" id="ex-118" data-ex="118" data-level="17"><div class="exercise-head"><h3><span class="exercise-number">118</span>Parcours en largeur — BFS</h3><label class="done"><input type="checkbox" data-id="118" aria-label="Exercice 118 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> File FIFO, graphe.</p><div class="statement"><p>À partir d&#x27;un sommet, parcourir le graphe en largeur.</p><p>Afficher l&#x27;ordre de visite, la distance en nombre d&#x27;arêtes et le prédécesseur de chaque sommet accessible. Reconstituer un chemin de longueur minimale vers une cible dans un graphe non pondéré. Signaler les sommets inaccessibles. Fixer un ordre de visite des voisins pour rendre les tests reproductibles.</p></div></article><article class="exercise" id="ex-119" data-ex="119" data-level="17"><div class="exercise-head"><h3><span class="exercise-number">119</span>Parcours en profondeur — DFS</h3><label class="done"><input type="checkbox" data-id="119" aria-label="Exercice 119 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Pile, récursivité.</p><div class="statement"><p>Implémenter un parcours en profondeur récursif puis itératif. Enregistrer les sommets visités et afficher les relations de découverte. Pour un ordre de voisins fixé, obtenir le même ordre de découverte dans les deux versions.</p><p>Tester un graphe contenant des cycles, puis parcourir l&#x27;ensemble des sommets même si le graphe est non connexe.</p></div></article><article class="exercise" id="ex-120" data-ex="120" data-level="17"><div class="exercise-head"><h3><span class="exercise-number">120</span>Détection de cycles</h3><label class="done"><input type="checkbox" data-id="120" aria-label="Exercice 120 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> DFS, marquage.</p><div class="statement"><p>Écrire une fonction détectant un cycle dans un graphe non orienté, puis une autre pour les graphes orientés. Distinguer les arêtes vers le parent dans le premier cas et les sommets en cours de parcours dans le second. Produire un exemple de cycle lorsqu&#x27;il existe.</p><p>Tester des arbres, des graphes acycliques orientés et des composantes déconnectées.</p></div></article><article class="exercise" id="ex-121" data-ex="121" data-level="17"><div class="exercise-head"><h3><span class="exercise-number">121</span>Recherche des composantes connexes</h3><label class="done"><input type="checkbox" data-id="121" aria-label="Exercice 121 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> BFS ou DFS, graphes non orientés.</p><div class="statement"><p>Identifier toutes les composantes connexes d&#x27;un graphe non orienté, y compris les sommets isolés. Attribuer un numéro de composante à chaque sommet et afficher la taille de chaque groupe.</p><p>Tester la fusion de deux composantes lors de l&#x27;ajout d&#x27;une arête et leur séparation éventuelle après suppression.</p></div></article><article class="exercise" id="ex-122" data-ex="122" data-level="17"><div class="exercise-head"><h3><span class="exercise-number">122</span>Algorithme de Dijkstra</h3><label class="done"><input type="checkbox" data-id="122" aria-label="Exercice 122 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Graphes pondérés, file de priorité.</p><div class="statement"><p>Calculer les plus courts chemins depuis un sommet pour un graphe à poids non négatifs. Commencer avec une sélection linéaire, puis utiliser une file de priorité. Reconstituer les chemins et gérer les sommets inaccessibles, les poids nuls et les distances non représentables. Rejeter les poids négatifs.</p><p>Comparer les résultats et les coûts des deux versions.</p></div></article><article class="exercise" id="ex-123" data-ex="123" data-level="17"><div class="exercise-head"><h3><span class="exercise-number">123</span>Algorithme de Bellman-Ford</h3><label class="done"><input type="checkbox" data-id="123" aria-label="Exercice 123 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Relaxation, poids signés.</p><div class="statement"><p>Calculer les plus courts chemins depuis un sommet dans un graphe orienté autorisant les poids négatifs. Détecter un cycle de poids négatif accessible depuis le départ et signaler les sommets pour lesquels aucune distance minimale finie n&#x27;existe.</p><p>Comparer les résultats à Dijkstra sur des poids non négatifs. Protéger les calculs de distance contre les débordements.</p></div></article><article class="exercise" id="ex-124" data-ex="124" data-level="17"><div class="exercise-head"><h3><span class="exercise-number">124</span>Algorithme A*</h3><label class="done"><input type="checkbox" data-id="124" aria-label="Exercice 124 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Recherche heuristique, grille.</p><div class="statement"><p>Rechercher un chemin sur une grille rectangulaire comportant des obstacles, avec déplacements horizontaux et verticaux de coût un. Utiliser A* avec une distance de Manhattan.</p><p>Comparer le chemin et le nombre de sommets explorés à une recherche en largeur et à une heuristique nulle.</p><p>Traiter les cibles inaccessibles et vérifier la validité de chaque déplacement.</p></div></article><article class="exercise" id="ex-125" data-ex="125" data-level="17"><div class="exercise-head"><h3><span class="exercise-number">125</span>Algorithmes de Prim et Kruskal</h3><label class="done"><input type="checkbox" data-id="125" aria-label="Exercice 125 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Arbres couvrants, union-find.</p><div class="statement"><p>Implémenter Prim puis Kruskal pour construire un arbre couvrant de poids minimal d&#x27;un graphe non orienté pondéré connexe. Pour Kruskal, créer une structure d&#x27;ensembles disjoints.</p><p>Vérifier le nombre d&#x27;arêtes, la connexité, l&#x27;absence de cycle et l&#x27;égalité des coûts totaux. Signaler le cas non connexe ou produire une forêt couvrante minimale explicitement.</p></div></article><article class="exercise" id="ex-126" data-ex="126" data-level="17"><div class="exercise-head"><h3><span class="exercise-number">126</span>Tri topologique</h3><label class="done"><input type="checkbox" data-id="126" aria-label="Exercice 126 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Graphe orienté, dépendances.</p><div class="statement"><p>Modéliser les dépendances entre tâches par un graphe orienté : une arête A vers B impose d&#x27;exécuter A avant B. Produire un ordre valide de réalisation, sans imposer un ordre unique lorsque plusieurs sont possibles. Détecter les cycles et refuser de fournir un planning invalide.</p><p>Tester les tâches indépendantes et les dépendances multiples.</p></div></article></section><section class="level" id="niveau-18" style="--accent:#a13f62" data-level-section="18"><header class="level-head"><div><div class="eyebrow">CHAPITRE 18 · EX. 127–138</div><h2>Algorithmique avancée</h2></div><span class="level-count" id="level-count-18">0/12</span></header><article class="exercise" id="ex-127" data-ex="127" data-level="18"><div class="exercise-head"><h3><span class="exercise-number">127</span>Tours de Hanoï</h3><label class="done"><input type="checkbox" data-id="127" aria-label="Exercice 127 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Récursivité, récurrence.</p><div class="statement"><p>Générer les déplacements nécessaires pour transférer n disques d&#x27;une tour à une autre en respectant les règles : un seul disque à la fois, aucun grand disque sur un plus petit. Simuler les trois tours et vérifier chaque déplacement. Compter les mouvements, établir la relation de récurrence et comparer au nombre théorique. Limiter les tailles avant une génération trop importante.</p></div></article><article class="exercise" id="ex-128" data-ex="128" data-level="18"><div class="exercise-head"><h3><span class="exercise-number">128</span>Résolution d&#x27;un labyrinthe</h3><label class="done"><input type="checkbox" data-id="128" aria-label="Exercice 128 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Backtracking, matrices.</p><div class="statement"><p>Lire une grille de murs et de passages avec départ et arrivée. Rechercher un chemin par retour arrière, sans revisiter indéfiniment une case.</p><p>Afficher le chemin trouvé et le nombre de cases explorées.</p><p>Tester les impasses, les cycles et l&#x27;absence de solution.</p><p>Comparer ensuite la longueur obtenue avec celle d&#x27;un BFS.</p></div></article><article class="exercise" id="ex-129" data-ex="129" data-level="18"><div class="exercise-head"><h3><span class="exercise-number">129</span>Problème des N reines</h3><label class="done"><input type="checkbox" data-id="129" aria-label="Exercice 129 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Backtracking, contraintes.</p><div class="statement"><p>Placer N reines sur un échiquier N×N sans qu&#x27;elles partagent une ligne, une colonne ou une diagonale. Générer une solution puis compter toutes les solutions distinctes, sans identifier les symétries.</p><p>Vérifier que N=4 donne 2 solutions et N=8 en donne 92. Compter les états explorés et comparer deux méthodes de vérification des contraintes.</p></div></article><article class="exercise" id="ex-130" data-ex="130" data-level="18"><div class="exercise-head"><h3><span class="exercise-number">130</span>Résolveur de Sudoku</h3><label class="done"><input type="checkbox" data-id="130" aria-label="Exercice 130 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Backtracking, contraintes, masques.</p><div class="statement"><p>Lire une grille 9×9 où zéro représente une case vide.</p><p>Vérifier la cohérence des indices initiaux, puis compléter la grille en respectant lignes, colonnes et blocs 3×3. Distinguer grille invalide, absence de solution et solution trouvée.</p><p>Ajouter une recherche limitée à deux solutions pour déterminer si la solution est unique.</p><p>Mesurer le nombre d&#x27;essais et tester des grilles variées.</p></div></article><article class="exercise" id="ex-131" data-ex="131" data-level="18"><div class="exercise-head"><h3><span class="exercise-number">131</span>Fibonacci avec mémoïsation</h3><label class="done"><input type="checkbox" data-id="131" aria-label="Exercice 131 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Programmation dynamique, récursivité.</p><div class="statement"><p>Reprendre la suite de Fibonacci avec F0=0 et F1=1.</p><p>Ajouter une version récursive mémorisant les résultats déjà calculés, puis comparer avec les versions naïve et itérative. Compter appels et additions, comparer la mémoire auxiliaire et traiter les rangs hors plage de uint64_t avant le calcul. Éviter les essais naïfs trop longs.</p></div></article><article class="exercise" id="ex-132" data-ex="132" data-level="18"><div class="exercise-head"><h3><span class="exercise-number">132</span>Problème du rendu de monnaie</h3><label class="done"><input type="checkbox" data-id="132" aria-label="Exercice 132 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Algorithmes gloutons, programmation dynamique.</p><div class="statement"><p>Pour un montant entier et un ensemble de pièces de valeurs positives disponibles en quantité illimitée, déterminer un rendu minimisant le nombre de pièces. Implémenter une stratégie gloutonne et une méthode dynamique.</p><p>Tester les pièces 1, 3, 4 et le montant 6 ; prévoir également un montant impossible.</p><p>Comparer les résultats et reconstruire la composition du rendu.</p></div></article><article class="exercise" id="ex-133" data-ex="133" data-level="18"><div class="exercise-head"><h3><span class="exercise-number">133</span>Problème du sac à dos</h3><label class="done"><input type="checkbox" data-id="133" aria-label="Exercice 133 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Optimisation, programmation dynamique.</p><div class="statement"><p>Pour des objets de poids entiers strictement positifs et de valeurs entières non négatives, choisir un sous-ensemble de valeur maximale ne dépassant pas une capacité donnée. Chaque objet ne peut être pris qu&#x27;une fois. Commencer par une recherche exhaustive sur de petits ensembles, puis réaliser une méthode dynamique. Restituer les objets choisis et comparer les coûts et les résultats.</p></div></article><article class="exercise" id="ex-134" data-ex="134" data-level="18"><div class="exercise-head"><h3><span class="exercise-number">134</span>Plus longue sous-séquence commune</h3><label class="done"><input type="checkbox" data-id="134" aria-label="Exercice 134 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Programmation dynamique, chaînes.</p><div class="statement"><p>Trouver une sous-séquence de longueur maximale commune à deux chaînes ASCII, sans exiger que ses caractères soient contigus. Retourner sa longueur et reconstruire une solution.</p><p>Tester ABCBDAB et BDCABA, pour lesquelles la longueur maximale vaut 4.</p><p>Comparer la mémoire d&#x27;une table complète à celle d&#x27;une version calculant seulement la longueur.</p></div></article><article class="exercise" id="ex-135" data-ex="135" data-level="18"><div class="exercise-head"><h3><span class="exercise-number">135</span>Distance de Levenshtein</h3><label class="done"><input type="checkbox" data-id="135" aria-label="Exercice 135 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Programmation dynamique, édition de chaînes.</p><div class="statement"><p>Calculer le nombre minimal d&#x27;insertions, suppressions et substitutions d&#x27;un caractère nécessaires pour transformer une chaîne ASCII en une autre, avec coût un pour chaque opération.</p><p>Vérifier que kitten et sitting ont une distance de 3. Restituer une suite optimale d&#x27;opérations et tester les chaînes vides et identiques.</p><p>Mesurer le coût selon les longueurs.</p></div></article><article class="exercise" id="ex-136" data-ex="136" data-level="18"><div class="exercise-head"><h3><span class="exercise-number">136</span>Recherche de motifs par KMP</h3><label class="done"><input type="checkbox" data-id="136" aria-label="Exercice 136 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Chaînes, préfixes, complexité.</p><div class="statement"><p>Implémenter la recherche de toutes les occurrences d&#x27;un motif non vide dans un texte en utilisant l&#x27;algorithme de Knuth-Morris-Pratt. Inclure les occurrences qui se chevauchent ; par exemple ABA dans ABABA apparaît aux positions 0 et 2.</p><p>Comparer au parcours naïf et compter les comparaisons sur des textes répétitifs. Justifier le coût du prétraitement et de la recherche.</p></div></article><article class="exercise" id="ex-137" data-ex="137" data-level="18"><div class="exercise-head"><h3><span class="exercise-number">137</span>Multiplication de matrices</h3><label class="done"><input type="checkbox" data-id="137" aria-label="Exercice 137 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Tableaux dynamiques, calcul numérique.</p><div class="statement"><p>Créer une bibliothèque de matrices de réels stockées dans des tableaux contigus. Fournir création, destruction, saisie, affichage et multiplication lorsque les dimensions sont compatibles.</p><p>Contrôler les produits de tailles avant allocation.</p><p>Comparer deux ordres de parcours des boucles sur des matrices de tailles variées et vérifier les résultats avec une tolérance numérique.</p></div></article><article class="exercise" id="ex-138" data-ex="138" data-level="18"><div class="exercise-head"><h3><span class="exercise-number">138</span>Approximation de racines par la méthode de Newton</h3><label class="done"><input type="checkbox" data-id="138" aria-label="Exercice 138 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Calcul numérique, pointeurs de fonctions.</p><div class="statement"><p>Écrire une fonction approchant une racine d&#x27;une fonction réelle à partir de sa dérivée et d&#x27;une estimation initiale. Transmettre les deux fonctions par pointeurs.</p><p>Prévoir une tolérance, un nombre maximal d&#x27;itérations, une dérivée trop proche de zéro et des résultats non finis.</p><p>Tester sur x²−2 et x³−x−2 avec plusieurs points de départ.</p><p>Afficher le résidu et expliquer les échecs éventuels sans supposer la convergence.</p></div></article></section><footer class="footer"><span>Parcours C · Prolongement pédagogique · 2026</span><a class="backtop" href="#haut">Retour en haut ↑</a></footer></main></div><script>
-'use strict';
-const KEY='c-brest-2026-volume iii-v1';
-const checks=[...document.querySelectorAll('input[data-id]')];
-const cards=[...document.querySelectorAll('.exercise')];
-const sections=[...document.querySelectorAll('.level')];
-let done=new Set();
-function storageWarning(){document.getElementById('storage-info').textContent='Stockage local indisponible : suivi valable pour cette ouverture uniquement.';}
-try{const saved=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(saved))done=new Set(saved.filter(n=>Number.isInteger(n)&&checks.some(c=>Number(c.dataset.id)===n)));}catch(e){storageWarning();}
-function save(){try{localStorage.setItem(KEY,JSON.stringify([...done]));}catch(e){storageWarning();}}
-const search=document.getElementById('search'),filter=document.getElementById('filter');
-function normalize(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
-function applyFilter(){const q=normalize(search.value.trim());let count=0;cards.forEach(c=>{const d=done.has(Number(c.dataset.ex));const matches=normalize(c.textContent).includes(q)&&(filter.value==='all'||(filter.value==='done'?d:!d));c.hidden=!matches;if(matches)count++;});sections.forEach(s=>s.hidden=![...s.querySelectorAll('.exercise')].some(c=>!c.hidden));document.getElementById('empty').hidden=count!==0;}
-function update(){checks.forEach(c=>{c.checked=done.has(Number(c.dataset.id));c.closest('article').classList.toggle('is-done',c.checked);});document.getElementById('progress-text').textContent=done.size+' / 59';document.getElementById('progress-fill').style.width=(done.size/59*100)+'%';document.getElementById('progress-track').setAttribute('aria-valuenow',done.size);sections.forEach(s=>{const list=[...s.querySelectorAll('.exercise')];const txt=list.filter(c=>done.has(Number(c.dataset.ex))).length+'/'+list.length;document.getElementById('level-count-'+s.dataset.levelSection).textContent=txt;document.getElementById('nav-count-'+s.dataset.levelSection).textContent=txt;});applyFilter();}
-checks.forEach(c=>c.addEventListener('change',()=>{const id=Number(c.dataset.id);if(c.checked)done.add(id);else done.delete(id);save();update();}));search.addEventListener('input',applyFilter);filter.addEventListener('change',applyFilter);
-document.getElementById('resume').addEventListener('click',()=>{search.value='';filter.value='all';applyFilter();const next=cards.find(c=>!done.has(Number(c.dataset.ex)));if(next){next.scrollIntoView({block:'start'});next.querySelector('input').focus({preventScroll:true});}else alert('Les 59 exercices sont terminés !');});
-document.getElementById('reset').addEventListener('click',()=>{if(confirm('Effacer les marques de progression de ce cahier ?')){done.clear();save();update();}});document.getElementById('print').addEventListener('click',()=>window.print());document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{if(document.querySelector(a.getAttribute('href')).hidden){search.value='';filter.value='all';applyFilter();}}));update();
-</script></body></html>
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Informatique fondamentale et algorithmique — Parcours C</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #172a38;
+        --muted: #506372;
+        --line: #dce4e9;
+        --paper: #fff;
+        --bg: #edf2f5;
+        --blue: #17445c;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 1rem;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.6 system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button,
+      select {
+        cursor: pointer;
+      }
+      a {
+        color: inherit;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #d68a24;
+        outline-offset: 3px;
+      }
+      .hero {
+        background: linear-gradient(115deg, #112f43, #20566d);
+        color: white;
+        padding: 2.6rem max(1.25rem, calc((100vw - 1300px) / 2));
+        border-bottom: 5px solid #56b5bc;
+      }
+      .hero .eyebrow {
+        color: #b4dce4;
+      }
+      .eyebrow {
+        font-size: 0.73rem;
+        font-weight: 750;
+        letter-spacing: 0.11em;
+      }
+      .hero h1 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        line-height: 1.13;
+        margin: 0.5rem 0;
+      }
+      .hero p {
+        margin: 0.5rem 0;
+        color: #e3edf2;
+      }
+      .hero .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: 1.3rem;
+      }
+      .meta span {
+        font-size: 0.85rem;
+        border: 1px solid #ffffff50;
+        border-radius: 5px;
+        padding: 0.25rem 0.65rem;
+      }
+      .layout {
+        max-width: 1340px;
+        margin: auto;
+        padding: 1.5rem 1.25rem 3rem;
+        display: grid;
+        grid-template-columns: 270px minmax(0, 1fr);
+        gap: 1.4rem;
+        align-items: start;
+      }
+      aside {
+        position: sticky;
+        top: 1rem;
+        max-height: calc(100vh - 2rem);
+        overflow: auto;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 1rem;
+      }
+      aside h2 {
+        font-size: 1rem;
+        margin: 0 0 0.8rem;
+      }
+      nav {
+        display: grid;
+        gap: 0.35rem;
+      }
+      nav a {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.65rem;
+        text-decoration: none;
+        padding: 0.55rem;
+        border-radius: 5px;
+        font-size: 0.86rem;
+        line-height: 1.35;
+        border-left: 3px solid var(--accent);
+      }
+      nav a:hover {
+        background: #edf3f6;
+      }
+      .navnum {
+        font-weight: 800;
+        color: var(--accent);
+        font-variant-numeric: tabular-nums;
+      }
+      nav small {
+        display: block;
+        color: var(--muted);
+        font-size: 0.72rem;
+        margin-top: 0.2rem;
+      }
+      .progress-box {
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--line);
+      }
+      .progress-title {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        font-size: 0.9rem;
+      }
+      .progress-title strong {
+        font-size: 1.4rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .track {
+        background: #e2e8ec;
+        height: 9px;
+        overflow: hidden;
+        border-radius: 10px;
+        margin: 0.45rem 0;
+      }
+      .fill {
+        height: 100%;
+        width: 0;
+        background: #28784d;
+        transition: width 0.2s;
+      }
+      .subtle {
+        font-size: 0.78rem;
+        color: var(--muted);
+        margin: 0.35rem 0;
+      }
+      .tools {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 1rem;
+        margin-bottom: 1.2rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        align-items: center;
+      }
+      .tools input[type="search"] {
+        flex: 1 1 200px;
+        min-width: 0;
+      }
+      .tools input,
+      .tools select,
+      .tools button,
+      .backtop {
+        border: 1px solid #c5d2da;
+        border-radius: 5px;
+        background: white;
+        color: var(--ink);
+        padding: 0.5rem 0.7rem;
+        font-size: 0.87rem;
+      }
+      .tools button:hover,
+      .backtop:hover {
+        background: #e8f0f3;
+      }
+      .tools .primary {
+        background: var(--blue);
+        color: white;
+        border-color: var(--blue);
+      }
+      .intro {
+        padding: 1rem 1.2rem;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        margin-bottom: 1.2rem;
+      }
+      .intro p {
+        margin: 0.2rem 0;
+      }
+      .level {
+        margin-bottom: 1.6rem;
+        scroll-margin-top: 1rem;
+      }
+      .level-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        background: var(--accent);
+        color: white;
+        padding: 1rem 1.2rem;
+        border-radius: 8px 8px 0 0;
+      }
+      .level-head h2 {
+        font-size: 1.27rem;
+        margin: 0.1rem 0;
+        line-height: 1.3;
+      }
+      .level-head .eyebrow {
+        opacity: 0.9;
+      }
+      .level-count {
+        font-size: 0.9rem;
+        white-space: nowrap;
+        font-weight: 700;
+        border: 1px solid #ffffff70;
+        border-radius: 5px;
+        padding: 0.2rem 0.55rem;
+      }
+      .exercise {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--accent);
+        border-top: 0;
+        padding: 1.1rem 1.3rem;
+        scroll-margin-top: 1rem;
+      }
+      .exercise:last-child {
+        border-radius: 0 0 8px 8px;
+      }
+      .exercise-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.75rem;
+        align-items: flex-start;
+      }
+      .exercise h3 {
+        display: flex;
+        align-items: baseline;
+        gap: 0.6rem;
+        font-size: 1.08rem;
+        line-height: 1.4;
+        margin: 0;
+      }
+      .exercise-number {
+        font-variant-numeric: tabular-nums;
+        color: var(--accent);
+        font-weight: 800;
+        font-size: 1.25rem;
+      }
+      .done {
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+        white-space: nowrap;
+        color: var(--muted);
+        font-size: 0.8rem;
+        cursor: pointer;
+      }
+      .done input {
+        accent-color: #28784d;
+        width: 17px;
+        height: 17px;
+        cursor: pointer;
+      }
+      .tech {
+        color: var(--accent);
+        font-size: 0.86rem;
+        margin: 0.4rem 0 0.8rem;
+        font-weight: 500;
+      }
+      .statement p {
+        margin: 0.42rem 0;
+      }
+      .exercise.is-done {
+        background: #f4faf6;
+      }
+      .exercise.is-done .done {
+        color: #28784d;
+        font-weight: 650;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .empty {
+        padding: 1.5rem;
+        background: white;
+        border-radius: 8px;
+      }
+      .footer {
+        border-top: 1px solid var(--line);
+        padding: 1rem 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        align-items: center;
+      }
+      .backtop {
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .visually-hidden {
+        position: absolute;
+        clip: rect(0, 0, 0, 0);
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+      noscript {
+        display: block;
+        background: #fff2cb;
+        padding: 1rem;
+        margin-bottom: 1rem;
+      }
+      @media (max-width: 850px) {
+        .layout {
+          grid-template-columns: 1fr;
+          padding: 1rem;
+        }
+        aside {
+          position: static;
+          max-height: none;
+        }
+        nav {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .hero {
+          padding: 2rem 1rem;
+        }
+      }
+      @media (max-width: 480px) {
+        nav {
+          grid-template-columns: 1fr;
+        }
+        .exercise {
+          padding: 1rem;
+        }
+        .exercise-head {
+          flex-wrap: wrap;
+        }
+        .level-head {
+          padding: 0.8rem;
+        }
+        .footer {
+          flex-wrap: wrap;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .fill {
+          transition: none;
+        }
+      }
+      @page {
+        size: A4;
+        margin: 14mm;
+      }
+      @media print {
+        body {
+          background: white;
+          color: black;
+          font-size: 10pt;
+          line-height: 1.4;
+        }
+        .hero {
+          background: white !important;
+          color: #172a38;
+          padding: 0 0 8mm;
+          border-bottom: 2px solid #17445c;
+        }
+        .hero h1 {
+          font-size: 23pt;
+        }
+        .hero p,
+        .hero .eyebrow {
+          color: #344c5b;
+        }
+        .meta span {
+          border-color: #aab8bf;
+        }
+        .layout {
+          display: block;
+          max-width: none;
+          padding: 0;
+        }
+        aside,
+        .tools,
+        .done,
+        .level-count,
+        .footer,
+        .empty,
+        noscript {
+          display: none !important;
+        }
+        .intro {
+          border: 0;
+          padding: 5mm 0;
+          margin: 0;
+        }
+        .level {
+          margin: 0 0 5mm;
+          break-before: page;
+        }
+        .level:first-of-type {
+          break-before: auto;
+        }
+        .level-head {
+          background: white !important;
+          color: var(--accent);
+          border-bottom: 2px solid var(--accent);
+          padding: 3mm 0;
+          break-after: avoid;
+        }
+        .exercise {
+          border: 0;
+          border-bottom: 1px solid #dce4e9;
+          border-left: 2px solid var(--accent);
+          padding: 3mm 4mm;
+          break-inside: avoid;
+          background: white !important;
+        }
+        .exercise h3 {
+          font-size: 11pt;
+        }
+        .tech {
+          font-size: 9pt;
+          margin: 1mm 0 2mm;
+        }
+        .statement p {
+          margin: 1mm 0;
+        }
+        .exercise[hidden],
+        .level[hidden] {
+          display: block !important;
+        }
+      }
+    </style>
+  </head>
+  <body id="haut">
+    <header class="hero">
+      <div class="eyebrow">PARCOURS C · Volume III</div>
+      <h1>Informatique fondamentale et algorithmique</h1>
+      <p>Prolongement du cahier d’inspiration AFPA Brest 2004–2005</p>
+      <p>Édition 2026 · Énoncés progressifs, sans corrigés</p>
+      <div class="meta">
+        <span>59 exercices</span><span>6 chapitres</span
+        ><span>C17 · GCC · Linux</span><span>Hors ligne</span>
+      </div>
+    </header>
+    <div class="layout">
+      <aside aria-label="Sommaire et progression">
+        <div class="progress-box">
+          <div class="progress-title">
+            <span>Ma progression</span
+            ><strong id="progress-text" aria-live="polite">0 / 59</strong>
+          </div>
+          <div
+            class="track"
+            role="progressbar"
+            aria-label="Exercices terminés"
+            aria-valuemin="0"
+            aria-valuemax="59"
+            aria-valuenow="0"
+            id="progress-track"
+          >
+            <div class="fill" id="progress-fill"></div>
+          </div>
+          <p class="subtle" id="storage-info">
+            Suivi enregistré dans ce navigateur.
+          </p>
+        </div>
+        <h2>Sommaire</h2>
+        <nav>
+          <a href="#niveau-13" style="--accent: #176b87"
+            ><span class="navnum">13</span
+            ><span
+              >Complexité algorithmique<small
+                >Ex. 80–88 · <span id="nav-count-13">0/9</span></small
+              ></span
+            ></a
+          ><a href="#niveau-14" style="--accent: #28784d"
+            ><span class="navnum">14</span
+            ><span
+              >Structures de données linéaires<small
+                >Ex. 89–98 · <span id="nav-count-14">0/10</span></small
+              ></span
+            ></a
+          ><a href="#niveau-15" style="--accent: #7652a0"
+            ><span class="navnum">15</span
+            ><span
+              >Arbres et structures hiérarchiques<small
+                >Ex. 99–109 · <span id="nav-count-15">0/11</span></small
+              ></span
+            ></a
+          ><a href="#niveau-16" style="--accent: #226e78"
+            ><span class="navnum">16</span
+            ><span
+              >Tables de hachage<small
+                >Ex. 110–115 · <span id="nav-count-16">0/6</span></small
+              ></span
+            ></a
+          ><a href="#niveau-17" style="--accent: #394e91"
+            ><span class="navnum">17</span
+            ><span
+              >Théorie des graphes<small
+                >Ex. 116–126 · <span id="nav-count-17">0/11</span></small
+              ></span
+            ></a
+          ><a href="#niveau-18" style="--accent: #a13f62"
+            ><span class="navnum">18</span
+            ><span
+              >Algorithmique avancée<small
+                >Ex. 127–138 · <span id="nav-count-18">0/12</span></small
+              ></span
+            ></a
+          >
+        </nav>
+      </aside>
+      <main>
+        <div class="intro">
+          <p>
+            <strong>Objectif :</strong> Construire les structures de données et
+            les algorithmes fondamentaux, puis raisonner sur leur correction,
+            leur complexité et leurs performances.
+          </p>
+          <p>
+            Compiler avec les avertissements activés, documenter les interfaces,
+            vérifier les saisies et allocations, tester les cas limites. Les
+            exercices de système utilisent POSIX lorsque nécessaire.
+          </p>
+          <p class="subtle">
+            Extensions pédagogiques de 2026, et non sujets originaux de l’AFPA.
+            Les valeurs d’exemple servent de tests, pas de corrigés.
+          </p>
+        </div>
+        <div class="tools">
+          <label for="search" class="visually-hidden">Rechercher</label
+          ><input
+            id="search"
+            type="search"
+            placeholder="Rechercher un exercice ou une notion…"
+          /><label for="filter" class="visually-hidden">Filtrer</label
+          ><select id="filter">
+            <option value="all">Tous les exercices</option>
+            <option value="todo">À faire</option>
+            <option value="done">Terminés</option></select
+          ><button id="resume" type="button" class="primary">Reprendre</button
+          ><button type="button" id="print">Imprimer</button
+          ><button type="button" id="reset">Réinitialiser</button>
+        </div>
+        <noscript
+          >Les énoncés restent accessibles, mais le suivi et les filtres
+          nécessitent JavaScript.</noscript
+        >
+        <div id="empty" class="empty" hidden>Aucun résultat.</div>
+        <section
+          class="level"
+          id="niveau-13"
+          style="--accent: #176b87"
+          data-level-section="13"
+        >
+          <header class="level-head">
+            <div>
+              <div class="eyebrow">CHAPITRE 13 · EX. 80–88</div>
+              <h2>Complexité algorithmique</h2>
+            </div>
+            <span class="level-count" id="level-count-13">0/9</span>
+          </header>
+          <article class="exercise" id="ex-80" data-ex="80" data-level="13">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">80</span>Recherche séquentielle
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="80"
+                  aria-label="Exercice 80 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Tableaux, comptage des opérations.
+            </p>
+            <div class="statement">
+              <p>
+                Écrire une fonction recherchant une valeur dans un tableau non
+                trié. Retourner sa première position ou signaler son absence.
+                Compter les comparaisons et tester les recherches en début,
+                milieu, fin et hors tableau. Déterminer le coût dans les
+                meilleurs et pires cas en fonction de n.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-81" data-ex="81" data-level="13">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">81</span>Recherche dichotomique
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="81"
+                  aria-label="Exercice 81 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Tableaux triés, logarithmes,
+              itération.
+            </p>
+            <div class="statement">
+              <p>
+                Écrire une recherche dichotomique itérative, puis récursive, sur
+                des entiers triés. En présence de doublons, retourner la
+                première occurrence.
+              </p>
+              <p>Traiter les tableaux vides et les valeurs absentes.</p>
+              <p>
+                Comparer les nombres de comparaisons avec la recherche
+                séquentielle pour des tailles croissantes. Préciser le prérequis
+                de tri.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-82" data-ex="82" data-level="13">
+            <div class="exercise-head">
+              <h3><span class="exercise-number">82</span>Tri par sélection</h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="82"
+                  aria-label="Exercice 82 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Tableaux, permutations, complexité.
+            </p>
+            <div class="statement">
+              <p>
+                Implémenter le tri par sélection dans les deux sens. Compter les
+                comparaisons et les échanges pour des tableaux aléatoires,
+                croissants et décroissants.
+              </p>
+              <p>
+                Vérifier la conservation de tous les éléments. Établir le nombre
+                de comparaisons dans le cas général et examiner la stabilité du
+                tri à l&#x27;aide de couples clé-identifiant.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-83" data-ex="83" data-level="13">
+            <div class="exercise-head">
+              <h3><span class="exercise-number">83</span>Tri par insertion</h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="83"
+                  aria-label="Exercice 83 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Tableaux, décalages, stabilité.
+            </p>
+            <div class="statement">
+              <p>
+                Implémenter un tri par insertion stable. Comptabiliser
+                comparaisons et déplacements.
+              </p>
+              <p>Tester des tableaux presque triés et des tableaux inversés.</p>
+              <p>
+                Comparer avec le tri par sélection et expliquer le coût des
+                meilleurs et pires cas.
+              </p>
+              <p>
+                Vérifier la stabilité avec des clés égales portant des
+                identifiants distincts.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-84" data-ex="84" data-level="13">
+            <div class="exercise-head">
+              <h3><span class="exercise-number">84</span>Tri fusion</h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="84"
+                  aria-label="Exercice 84 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Récursivité, diviser pour régner.
+            </p>
+            <div class="statement">
+              <p>
+                Implémenter un tri fusion stable sur un tableau d&#x27;entiers
+                puis de structures. Allouer un espace de travail réutilisable,
+                contrôler l&#x27;échec d&#x27;allocation et traiter les tailles
+                impaires.
+              </p>
+              <p>
+                Mesurer les comparaisons et la mémoire auxiliaire. Justifier la
+                complexité temporelle en analysant les étapes de division et de
+                fusion.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-85" data-ex="85" data-level="13">
+            <div class="exercise-head">
+              <h3><span class="exercise-number">85</span>Tri rapide</h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="85"
+                  aria-label="Exercice 85 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Partitionnement, récursivité.
+            </p>
+            <div class="statement">
+              <p>Implémenter un tri rapide en place.</p>
+              <p>
+                Tester au moins deux stratégies de choix du pivot et des données
+                comprenant de nombreux doublons.
+              </p>
+              <p>
+                Contrôler que chaque appel réduit effectivement le problème.
+              </p>
+              <p>
+                Mesurer comparaisons, échanges et profondeur maximale des appels
+                pour des données triées, inversées et aléatoires.
+              </p>
+              <p>Comparer les cas moyens et défavorables.</p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-86" data-ex="86" data-level="13">
+            <div class="exercise-head">
+              <h3><span class="exercise-number">86</span>Tri par comptage</h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="86"
+                  aria-label="Exercice 86 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Entiers bornés, fréquences.
+            </p>
+            <div class="statement">
+              <p>
+                Trier des entiers appartenant à un intervalle connu, incluant
+                des valeurs négatives. Construire les fréquences et produire une
+                version stable capable de trier des enregistrements par leur clé
+                entière.
+              </p>
+              <p>
+                Mesurer le coût en fonction du nombre d&#x27;éléments et de
+                l&#x27;étendue des valeurs. Refuser les intervalles nécessitant
+                une allocation déraisonnable.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-87" data-ex="87" data-level="13">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">87</span>Tri par base — Radix sort
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="87"
+                  aria-label="Exercice 87 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Représentation numérique, tri
+              stable.
+            </p>
+            <div class="statement">
+              <p>
+                Implémenter un tri par base sur des uint32_t en utilisant des
+                passes stables.
+              </p>
+              <p>
+                Tester les valeurs nulles, les valeurs maximales et les
+                doublons.
+              </p>
+              <p>
+                Comparer au tri fusion sur plusieurs tailles. Expliquer
+                l&#x27;influence du nombre de passes, de la base choisie et de
+                la mémoire de travail.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-88" data-ex="88" data-level="13">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">88</span>Comparateur de
+                performances des algorithmes
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="88"
+                  aria-label="Exercice 88 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Complexité temporelle et spatiale,
+              mesures.
+            </p>
+            <div class="statement">
+              <p>
+                Regrouper les tris précédents derrière une interface commune.
+                Générer les mêmes jeux de données pour chaque algorithme :
+                aléatoires, croissants, inversés et à nombreux doublons.
+              </p>
+              <p>
+                Comparer comparaisons, déplacements, mémoire auxiliaire et
+                durées sur des tailles de 10 à 100 000 adaptées au coût de
+                chaque tri.
+              </p>
+              <p>
+                Vérifier systématiquement l&#x27;ordre et la conservation des
+                valeurs. Présenter les résultats et les confronter aux
+                complexités théoriques.
+              </p>
+            </div>
+          </article>
+        </section>
+        <section
+          class="level"
+          id="niveau-14"
+          style="--accent: #28784d"
+          data-level-section="14"
+        >
+          <header class="level-head">
+            <div>
+              <div class="eyebrow">CHAPITRE 14 · EX. 89–98</div>
+              <h2>Structures de données linéaires</h2>
+            </div>
+            <span class="level-count" id="level-count-14">0/10</span>
+          </header>
+          <article class="exercise" id="ex-89" data-ex="89" data-level="14">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">89</span>Liste doublement chaînée
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="89"
+                  aria-label="Exercice 89 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Pointeurs précédent et suivant.
+            </p>
+            <div class="statement">
+              <p>
+                Créer une liste doublement chaînée d&#x27;entiers possédant une
+                tête et une queue. Fournir l&#x27;insertion et la suppression
+                aux deux extrémités, ainsi que l&#x27;insertion et la
+                suppression autour d&#x27;un nœud connu. Parcourir la liste dans
+                les deux sens.
+              </p>
+              <p>
+                Vérifier après chaque opération la cohérence des liens
+                réciproques, y compris pour zéro ou un élément.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-90" data-ex="90" data-level="14">
+            <div class="exercise-head">
+              <h3><span class="exercise-number">90</span>Liste circulaire</h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="90"
+                  aria-label="Exercice 90 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Chaînage circulaire, invariants.
+            </p>
+            <div class="statement">
+              <p>
+                Créer une liste simplement chaînée circulaire et permettre
+                d&#x27;insérer ou supprimer un élément sans casser le cycle.
+                Simuler un tour de rôle entre plusieurs participants.
+              </p>
+              <p>
+                Afficher exactement un tour de liste, puis simuler plusieurs
+                tours.
+              </p>
+              <p>
+                Prévoir la liste vide et la suppression du dernier nœud. Libérer
+                tous les éléments sans boucle infinie.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-91" data-ex="91" data-level="14">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">91</span>Pile LIFO avec tableau
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="91"
+                  aria-label="Exercice 91 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Type abstrait, capacité fixe.
+            </p>
+            <div class="statement">
+              <p>
+                Créer une pile d&#x27;entiers de capacité 32 avec opérations
+                empiler, dépiler, consulter le sommet, connaître la taille et
+                tester si elle est vide.
+              </p>
+              <p>
+                Définir les erreurs de pile vide ou pleine sans perdre de
+                données.
+              </p>
+              <p>
+                Réaliser un menu de test et vérifier l&#x27;ordre de sortie.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-92" data-ex="92" data-level="14">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">92</span>Pile LIFO avec liste
+                chaînée
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="92"
+                  aria-label="Exercice 92 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Allocation dynamique, types
+              opaques.
+            </p>
+            <div class="statement">
+              <p>
+                Réimplémenter la pile précédente avec une liste chaînée et une
+                interface indépendante de sa représentation. La capacité ne doit
+                plus être fixée à 32 ; traiter les échecs d&#x27;allocation.
+                Réutiliser les mêmes tests et comparer les coûts en mémoire et
+                en temps. Libérer la pile entière.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-93" data-ex="93" data-level="14">
+            <div class="exercise-head">
+              <h3><span class="exercise-number">93</span>File FIFO</h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="93"
+                  aria-label="Exercice 93 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Tête, queue, complexité.
+            </p>
+            <div class="statement">
+              <p>
+                Créer une file chaînée permettant d&#x27;ajouter un élément à la
+                fin et de retirer le plus ancien en O(1). Simuler une file de
+                demandes numérotées arrivant successivement.
+              </p>
+              <p>
+                Prévoir les opérations sur file vide et remettre la tête et la
+                queue dans un état cohérent après le dernier retrait.
+              </p>
+              <p>Vérifier l&#x27;ordre FIFO.</p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-94" data-ex="94" data-level="14">
+            <div class="exercise-head">
+              <h3><span class="exercise-number">94</span>Tampon circulaire</h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="94"
+                  aria-label="Exercice 94 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Ring buffer, indices, modulo.
+            </p>
+            <div class="statement">
+              <p>
+                Créer une file FIFO de 16 octets dans un tableau fixe, sans
+                déplacement des données et sans allocation dynamique.
+              </p>
+              <p>Définir clairement la distinction entre plein et vide.</p>
+              <p>
+                Ajouter lecture et écriture de plusieurs octets avec retour du
+                nombre effectivement traité.
+              </p>
+              <p>
+                Tester les franchissements de la fin du tableau et les
+                tentatives de dépassement de capacité.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-95" data-ex="95" data-level="14">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">95</span>File à double entrée —
+                Deque
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="95"
+                  aria-label="Exercice 95 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Tableau circulaire ou liste double.
+            </p>
+            <div class="statement">
+              <p>
+                Implémenter une file permettant l&#x27;insertion, la
+                consultation et le retrait à chacune des deux extrémités.
+                Utiliser une liste doublement chaînée, puis une version à
+                capacité fixe avec tableau circulaire.
+              </p>
+              <p>Tester des séquences alternant les opérations.</p>
+              <p>Comparer les invariants et la complexité des deux versions.</p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-96" data-ex="96" data-level="14">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">96</span>Vérificateur de
+                parenthèses
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="96"
+                  aria-label="Exercice 96 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech"><strong>Technologie :</strong> Pile, chaînes.</p>
+            <div class="statement">
+              <p>
+                Lire une expression comprenant les délimiteurs (), [] et {}.
+              </p>
+              <p>
+                Vérifier que les ouvertures et fermetures sont correctement
+                imbriquées ; ignorer les autres caractères. Signaler la position
+                de la première fermeture incorrecte ou d&#x27;une ouverture
+                restée sans fermeture.
+              </p>
+              <p>Tester notamment ([{}]), ([)] et une chaîne vide.</p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-97" data-ex="97" data-level="14">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">97</span>Calculatrice en notation
+                polonaise inverse
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="97"
+                  aria-label="Exercice 97 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Pile, analyse de jetons.
+            </p>
+            <div class="statement">
+              <p>
+                Évaluer une expression postfixée composée de nombres réels et
+                des opérateurs +, -, *, /, séparés par des espaces. Par exemple,
+                2 3 4 * + doit donner 14.
+              </p>
+              <p>
+                Traiter les nombres négatifs, les opérateurs sans assez
+                d&#x27;opérandes, les jetons inconnus, la division par zéro et
+                les valeurs résiduelles.
+              </p>
+              <p>
+                Ne pas utiliser d&#x27;évaluateur d&#x27;expressions externe.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-98" data-ex="98" data-level="14">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">98</span>Interpréteur
+                d&#x27;expressions mathématiques
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="98"
+                  aria-label="Exercice 98 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Piles, analyse lexicale et
+              syntaxique.
+            </p>
+            <div class="statement">
+              <p>
+                Lire une expression infixée avec nombres décimaux, parenthèses,
+                opérateurs +, -, *, / et signe unaire. Respecter les priorités
+                et l&#x27;associativité gauche des opérateurs binaires.
+                Construire une représentation postfixée et l&#x27;évaluer avec
+                l&#x27;exercice précédent, en distinguant les opérateurs
+                unaires. Détecter les erreurs syntaxiques et donner leur
+                position.
+              </p>
+              <p>Tester 2+3*4, -(2+3)*4 et 8/4/2.</p>
+            </div>
+          </article>
+        </section>
+        <section
+          class="level"
+          id="niveau-15"
+          style="--accent: #7652a0"
+          data-level-section="15"
+        >
+          <header class="level-head">
+            <div>
+              <div class="eyebrow">CHAPITRE 15 · EX. 99–109</div>
+              <h2>Arbres et structures hiérarchiques</h2>
+            </div>
+            <span class="level-count" id="level-count-15">0/11</span>
+          </header>
+          <article class="exercise" id="ex-99" data-ex="99" data-level="15">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">99</span>Construction d&#x27;un
+                arbre binaire
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="99"
+                  aria-label="Exercice 99 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Structures récursives, allocation.
+            </p>
+            <div class="statement">
+              <p>
+                Définir un nœud contenant un entier et deux pointeurs vers ses
+                enfants. Construire dynamiquement un arbre de sept nœuds dont un
+                enfant manque à l&#x27;un des niveaux.
+              </p>
+              <p>
+                Afficher les relations parent-enfant. Fournir des fonctions de
+                création et de destruction qui libèrent chaque nœud une seule
+                fois.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-100" data-ex="100" data-level="15">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">100</span>Parcours préfixe, infixe
+                et postfixe
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="100"
+                  aria-label="Exercice 100 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Récursivité, parcours
+              d&#x27;arbres.
+            </p>
+            <div class="statement">
+              <p>
+                Reprendre l&#x27;arbre précédent et implémenter les trois
+                parcours en profondeur.
+              </p>
+              <p>
+                Afficher l&#x27;ordre des valeurs visitées et vérifier que
+                chaque parcours visite chaque nœud une seule fois.
+              </p>
+              <p>Ajouter un parcours en largeur avec une file.</p>
+              <p>Tester un arbre vide et un arbre réduit à une chaîne.</p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-101" data-ex="101" data-level="15">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">101</span>Analyse de la structure
+                d&#x27;un arbre
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="101"
+                  aria-label="Exercice 101 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Récursivité, hauteur, profondeur.
+            </p>
+            <div class="statement">
+              <p>
+                Calculer le nombre de nœuds, le nombre de feuilles, la hauteur
+                en nombre de niveaux et le nombre de nœuds à une profondeur
+                donnée.
+              </p>
+              <p>
+                Définir la hauteur de l&#x27;arbre vide à zéro. Déterminer si
+                chaque nœud a zéro ou deux enfants et si l&#x27;arbre est
+                équilibré au sens de la différence de hauteur au plus un.
+              </p>
+              <p>Tester plusieurs formes d&#x27;arbre.</p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-102" data-ex="102" data-level="15">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">102</span>Arbre binaire de
+                recherche
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="102"
+                  aria-label="Exercice 102 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Insertion, recherche ordonnée.
+            </p>
+            <div class="statement">
+              <p>
+                Créer un arbre binaire de recherche d&#x27;entiers. Insérer les
+                valeurs, rechercher une clé et afficher les clés dans
+                l&#x27;ordre croissant. Représenter les doublons par un compteur
+                associé au nœud.
+              </p>
+              <p>
+                Comparer la hauteur et le coût de recherche pour des insertions
+                triées et aléatoires.
+              </p>
+              <p>Vérifier l&#x27;invariant d&#x27;ordre.</p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-103" data-ex="103" data-level="15">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">103</span>Suppression dans un
+                arbre binaire de recherche
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="103"
+                  aria-label="Exercice 103 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Pointeurs, réorganisation.
+            </p>
+            <div class="statement">
+              <p>
+                Compléter l&#x27;arbre précédent par une suppression
+                d&#x27;occurrence.
+              </p>
+              <p>
+                Traiter une clé absente, un nœud feuille, un nœud à un enfant,
+                un nœud à deux enfants et la racine. Décrémenter le compteur
+                avant de supprimer un nœud portant des doublons.
+              </p>
+              <p>
+                Vérifier l&#x27;ordre, les effectifs et l&#x27;intégrité de
+                l&#x27;arbre après chaque suppression.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-104" data-ex="104" data-level="15">
+            <div class="exercise-head">
+              <h3><span class="exercise-number">104</span>Arbre AVL</h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="104"
+                  aria-label="Exercice 104 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Hauteurs, rotations, équilibrage.
+            </p>
+            <div class="statement">
+              <p>
+                Transformer l&#x27;arbre de recherche en AVL. Après chaque
+                insertion et suppression, maintenir l&#x27;écart de hauteur des
+                sous-arbres à un au maximum. Implémenter et tester les rotations
+                simples et doubles. Utiliser des séquences provoquant chaque
+                déséquilibre.
+              </p>
+              <p>
+                Comparer la hauteur obtenue à celle d&#x27;un arbre de recherche
+                non équilibré.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-105" data-ex="105" data-level="15">
+            <div class="exercise-head">
+              <h3><span class="exercise-number">105</span>Tas binaire</h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="105"
+                  aria-label="Exercice 105 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Tableau, indices, invariant de tas.
+            </p>
+            <div class="statement">
+              <p>
+                Créer un tas minimum d&#x27;entiers stocké dans un tableau
+                dynamique. Fournir insertion, consultation du minimum et
+                extraction du minimum. Construire également un tas à partir
+                d&#x27;un tableau existant.
+              </p>
+              <p>
+                Vérifier l&#x27;invariant après chaque opération et comparer le
+                coût d&#x27;une construction globale à celui des insertions
+                successives.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-106" data-ex="106" data-level="15">
+            <div class="exercise-head">
+              <h3><span class="exercise-number">106</span>File de priorité</h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="106"
+                  aria-label="Exercice 106 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Tas binaire, structures.
+            </p>
+            <div class="statement">
+              <p>
+                Utiliser le tas précédent pour stocker des demandes comportant
+                un identifiant, une priorité et un ordre d&#x27;arrivée.
+                Extraire d&#x27;abord la priorité la plus élevée ; à priorité
+                égale, respecter l&#x27;ordre d&#x27;arrivée. Simuler une série
+                de demandes et permettre la modification d&#x27;une priorité.
+              </p>
+              <p>Vérifier les résultats face à une file de référence simple.</p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-107" data-ex="107" data-level="15">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">107</span>Arbre d&#x27;expressions
+                arithmétiques
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="107"
+                  aria-label="Exercice 107 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Arbres, piles, analyse syntaxique.
+            </p>
+            <div class="statement">
+              <p>
+                Construire un arbre d&#x27;expression à partir de la notation
+                postfixée de l&#x27;exercice 97. Les feuilles portent des
+                nombres et les nœuds internes des opérateurs. Évaluer
+                l&#x27;arbre, reconstruire une expression infixée correctement
+                parenthésée et produire sa notation préfixe. Détecter les
+                entrées invalides et libérer les arbres partiellement construits
+                en cas d&#x27;erreur.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-108" data-ex="108" data-level="15">
+            <div class="exercise-head">
+              <h3><span class="exercise-number">108</span>Arbre de Huffman</h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="108"
+                  aria-label="Exercice 108 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Fréquences, file de priorité,
+              arbres.
+            </p>
+            <div class="statement">
+              <p>
+                À partir d&#x27;une chaîne d&#x27;octets, calculer les
+                fréquences, construire un arbre de Huffman et attribuer des
+                codes binaires préfixes. Encoder et décoder la chaîne, puis
+                vérifier l&#x27;identité des données.
+              </p>
+              <p>
+                Définir une règle déterministe pour les égalités de fréquence et
+                traiter les entrées vides ou ne contenant qu&#x27;un symbole.
+              </p>
+              <p>Mesurer le nombre de bits codés hors métadonnées.</p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-109" data-ex="109" data-level="15">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">109</span>Dictionnaire basé sur un
+                trie
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="109"
+                  aria-label="Exercice 109 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Arbres préfixes, chaînes.
+            </p>
+            <div class="statement">
+              <p>
+                Créer un dictionnaire de mots ASCII minuscules. Fournir
+                insertion, recherche exacte, recherche de préfixe, énumération
+                des mots commençant par un préfixe et suppression. Distinguer
+                une fin de mot d&#x27;un simple préfixe. Libérer les branches
+                devenues inutiles sans supprimer des mots partageant le même
+                préfixe.
+              </p>
+            </div>
+          </article>
+        </section>
+        <section
+          class="level"
+          id="niveau-16"
+          style="--accent: #226e78"
+          data-level-section="16"
+        >
+          <header class="level-head">
+            <div>
+              <div class="eyebrow">CHAPITRE 16 · EX. 110–115</div>
+              <h2>Tables de hachage</h2>
+            </div>
+            <span class="level-count" id="level-count-16">0/6</span>
+          </header>
+          <article class="exercise" id="ex-110" data-ex="110" data-level="16">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">110</span>Création d&#x27;une
+                fonction de hachage
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="110"
+                  aria-label="Exercice 110 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Entiers non signés, chaînes,
+              modulo.
+            </p>
+            <div class="statement">
+              <p>
+                Concevoir deux fonctions déterministes transformant une chaîne
+                d&#x27;octets en entier non signé. Répartir un même corpus de
+                mots dans 101 cases et compter les collisions et les effectifs.
+              </p>
+              <p>
+                Comparer les distributions, y compris pour des mots très
+                similaires.
+              </p>
+              <p>
+                Ne pas présenter ces fonctions comme des fonctions
+                cryptographiques.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-111" data-ex="111" data-level="16">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">111</span>Table de hachage
+                d&#x27;entiers
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="111"
+                  aria-label="Exercice 111 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Tableaux, indexation.
+            </p>
+            <div class="statement">
+              <p>
+                Créer une table de 17 cases associant une clé entière non
+                négative à une valeur. Dans cette première version, utiliser un
+                état occupé ou libre et signaler explicitement les collisions
+                sans écraser une clé différente. Fournir insertion, consultation
+                et mise à jour. Construire des jeux d&#x27;essai qui provoquent
+                des collisions.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-112" data-ex="112" data-level="16">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">112</span>Collisions par chaînage
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="112"
+                  aria-label="Exercice 112 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Tables de hachage, listes.
+            </p>
+            <div class="statement">
+              <p>
+                Remplacer chaque case de la table par une liste de couples
+                clé-valeur. Permettre l&#x27;insertion, la recherche, la mise à
+                jour et la suppression.
+              </p>
+              <p>
+                Vérifier les clés partageant une même case et libérer toutes les
+                listes.
+              </p>
+              <p>
+                Mesurer la longueur moyenne et maximale des chaînes selon le
+                nombre de clés.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-113" data-ex="113" data-level="16">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">113</span>Collisions par adressage
+                ouvert
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="113"
+                  aria-label="Exercice 113 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Sondage linéaire, états de cases.
+            </p>
+            <div class="statement">
+              <p>
+                Implémenter une table de hachage à adressage ouvert par sondage
+                linéaire. Distinguer les cases libres, occupées et supprimées
+                afin de préserver les recherches après effacement. Limiter le
+                nombre de sondages à la capacité de la table.
+              </p>
+              <p>
+                Tester les collisions, les suppressions intermédiaires et la
+                table pleine.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-114" data-ex="114" data-level="16">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">114</span>Redimensionnement
+                d&#x27;une table
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="114"
+                  aria-label="Exercice 114 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Facteur de charge, réhachage.
+            </p>
+            <div class="statement">
+              <p>
+                Compléter l&#x27;une des tables précédentes par un
+                agrandissement automatique au-delà d&#x27;un facteur de charge
+                de 0,7. Réinsérer les clés selon la nouvelle capacité et
+                préserver les données si une allocation échoue.
+              </p>
+              <p>
+                Mesurer le nombre de sondages ou de comparaisons avant et après
+                agrandissement.
+              </p>
+              <p>
+                Vérifier la recherche de toutes les clés après chaque réhachage.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-115" data-ex="115" data-level="16">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">115</span>Dictionnaire générique
+                clé-valeur
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="115"
+                  aria-label="Exercice 115 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> void *, callbacks, types opaques.
+            </p>
+            <div class="statement">
+              <p>
+                Créer un dictionnaire dont les fonctions de hachage,
+                d&#x27;égalité, de copie et de destruction des clés et valeurs
+                sont fournies par le client.
+              </p>
+              <p>
+                Définir précisément la propriété des objets et le comportement
+                lors d&#x27;une mise à jour.
+              </p>
+              <p>
+                Tester des clés textuelles et des clés entières avec deux types
+                de valeurs.
+              </p>
+              <p>
+                Vérifier les collisions, les suppressions et l&#x27;absence de
+                fuite mémoire.
+              </p>
+            </div>
+          </article>
+        </section>
+        <section
+          class="level"
+          id="niveau-17"
+          style="--accent: #394e91"
+          data-level-section="17"
+        >
+          <header class="level-head">
+            <div>
+              <div class="eyebrow">CHAPITRE 17 · EX. 116–126</div>
+              <h2>Théorie des graphes</h2>
+            </div>
+            <span class="level-count" id="level-count-17">0/11</span>
+          </header>
+          <article class="exercise" id="ex-116" data-ex="116" data-level="17">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">116</span>Représentation d&#x27;un
+                graphe par matrice
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="116"
+                  aria-label="Exercice 116 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Matrices d&#x27;adjacence, indices.
+            </p>
+            <div class="statement">
+              <p>
+                Créer un graphe de n sommets numérotés, représenté par une
+                matrice d&#x27;adjacence. Permettre d&#x27;ajouter et supprimer
+                des arêtes, afficher les voisins et calculer les degrés. Gérer
+                les modes orienté et non orienté, sans boucle ni arête multiple.
+              </p>
+              <p>
+                Tester les sommets isolés et vérifier la symétrie en mode non
+                orienté.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-117" data-ex="117" data-level="17">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">117</span>Représentation par
+                listes d&#x27;adjacence
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="117"
+                  aria-label="Exercice 117 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Listes chaînées, allocation.
+            </p>
+            <div class="statement">
+              <p>
+                Reprendre l&#x27;interface du graphe précédent avec des listes
+                d&#x27;adjacence.
+              </p>
+              <p>
+                Ajouter la prise en charge d&#x27;un poids entier par arête et
+                conserver une distinction entre absence d&#x27;arête et poids
+                nul.
+              </p>
+              <p>
+                Comparer les coûts mémoire des deux représentations sur des
+                graphes denses et clairsemés.
+              </p>
+              <p>Vérifier les opérations et la libération.</p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-118" data-ex="118" data-level="17">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">118</span>Parcours en largeur —
+                BFS
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="118"
+                  aria-label="Exercice 118 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> File FIFO, graphe.
+            </p>
+            <div class="statement">
+              <p>À partir d&#x27;un sommet, parcourir le graphe en largeur.</p>
+              <p>
+                Afficher l&#x27;ordre de visite, la distance en nombre
+                d&#x27;arêtes et le prédécesseur de chaque sommet accessible.
+                Reconstituer un chemin de longueur minimale vers une cible dans
+                un graphe non pondéré. Signaler les sommets inaccessibles. Fixer
+                un ordre de visite des voisins pour rendre les tests
+                reproductibles.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-119" data-ex="119" data-level="17">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">119</span>Parcours en profondeur —
+                DFS
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="119"
+                  aria-label="Exercice 119 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Pile, récursivité.
+            </p>
+            <div class="statement">
+              <p>
+                Implémenter un parcours en profondeur récursif puis itératif.
+                Enregistrer les sommets visités et afficher les relations de
+                découverte. Pour un ordre de voisins fixé, obtenir le même ordre
+                de découverte dans les deux versions.
+              </p>
+              <p>
+                Tester un graphe contenant des cycles, puis parcourir
+                l&#x27;ensemble des sommets même si le graphe est non connexe.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-120" data-ex="120" data-level="17">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">120</span>Détection de cycles
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="120"
+                  aria-label="Exercice 120 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech"><strong>Technologie :</strong> DFS, marquage.</p>
+            <div class="statement">
+              <p>
+                Écrire une fonction détectant un cycle dans un graphe non
+                orienté, puis une autre pour les graphes orientés. Distinguer
+                les arêtes vers le parent dans le premier cas et les sommets en
+                cours de parcours dans le second. Produire un exemple de cycle
+                lorsqu&#x27;il existe.
+              </p>
+              <p>
+                Tester des arbres, des graphes acycliques orientés et des
+                composantes déconnectées.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-121" data-ex="121" data-level="17">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">121</span>Recherche des
+                composantes connexes
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="121"
+                  aria-label="Exercice 121 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> BFS ou DFS, graphes non orientés.
+            </p>
+            <div class="statement">
+              <p>
+                Identifier toutes les composantes connexes d&#x27;un graphe non
+                orienté, y compris les sommets isolés. Attribuer un numéro de
+                composante à chaque sommet et afficher la taille de chaque
+                groupe.
+              </p>
+              <p>
+                Tester la fusion de deux composantes lors de l&#x27;ajout
+                d&#x27;une arête et leur séparation éventuelle après
+                suppression.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-122" data-ex="122" data-level="17">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">122</span>Algorithme de Dijkstra
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="122"
+                  aria-label="Exercice 122 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Graphes pondérés, file de priorité.
+            </p>
+            <div class="statement">
+              <p>
+                Calculer les plus courts chemins depuis un sommet pour un graphe
+                à poids non négatifs. Commencer avec une sélection linéaire,
+                puis utiliser une file de priorité. Reconstituer les chemins et
+                gérer les sommets inaccessibles, les poids nuls et les distances
+                non représentables. Rejeter les poids négatifs.
+              </p>
+              <p>Comparer les résultats et les coûts des deux versions.</p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-123" data-ex="123" data-level="17">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">123</span>Algorithme de
+                Bellman-Ford
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="123"
+                  aria-label="Exercice 123 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Relaxation, poids signés.
+            </p>
+            <div class="statement">
+              <p>
+                Calculer les plus courts chemins depuis un sommet dans un graphe
+                orienté autorisant les poids négatifs. Détecter un cycle de
+                poids négatif accessible depuis le départ et signaler les
+                sommets pour lesquels aucune distance minimale finie
+                n&#x27;existe.
+              </p>
+              <p>
+                Comparer les résultats à Dijkstra sur des poids non négatifs.
+                Protéger les calculs de distance contre les débordements.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-124" data-ex="124" data-level="17">
+            <div class="exercise-head">
+              <h3><span class="exercise-number">124</span>Algorithme A*</h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="124"
+                  aria-label="Exercice 124 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Recherche heuristique, grille.
+            </p>
+            <div class="statement">
+              <p>
+                Rechercher un chemin sur une grille rectangulaire comportant des
+                obstacles, avec déplacements horizontaux et verticaux de coût
+                un. Utiliser A* avec une distance de Manhattan.
+              </p>
+              <p>
+                Comparer le chemin et le nombre de sommets explorés à une
+                recherche en largeur et à une heuristique nulle.
+              </p>
+              <p>
+                Traiter les cibles inaccessibles et vérifier la validité de
+                chaque déplacement.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-125" data-ex="125" data-level="17">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">125</span>Algorithmes de Prim et
+                Kruskal
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="125"
+                  aria-label="Exercice 125 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Arbres couvrants, union-find.
+            </p>
+            <div class="statement">
+              <p>
+                Implémenter Prim puis Kruskal pour construire un arbre couvrant
+                de poids minimal d&#x27;un graphe non orienté pondéré connexe.
+                Pour Kruskal, créer une structure d&#x27;ensembles disjoints.
+              </p>
+              <p>
+                Vérifier le nombre d&#x27;arêtes, la connexité, l&#x27;absence
+                de cycle et l&#x27;égalité des coûts totaux. Signaler le cas non
+                connexe ou produire une forêt couvrante minimale explicitement.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-126" data-ex="126" data-level="17">
+            <div class="exercise-head">
+              <h3><span class="exercise-number">126</span>Tri topologique</h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="126"
+                  aria-label="Exercice 126 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Graphe orienté, dépendances.
+            </p>
+            <div class="statement">
+              <p>
+                Modéliser les dépendances entre tâches par un graphe orienté :
+                une arête A vers B impose d&#x27;exécuter A avant B. Produire un
+                ordre valide de réalisation, sans imposer un ordre unique
+                lorsque plusieurs sont possibles. Détecter les cycles et refuser
+                de fournir un planning invalide.
+              </p>
+              <p>
+                Tester les tâches indépendantes et les dépendances multiples.
+              </p>
+            </div>
+          </article>
+        </section>
+        <section
+          class="level"
+          id="niveau-18"
+          style="--accent: #a13f62"
+          data-level-section="18"
+        >
+          <header class="level-head">
+            <div>
+              <div class="eyebrow">CHAPITRE 18 · EX. 127–138</div>
+              <h2>Algorithmique avancée</h2>
+            </div>
+            <span class="level-count" id="level-count-18">0/12</span>
+          </header>
+          <article class="exercise" id="ex-127" data-ex="127" data-level="18">
+            <div class="exercise-head">
+              <h3><span class="exercise-number">127</span>Tours de Hanoï</h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="127"
+                  aria-label="Exercice 127 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Récursivité, récurrence.
+            </p>
+            <div class="statement">
+              <p>
+                Générer les déplacements nécessaires pour transférer n disques
+                d&#x27;une tour à une autre en respectant les règles : un seul
+                disque à la fois, aucun grand disque sur un plus petit. Simuler
+                les trois tours et vérifier chaque déplacement. Compter les
+                mouvements, établir la relation de récurrence et comparer au
+                nombre théorique. Limiter les tailles avant une génération trop
+                importante.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-128" data-ex="128" data-level="18">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">128</span>Résolution d&#x27;un
+                labyrinthe
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="128"
+                  aria-label="Exercice 128 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Backtracking, matrices.
+            </p>
+            <div class="statement">
+              <p>
+                Lire une grille de murs et de passages avec départ et arrivée.
+                Rechercher un chemin par retour arrière, sans revisiter
+                indéfiniment une case.
+              </p>
+              <p>Afficher le chemin trouvé et le nombre de cases explorées.</p>
+              <p>
+                Tester les impasses, les cycles et l&#x27;absence de solution.
+              </p>
+              <p>
+                Comparer ensuite la longueur obtenue avec celle d&#x27;un BFS.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-129" data-ex="129" data-level="18">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">129</span>Problème des N reines
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="129"
+                  aria-label="Exercice 129 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Backtracking, contraintes.
+            </p>
+            <div class="statement">
+              <p>
+                Placer N reines sur un échiquier N×N sans qu&#x27;elles
+                partagent une ligne, une colonne ou une diagonale. Générer une
+                solution puis compter toutes les solutions distinctes, sans
+                identifier les symétries.
+              </p>
+              <p>
+                Vérifier que N=4 donne 2 solutions et N=8 en donne 92. Compter
+                les états explorés et comparer deux méthodes de vérification des
+                contraintes.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-130" data-ex="130" data-level="18">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">130</span>Résolveur de Sudoku
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="130"
+                  aria-label="Exercice 130 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Backtracking, contraintes, masques.
+            </p>
+            <div class="statement">
+              <p>Lire une grille 9×9 où zéro représente une case vide.</p>
+              <p>
+                Vérifier la cohérence des indices initiaux, puis compléter la
+                grille en respectant lignes, colonnes et blocs 3×3. Distinguer
+                grille invalide, absence de solution et solution trouvée.
+              </p>
+              <p>
+                Ajouter une recherche limitée à deux solutions pour déterminer
+                si la solution est unique.
+              </p>
+              <p>
+                Mesurer le nombre d&#x27;essais et tester des grilles variées.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-131" data-ex="131" data-level="18">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">131</span>Fibonacci avec
+                mémoïsation
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="131"
+                  aria-label="Exercice 131 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Programmation dynamique,
+              récursivité.
+            </p>
+            <div class="statement">
+              <p>Reprendre la suite de Fibonacci avec F0=0 et F1=1.</p>
+              <p>
+                Ajouter une version récursive mémorisant les résultats déjà
+                calculés, puis comparer avec les versions naïve et itérative.
+                Compter appels et additions, comparer la mémoire auxiliaire et
+                traiter les rangs hors plage de uint64_t avant le calcul. Éviter
+                les essais naïfs trop longs.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-132" data-ex="132" data-level="18">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">132</span>Problème du rendu de
+                monnaie
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="132"
+                  aria-label="Exercice 132 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Algorithmes gloutons, programmation
+              dynamique.
+            </p>
+            <div class="statement">
+              <p>
+                Pour un montant entier et un ensemble de pièces de valeurs
+                positives disponibles en quantité illimitée, déterminer un rendu
+                minimisant le nombre de pièces. Implémenter une stratégie
+                gloutonne et une méthode dynamique.
+              </p>
+              <p>
+                Tester les pièces 1, 3, 4 et le montant 6 ; prévoir également un
+                montant impossible.
+              </p>
+              <p>
+                Comparer les résultats et reconstruire la composition du rendu.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-133" data-ex="133" data-level="18">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">133</span>Problème du sac à dos
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="133"
+                  aria-label="Exercice 133 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Optimisation, programmation
+              dynamique.
+            </p>
+            <div class="statement">
+              <p>
+                Pour des objets de poids entiers strictement positifs et de
+                valeurs entières non négatives, choisir un sous-ensemble de
+                valeur maximale ne dépassant pas une capacité donnée. Chaque
+                objet ne peut être pris qu&#x27;une fois. Commencer par une
+                recherche exhaustive sur de petits ensembles, puis réaliser une
+                méthode dynamique. Restituer les objets choisis et comparer les
+                coûts et les résultats.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-134" data-ex="134" data-level="18">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">134</span>Plus longue
+                sous-séquence commune
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="134"
+                  aria-label="Exercice 134 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Programmation dynamique, chaînes.
+            </p>
+            <div class="statement">
+              <p>
+                Trouver une sous-séquence de longueur maximale commune à deux
+                chaînes ASCII, sans exiger que ses caractères soient contigus.
+                Retourner sa longueur et reconstruire une solution.
+              </p>
+              <p>
+                Tester ABCBDAB et BDCABA, pour lesquelles la longueur maximale
+                vaut 4.
+              </p>
+              <p>
+                Comparer la mémoire d&#x27;une table complète à celle d&#x27;une
+                version calculant seulement la longueur.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-135" data-ex="135" data-level="18">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">135</span>Distance de Levenshtein
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="135"
+                  aria-label="Exercice 135 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Programmation dynamique, édition de
+              chaînes.
+            </p>
+            <div class="statement">
+              <p>
+                Calculer le nombre minimal d&#x27;insertions, suppressions et
+                substitutions d&#x27;un caractère nécessaires pour transformer
+                une chaîne ASCII en une autre, avec coût un pour chaque
+                opération.
+              </p>
+              <p>
+                Vérifier que kitten et sitting ont une distance de 3. Restituer
+                une suite optimale d&#x27;opérations et tester les chaînes vides
+                et identiques.
+              </p>
+              <p>Mesurer le coût selon les longueurs.</p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-136" data-ex="136" data-level="18">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">136</span>Recherche de motifs par
+                KMP
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="136"
+                  aria-label="Exercice 136 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Chaînes, préfixes, complexité.
+            </p>
+            <div class="statement">
+              <p>
+                Implémenter la recherche de toutes les occurrences d&#x27;un
+                motif non vide dans un texte en utilisant l&#x27;algorithme de
+                Knuth-Morris-Pratt. Inclure les occurrences qui se chevauchent ;
+                par exemple ABA dans ABABA apparaît aux positions 0 et 2.
+              </p>
+              <p>
+                Comparer au parcours naïf et compter les comparaisons sur des
+                textes répétitifs. Justifier le coût du prétraitement et de la
+                recherche.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-137" data-ex="137" data-level="18">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">137</span>Multiplication de
+                matrices
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="137"
+                  aria-label="Exercice 137 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Tableaux dynamiques, calcul
+              numérique.
+            </p>
+            <div class="statement">
+              <p>
+                Créer une bibliothèque de matrices de réels stockées dans des
+                tableaux contigus. Fournir création, destruction, saisie,
+                affichage et multiplication lorsque les dimensions sont
+                compatibles.
+              </p>
+              <p>Contrôler les produits de tailles avant allocation.</p>
+              <p>
+                Comparer deux ordres de parcours des boucles sur des matrices de
+                tailles variées et vérifier les résultats avec une tolérance
+                numérique.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-138" data-ex="138" data-level="18">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">138</span>Approximation de racines
+                par la méthode de Newton
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="138"
+                  aria-label="Exercice 138 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Calcul numérique, pointeurs de
+              fonctions.
+            </p>
+            <div class="statement">
+              <p>
+                Écrire une fonction approchant une racine d&#x27;une fonction
+                réelle à partir de sa dérivée et d&#x27;une estimation initiale.
+                Transmettre les deux fonctions par pointeurs.
+              </p>
+              <p>
+                Prévoir une tolérance, un nombre maximal d&#x27;itérations, une
+                dérivée trop proche de zéro et des résultats non finis.
+              </p>
+              <p>Tester sur x²−2 et x³−x−2 avec plusieurs points de départ.</p>
+              <p>
+                Afficher le résidu et expliquer les échecs éventuels sans
+                supposer la convergence.
+              </p>
+            </div>
+          </article>
+        </section>
+        <footer class="footer">
+          <span>Parcours C · Prolongement pédagogique · 2026</span
+          ><a class="backtop" href="#haut">Retour en haut ↑</a>
+        </footer>
+      </main>
+    </div>
+    <script>
+      "use strict";
+      const KEY = "c-brest-2026-volume iii-v1";
+      const checks = [...document.querySelectorAll("input[data-id]")];
+      const cards = [...document.querySelectorAll(".exercise")];
+      const sections = [...document.querySelectorAll(".level")];
+      let done = new Set();
+      function storageWarning() {
+        document.getElementById("storage-info").textContent =
+          "Stockage local indisponible : suivi valable pour cette ouverture uniquement.";
+      }
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY) || "[]");
+        if (Array.isArray(saved))
+          done = new Set(
+            saved.filter(
+              (n) =>
+                Number.isInteger(n) &&
+                checks.some((c) => Number(c.dataset.id) === n),
+            ),
+          );
+      } catch (e) {
+        storageWarning();
+      }
+      function save() {
+        try {
+          localStorage.setItem(KEY, JSON.stringify([...done]));
+        } catch (e) {
+          storageWarning();
+        }
+      }
+      const search = document.getElementById("search"),
+        filter = document.getElementById("filter");
+      function normalize(t) {
+        return t
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+      }
+      function applyFilter() {
+        const q = normalize(search.value.trim());
+        let count = 0;
+        cards.forEach((c) => {
+          const d = done.has(Number(c.dataset.ex));
+          const matches =
+            normalize(c.textContent).includes(q) &&
+            (filter.value === "all" || (filter.value === "done" ? d : !d));
+          c.hidden = !matches;
+          if (matches) count++;
+        });
+        sections.forEach(
+          (s) =>
+            (s.hidden = ![...s.querySelectorAll(".exercise")].some(
+              (c) => !c.hidden,
+            )),
+        );
+        document.getElementById("empty").hidden = count !== 0;
+      }
+      function update() {
+        checks.forEach((c) => {
+          c.checked = done.has(Number(c.dataset.id));
+          c.closest("article").classList.toggle("is-done", c.checked);
+        });
+        document.getElementById("progress-text").textContent =
+          done.size + " / 59";
+        document.getElementById("progress-fill").style.width =
+          (done.size / 59) * 100 + "%";
+        document
+          .getElementById("progress-track")
+          .setAttribute("aria-valuenow", done.size);
+        sections.forEach((s) => {
+          const list = [...s.querySelectorAll(".exercise")];
+          const txt =
+            list.filter((c) => done.has(Number(c.dataset.ex))).length +
+            "/" +
+            list.length;
+          document.getElementById(
+            "level-count-" + s.dataset.levelSection,
+          ).textContent = txt;
+          document.getElementById(
+            "nav-count-" + s.dataset.levelSection,
+          ).textContent = txt;
+        });
+        applyFilter();
+      }
+      checks.forEach((c) =>
+        c.addEventListener("change", () => {
+          const id = Number(c.dataset.id);
+          if (c.checked) done.add(id);
+          else done.delete(id);
+          save();
+          update();
+        }),
+      );
+      search.addEventListener("input", applyFilter);
+      filter.addEventListener("change", applyFilter);
+      document.getElementById("resume").addEventListener("click", () => {
+        search.value = "";
+        filter.value = "all";
+        applyFilter();
+        const next = cards.find((c) => !done.has(Number(c.dataset.ex)));
+        if (next) {
+          next.scrollIntoView({ block: "start" });
+          next.querySelector("input").focus({ preventScroll: true });
+        } else alert("Les 59 exercices sont terminés !");
+      });
+      document.getElementById("reset").addEventListener("click", () => {
+        if (confirm("Effacer les marques de progression de ce cahier ?")) {
+          done.clear();
+          save();
+          update();
+        }
+      });
+      document
+        .getElementById("print")
+        .addEventListener("click", () => window.print());
+      document.querySelectorAll("nav a").forEach((a) =>
+        a.addEventListener("click", () => {
+          if (document.querySelector(a.getAttribute("href")).hidden) {
+            search.value = "";
+            filter.value = "all";
+            applyFilter();
+          }
+        }),
+      );
+      update();
+    </script>
+  </body>
+</html>

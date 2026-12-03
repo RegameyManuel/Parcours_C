@@ -1,20 +1,1935 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Maîtrise approfondie du C — Parcours C</title><style>
-:root{color-scheme:light;--ink:#172a38;--muted:#506372;--line:#dce4e9;--paper:#fff;--bg:#edf2f5;--blue:#17445c}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1rem}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button,select{cursor:pointer}a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d68a24;outline-offset:3px}.hero{background:linear-gradient(115deg,#112f43,#20566d);color:white;padding:2.6rem max(1.25rem,calc((100vw - 1300px)/2));border-bottom:5px solid #56b5bc}.hero .eyebrow{color:#b4dce4}.eyebrow{font-size:.73rem;font-weight:750;letter-spacing:.11em}.hero h1{font-size:clamp(2rem,4vw,3rem);line-height:1.13;margin:.5rem 0}.hero p{margin:.5rem 0;color:#e3edf2}.hero .meta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.3rem}.meta span{font-size:.85rem;border:1px solid #ffffff50;border-radius:5px;padding:.25rem .65rem}.layout{max-width:1340px;margin:auto;padding:1.5rem 1.25rem 3rem;display:grid;grid-template-columns:270px minmax(0,1fr);gap:1.4rem;align-items:start}aside{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;background:white;border:1px solid var(--line);border-radius:10px;padding:1rem}aside h2{font-size:1rem;margin:0 0 .8rem}nav{display:grid;gap:.35rem}nav a{display:flex;align-items:flex-start;gap:.65rem;text-decoration:none;padding:.55rem;border-radius:5px;font-size:.86rem;line-height:1.35;border-left:3px solid var(--accent)}nav a:hover{background:#edf3f6}.navnum{font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}nav small{display:block;color:var(--muted);font-size:.72rem;margin-top:.2rem}.progress-box{margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}.progress-title{display:flex;align-items:baseline;justify-content:space-between;font-size:.9rem}.progress-title strong{font-size:1.4rem;font-variant-numeric:tabular-nums}.track{background:#e2e8ec;height:9px;overflow:hidden;border-radius:10px;margin:.45rem 0}.fill{height:100%;width:0;background:#28784d;transition:width .2s}.subtle{font-size:.78rem;color:var(--muted);margin:.35rem 0}.tools{background:white;border:1px solid var(--line);border-radius:9px;padding:1rem;margin-bottom:1.2rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}.tools input[type=search]{flex:1 1 200px;min-width:0}.tools input,.tools select,.tools button,.backtop{border:1px solid #c5d2da;border-radius:5px;background:white;color:var(--ink);padding:.5rem .7rem;font-size:.87rem}.tools button:hover,.backtop:hover{background:#e8f0f3}.tools .primary{background:var(--blue);color:white;border-color:var(--blue)}.intro{padding:1rem 1.2rem;background:#fff;border:1px solid var(--line);border-radius:9px;margin-bottom:1.2rem}.intro p{margin:.2rem 0}.level{margin-bottom:1.6rem;scroll-margin-top:1rem}.level-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--accent);color:white;padding:1rem 1.2rem;border-radius:8px 8px 0 0}.level-head h2{font-size:1.27rem;margin:.1rem 0;line-height:1.3}.level-head .eyebrow{opacity:.9}.level-count{font-size:.9rem;white-space:nowrap;font-weight:700;border:1px solid #ffffff70;border-radius:5px;padding:.2rem .55rem}.exercise{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-top:0;padding:1.1rem 1.3rem;scroll-margin-top:1rem}.exercise:last-child{border-radius:0 0 8px 8px}.exercise-head{display:flex;justify-content:space-between;gap:.75rem;align-items:flex-start}.exercise h3{display:flex;align-items:baseline;gap:.6rem;font-size:1.08rem;line-height:1.4;margin:0}.exercise-number{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:800;font-size:1.25rem}.done{display:flex;align-items:center;gap:.3rem;white-space:nowrap;color:var(--muted);font-size:.8rem;cursor:pointer}.done input{accent-color:#28784d;width:17px;height:17px;cursor:pointer}.tech{color:var(--accent);font-size:.86rem;margin:.4rem 0 .8rem;font-weight:500}.statement p{margin:.42rem 0}.exercise.is-done{background:#f4faf6}.exercise.is-done .done{color:#28784d;font-weight:650}[hidden]{display:none!important}.empty{padding:1.5rem;background:white;border-radius:8px}.footer{border-top:1px solid var(--line);padding:1rem 0;color:var(--muted);font-size:.82rem;display:flex;justify-content:space-between;gap:1rem;align-items:center}.backtop{text-decoration:none;white-space:nowrap}.visually-hidden{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}noscript{display:block;background:#fff2cb;padding:1rem;margin-bottom:1rem}@media(max-width:850px){.layout{grid-template-columns:1fr;padding:1rem}aside{position:static;max-height:none}nav{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:2rem 1rem}}@media(max-width:480px){nav{grid-template-columns:1fr}.exercise{padding:1rem}.exercise-head{flex-wrap:wrap}.level-head{padding:.8rem}.footer{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fill{transition:none}}@page{size:A4;margin:14mm}@media print{body{background:white;color:black;font-size:10pt;line-height:1.4}.hero{background:white!important;color:#172a38;padding:0 0 8mm;border-bottom:2px solid #17445c}.hero h1{font-size:23pt}.hero p,.hero .eyebrow{color:#344c5b}.meta span{border-color:#aab8bf}.layout{display:block;max-width:none;padding:0}aside,.tools,.done,.level-count,.footer,.empty,noscript{display:none!important}.intro{border:0;padding:5mm 0;margin:0}.level{margin:0 0 5mm;break-before:page}.level:first-of-type{break-before:auto}.level-head{background:white!important;color:var(--accent);border-bottom:2px solid var(--accent);padding:3mm 0;break-after:avoid}.exercise{border:0;border-bottom:1px solid #dce4e9;border-left:2px solid var(--accent);padding:3mm 4mm;break-inside:avoid;background:white!important}.exercise h3{font-size:11pt}.tech{font-size:9pt;margin:1mm 0 2mm}.statement p{margin:1mm 0}.exercise[hidden],.level[hidden]{display:block!important}}
-</style></head><body id="haut"><header class="hero"><div class="eyebrow">PARCOURS C · Volume II</div><h1>Maîtrise approfondie du C</h1><p>Prolongement du cahier d’inspiration AFPA Brest 2004–2005</p><p>Édition 2026 · Énoncés progressifs, sans corrigés</p><div class="meta"><span>36 exercices</span><span>4 chapitres</span><span>C17 · GCC · Linux</span><span>Hors ligne</span></div></header><div class="layout"><aside aria-label="Sommaire et progression"><div class="progress-box"><div class="progress-title"><span>Ma progression</span><strong id="progress-text" aria-live="polite">0 / 36</strong></div><div class="track" role="progressbar" aria-label="Exercices terminés" aria-valuemin="0" aria-valuemax="36" aria-valuenow="0" id="progress-track"><div class="fill" id="progress-fill"></div></div><p class="subtle" id="storage-info">Suivi enregistré dans ce navigateur.</p></div><h2>Sommaire</h2><nav><a href="#niveau-9" style="--accent:#176b87"><span class="navnum">09</span><span>Représentation numérique et opérations binaires<small>Ex. 44–53 · <span id="nav-count-9">0/10</span></small></span></a><a href="#niveau-10" style="--accent:#28784d"><span class="navnum">10</span><span>Compréhension approfondie de la mémoire<small>Ex. 54–62 · <span id="nav-count-10">0/9</span></small></span></a><a href="#niveau-11" style="--accent:#7652a0"><span class="navnum">11</span><span>Mécanismes avancés du langage C<small>Ex. 63–71 · <span id="nav-count-11">0/9</span></small></span></a><a href="#niveau-12" style="--accent:#a34f30"><span class="navnum">12</span><span>Qualité, robustesse et débogage<small>Ex. 72–79 · <span id="nav-count-12">0/8</span></small></span></a></nav></aside><main><div class="intro"><p><strong>Objectif :</strong> Approfondir la représentation des données, la gestion de la mémoire, les mécanismes du langage et la fiabilité des programmes.</p><p>Compiler avec les avertissements activés, documenter les interfaces, vérifier les saisies et allocations, tester les cas limites. Les exercices de système utilisent POSIX lorsque nécessaire.</p><p class="subtle">Extensions pédagogiques de 2026, et non sujets originaux de l’AFPA. Les valeurs d’exemple servent de tests, pas de corrigés.</p></div><div class="tools"><label for="search" class="visually-hidden">Rechercher</label><input id="search" type="search" placeholder="Rechercher un exercice ou une notion…"><label for="filter" class="visually-hidden">Filtrer</label><select id="filter"><option value="all">Tous les exercices</option><option value="todo">À faire</option><option value="done">Terminés</option></select><button id="resume" type="button" class="primary">Reprendre</button><button type="button" id="print">Imprimer</button><button type="button" id="reset">Réinitialiser</button></div><noscript>Les énoncés restent accessibles, mais le suivi et les filtres nécessitent JavaScript.</noscript><div id="empty" class="empty" hidden>Aucun résultat.</div><section class="level" id="niveau-9" style="--accent:#176b87" data-level-section="9"><header class="level-head"><div><div class="eyebrow">CHAPITRE 09 · EX. 44–53</div><h2>Représentation numérique et opérations binaires</h2></div><span class="level-count" id="level-count-9">0/10</span></header><article class="exercise" id="ex-44" data-ex="44" data-level="9"><div class="exercise-head"><h3><span class="exercise-number">44</span>Convertisseur entre bases 2, 8, 10 et 16</h3><label class="done"><input type="checkbox" data-id="44" aria-label="Exercice 44 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> uint64_t, division entière, chaînes.</p><div class="statement"><p>Saisir une chaîne représentant un entier naturel et sa base (2, 8, 10 ou 16). Convertir cette valeur vers les trois autres bases, sans utiliser les conversions numériques de printf ou strtoull pour le traitement. Accepter les lettres hexadécimales dans les deux casses. Rejeter les chiffres incompatibles avec la base, les chaînes vides et les dépassements de uint64_t.</p></div></article><article class="exercise" id="ex-45" data-ex="45" data-level="9"><div class="exercise-head"><h3><span class="exercise-number">45</span>Représentation des entiers négatifs</h3><label class="done"><input type="checkbox" data-id="45" aria-label="Exercice 45 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Types de largeur fixe, complément à deux.</p><div class="statement"><p>Saisir un entier compris entre -128 et 127.</p><p>Afficher sa représentation en complément à deux sur huit bits et interpréter en retour un motif de huit bits comme entier signé. Étendre le programme à 16 et 32 bits.</p><p>Tester les deux bornes, zéro et -1 sans effectuer de débordement signé ni dépendre d&#x27;une conversion hors plage vers un type signé.</p></div></article><article class="exercise" id="ex-46" data-ex="46" data-level="9"><div class="exercise-head"><h3><span class="exercise-number">46</span>Détection des débordements arithmétiques</h3><label class="done"><input type="checkbox" data-id="46" aria-label="Exercice 46 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> stdint.h, limits.h, arithmétique.</p><div class="statement"><p>Créer des fonctions d&#x27;addition, de soustraction et de multiplication contrôlées pour int32_t et uint32_t. Chaque fonction indique si le résultat est représentable et ne modifie la sortie qu&#x27;en cas de succès.</p><p>Ajouter la division contrôlée, notamment par zéro et pour INT32_MIN divisé par -1.</p><p>Tester chaque opération aux limites des types, sans provoquer de débordement signé.</p></div></article><article class="exercise" id="ex-47" data-ex="47" data-level="9"><div class="exercise-head"><h3><span class="exercise-number">47</span>Manipulation individuelle des bits</h3><label class="done"><input type="checkbox" data-id="47" aria-label="Exercice 47 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> AND, OR, XOR, NOT, décalages.</p><div class="statement"><p>Saisir un entier non signé de 32 bits. Proposer des fonctions pour lire, mettre à 1, mettre à 0 et inverser un bit de rang choisi, puis compter les bits à 1.</p><p>Afficher le motif avant et après chaque opération. Rejeter les indices hors de 0 à 31 et tester les bits extrêmes.</p></div></article><article class="exercise" id="ex-48" data-ex="48" data-level="9"><div class="exercise-head"><h3><span class="exercise-number">48</span>Gestion d&#x27;un registre de configuration</h3><label class="done"><input type="checkbox" data-id="48" aria-label="Exercice 48 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Masques binaires, uint8_t.</p><div class="statement"><p>Simuler un registre de huit bits : bit 0 activation, bits 1 à 3 canal (0–7), bits 4 à 5 vitesse (0–3), bits 6 à 7 mode (0–3). Créer un menu permettant de lire et modifier chaque champ indépendamment.</p><p>Vérifier qu&#x27;une modification ne change aucun autre champ.</p><p>Tester toutes les valeurs possibles de chaque champ.</p></div></article><article class="exercise" id="ex-49" data-ex="49" data-level="9"><div class="exercise-head"><h3><span class="exercise-number">49</span>Empaquetage de plusieurs informations</h3><label class="done"><input type="checkbox" data-id="49" aria-label="Exercice 49 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Masques, décalages, champs de bits.</p><div class="statement"><p>Coder dans un uint32_t un identifiant de capteur sur 10 bits, un état sur 3 bits, une mesure entière non signée sur 16 bits et trois indicateurs booléens.</p><p>Définir précisément les positions. Écrire les fonctions d&#x27;encodage et de décodage, puis vérifier leur réciprocité.</p><p>Comparer avec une structure à champs de bits et expliquer pourquoi sa disposition mémoire n&#x27;est pas un format d&#x27;échange portable.</p></div></article><article class="exercise" id="ex-50" data-ex="50" data-level="9"><div class="exercise-head"><h3><span class="exercise-number">50</span>Détection de l&#x27;endianness</h3><label class="done"><input type="checkbox" data-id="50" aria-label="Exercice 50 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> unsigned char, représentation mémoire.</p><div class="statement"><p>Observer les quatre octets d&#x27;un uint32_t initialisé à 0x12345678, dans leur ordre d&#x27;adresses croissantes. Identifier l&#x27;ordre des octets de la machine ou signaler un ordre différent. Écrire des fonctions de sérialisation et désérialisation d&#x27;un uint32_t en ordre big endian, indépendantes de la machine.</p><p>Vérifier les octets produits.</p></div></article><article class="exercise" id="ex-51" data-ex="51" data-level="9"><div class="exercise-head"><h3><span class="exercise-number">51</span>Exploration de la représentation des flottants</h3><label class="done"><input type="checkbox" data-id="51" aria-label="Exercice 51 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> float.h, IEEE 754, memcpy.</p><div class="statement"><p>Afficher les octets de plusieurs float : 0, -0, 1, -2,5, une valeur très petite et une grande valeur.</p><p>Vérifier les caractéristiques de la représentation avant d&#x27;interpréter le format IEEE 754 binary32 ; si elles ne correspondent pas, signaler que le décodage n&#x27;est pas pris en charge. Extraire signe, exposant et fraction sans violation d&#x27;aliasing.</p><p>Comparer les résultats à la valeur affichée et étudier les cas zéro, subnormal, infini et NaN.</p></div></article><article class="exercise" id="ex-52" data-ex="52" data-level="9"><div class="exercise-head"><h3><span class="exercise-number">52</span>Calcul d&#x27;un bit de parité</h3><label class="done"><input type="checkbox" data-id="52" aria-label="Exercice 52 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Opérations bit à bit, octets.</p><div class="statement"><p>Calculer le bit de parité paire et impaire d&#x27;une donnée de sept bits, puis construire un octet contenant donnée et parité.</p><p>Vérifier un octet reçu. Simuler l&#x27;inversion d&#x27;un puis de deux bits et relever les erreurs détectées ou non.</p><p>Ne pas utiliser de bibliothèque de calcul de parité.</p></div></article><article class="exercise" id="ex-53" data-ex="53" data-level="9"><div class="exercise-head"><h3><span class="exercise-number">53</span>Calcul d&#x27;un CRC</h3><label class="done"><input type="checkbox" data-id="53" aria-label="Exercice 53 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Arithmétique binaire, polynômes.</p><div class="statement"><p>Implémenter CRC-8/SMBUS (polynôme 0x07, initialisation 0, sans réflexion, XOR final 0). Calculer le CRC d&#x27;un tableau d&#x27;octets et vérifier que la chaîne ASCII 123456789 donne 0xF4.</p><p>Ajouter une vérification de trame et simuler plusieurs corruptions.</p><p>Comparer avec la parité de l&#x27;exercice précédent, sans supposer que toutes les erreurs sont détectées.</p></div></article></section><section class="level" id="niveau-10" style="--accent:#28784d" data-level-section="10"><header class="level-head"><div><div class="eyebrow">CHAPITRE 10 · EX. 54–62</div><h2>Compréhension approfondie de la mémoire</h2></div><span class="level-count" id="level-count-10">0/9</span></header><article class="exercise" id="ex-54" data-ex="54" data-level="10"><div class="exercise-head"><h3><span class="exercise-number">54</span>Exploration des adresses mémoire</h3><label class="done"><input type="checkbox" data-id="54" aria-label="Exercice 54 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Pile, tas, mémoire statique, %p.</p><div class="statement"><p>Déclarer des variables globales, statiques, automatiques et des objets alloués dynamiquement.</p><p>Afficher leurs adresses et tailles, y compris dans deux appels imbriqués. Observer plusieurs exécutions. Décrire ce qui est constaté sur cette machine sans déduire une disposition imposée par le langage C. Ne jamais déréférencer un pointeur après la fin de vie de son objet.</p></div></article><article class="exercise" id="ex-55" data-ex="55" data-level="10"><div class="exercise-head"><h3><span class="exercise-number">55</span>Durée de vie et visibilité des variables</h3><label class="done"><input type="checkbox" data-id="55" aria-label="Exercice 55 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> static, extern, portée, liaison.</p><div class="statement"><p>Construire un programme composé de trois fichiers C et d&#x27;un en-tête. Mettre en évidence une variable locale recréée à chaque appel, une locale statique conservant sa valeur, une globale partagée et une globale privée à un fichier.</p><p>Vérifier les effets de plusieurs appels et expliquer les différences entre portée, durée de vie et liaison. Isoler les éventuels essais de compilation volontairement invalides.</p></div></article><article class="exercise" id="ex-56" data-ex="56" data-level="10"><div class="exercise-head"><h3><span class="exercise-number">56</span>Taille et disposition des structures</h3><label class="done"><input type="checkbox" data-id="56" aria-label="Exercice 56 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> sizeof, offsetof, _Alignof.</p><div class="statement"><p>Définir plusieurs structures contenant char, uint32_t, double et pointeurs, dans des ordres différents.</p><p>Afficher la taille, l&#x27;alignement et le décalage de chaque membre. Représenter les octets de remplissage sans leur attribuer une valeur définie.</p><p>Comparer les tailles mesurées aux tailles de chaque champ.</p></div></article><article class="exercise" id="ex-57" data-ex="57" data-level="10"><div class="exercise-head"><h3><span class="exercise-number">57</span>Optimisation de l&#x27;organisation d&#x27;une structure</h3><label class="done"><input type="checkbox" data-id="57" aria-label="Exercice 57 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Alignement, padding, tableaux.</p><div class="statement"><p>Concevoir une structure de mesure comportant un identifiant, deux booléens, un double et un horodatage uint64_t. Proposer plusieurs ordres de déclaration et comparer leurs tailles pour un tableau de 10 000 mesures. Préserver les types et les données.</p><p>Ne pas imposer de structure packed ; justifier le compromis retenu et distinguer format mémoire et format de stockage.</p></div></article><article class="exercise" id="ex-58" data-ex="58" data-level="10"><div class="exercise-head"><h3><span class="exercise-number">58</span>Réimplémentation de memcpy et memmove</h3><label class="done"><input type="checkbox" data-id="58" aria-label="Exercice 58 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> void *, unsigned char *, size_t.</p><div class="statement"><p>Écrire deux fonctions de copie de n octets, l&#x27;une réservée aux zones disjointes, l&#x27;autre acceptant leur chevauchement.</p><p>Tester les copies vers la gauche, vers la droite, sur la même zone et de taille nulle. Éviter les comparaisons relationnelles de pointeurs vers des objets distincts ; si nécessaire, utiliser un stockage temporaire et expliciter son coût et ses échecs.</p><p>Comparer le résultat à memcpy et memmove uniquement dans les tests.</p></div></article><article class="exercise" id="ex-59" data-ex="59" data-level="10"><div class="exercise-head"><h3><span class="exercise-number">59</span>Réimplémentation de memset et memcmp</h3><label class="done"><input type="checkbox" data-id="59" aria-label="Exercice 59 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Pointeurs génériques, octets.</p><div class="statement"><p>Écrire une fonction remplissant n octets par une valeur convertie en unsigned char, puis une fonction comparant lexicographiquement deux zones de n octets. La comparaison doit renvoyer un résultat négatif, nul ou positif selon le premier octet différent.</p><p>Tester des octets supérieurs à 127, des zones égales et des tailles nulles.</p><p>Ne pas utiliser les fonctions standard correspondantes dans l&#x27;implémentation.</p></div></article><article class="exercise" id="ex-60" data-ex="60" data-level="10"><div class="exercise-head"><h3><span class="exercise-number">60</span>Gestion d&#x27;un ensemble d&#x27;objets préalloués</h3><label class="done"><input type="checkbox" data-id="60" aria-label="Exercice 60 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Memory pool, tableaux, structures.</p><div class="statement"><p>Créer un ensemble fixe de 32 objets représentant des mesures. Fournir des fonctions pour réserver et restituer un emplacement, connaître le nombre de places disponibles et détecter une restitution invalide ou répétée. Aucun malloc après l&#x27;initialisation.</p><p>Vérifier la réutilisation des emplacements et le comportement lorsque le pool est plein.</p></div></article><article class="exercise" id="ex-61" data-ex="61" data-level="10"><div class="exercise-head"><h3><span class="exercise-number">61</span>Création d&#x27;un allocateur mémoire simplifié</h3><label class="done"><input type="checkbox" data-id="61" aria-label="Exercice 61 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Blocs libres, alignement, pointeurs.</p><div class="statement"><p>Gérer une arène de 1024 octets en proposant une réservation de blocs de taille variable et une libération. Commencer par des blocs alignés destinés à des données d&#x27;octets, avec métadonnées séparées ; ajouter le découpage et la fusion de blocs libres voisins. Rejeter les demandes trop grandes, les doubles libérations et les adresses inconnues.</p><p>Afficher l&#x27;état des blocs après chaque opération.</p><p>Ne pas prétendre remplacer malloc pour tous les types C.</p></div></article><article class="exercise" id="ex-62" data-ex="62" data-level="10"><div class="exercise-head"><h3><span class="exercise-number">62</span>Simulation de la fragmentation mémoire</h3><label class="done"><input type="checkbox" data-id="62" aria-label="Exercice 62 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Allocation, statistiques, fragmentation.</p><div class="statement"><p>Réutiliser l&#x27;allocateur précédent. Exécuter des scénarios reproductibles d&#x27;allocations et de libérations de tailles différentes.</p><p>Mesurer la mémoire libre totale, le plus grand bloc libre et le nombre de blocs libres.</p><p>Comparer deux politiques de sélection des blocs et mettre en évidence une demande refusée malgré une quantité totale suffisante.</p><p>Vérifier l&#x27;intégrité des blocs encore occupés.</p></div></article></section><section class="level" id="niveau-11" style="--accent:#7652a0" data-level-section="11"><header class="level-head"><div><div class="eyebrow">CHAPITRE 11 · EX. 63–71</div><h2>Mécanismes avancés du langage C</h2></div><span class="level-count" id="level-count-11">0/9</span></header><article class="exercise" id="ex-63" data-ex="63" data-level="11"><div class="exercise-head"><h3><span class="exercise-number">63</span>Gestion de plusieurs types de données</h3><label class="done"><input type="checkbox" data-id="63" aria-label="Exercice 63 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> union, enum.</p><div class="statement"><p>Définir un type représentant une mesure entière, flottante ou textuelle à taille fixe. Utiliser une union pour le stockage et une énumération pour identifier la nature de la mesure. Permettre la saisie et l&#x27;affichage d&#x27;un tableau de mesures hétérogènes. N&#x27;accéder qu&#x27;au membre correspondant au type enregistré.</p></div></article><article class="exercise" id="ex-64" data-ex="64" data-level="11"><div class="exercise-head"><h3><span class="exercise-number">64</span>Création d&#x27;un type de données polymorphe</h3><label class="done"><input type="checkbox" data-id="64" aria-label="Exercice 64 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Union discriminée, allocation, copie.</p><div class="statement"><p>Étendre l&#x27;exercice précédent à une valeur pouvant contenir un entier, un réel ou une chaîne allouée dynamiquement. Fournir des opérations de création, copie indépendante, comparaison (avec règle documentée entre types différents) et destruction.</p><p>Tester les changements de type et les échecs d&#x27;allocation. Aucun partage involontaire de mémoire entre copies.</p></div></article><article class="exercise" id="ex-65" data-ex="65" data-level="11"><div class="exercise-head"><h3><span class="exercise-number">65</span>Création d&#x27;une bibliothèque configurable</h3><label class="done"><input type="checkbox" data-id="65" aria-label="Exercice 65 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Préprocesseur, macros, compilation conditionnelle.</p><div class="statement"><p>Créer une bibliothèque de journalisation dont le niveau de messages et l&#x27;activation des traces sont configurables à la compilation.</p><p>Prévoir au moins trois niveaux et deux configurations de construction. Les arguments d&#x27;une trace désactivée ne doivent pas être évalués.</p><p>Tester les macros avec des expressions à effets de bord et documenter les options de compilation.</p></div></article><article class="exercise" id="ex-66" data-ex="66" data-level="11"><div class="exercise-head"><h3><span class="exercise-number">66</span>Fonction à nombre variable d&#x27;arguments</h3><label class="done"><input type="checkbox" data-id="66" aria-label="Exercice 66 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> stdarg.h, promotions.</p><div class="statement"><p>Écrire des fonctions calculant la somme et le maximum d&#x27;un nombre variable d&#x27;entiers, le nombre d&#x27;arguments étant fourni explicitement.</p><p>Réaliser une variante pour les réels.</p><p>Définir le comportement pour zéro argument.</p><p>Tester les promotions usuelles et expliquer les contraintes imposées à l&#x27;appelant, sans appeler va_arg avec un type incompatible.</p></div></article><article class="exercise" id="ex-67" data-ex="67" data-level="11"><div class="exercise-head"><h3><span class="exercise-number">67</span>Réalisation d&#x27;un printf simplifié</h3><label class="done"><input type="checkbox" data-id="67" aria-label="Exercice 67 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> stdarg.h, chaînes, sorties.</p><div class="statement"><p>Écrire une fonction de formatage prenant en charge %d, %u, %x, %c, %s et %%. Retourner le nombre de caractères écrits ou signaler une erreur. Gérer les entiers négatifs extrêmes, les formats incomplets et les conversions inconnues selon une règle documentée.</p><p>Ne pas utiliser printf ou sprintf pour effectuer les conversions ; les utiliser seulement dans les tests de comparaison.</p></div></article><article class="exercise" id="ex-68" data-ex="68" data-level="11"><div class="exercise-head"><h3><span class="exercise-number">68</span>Bibliothèque de callbacks</h3><label class="done"><input type="checkbox" data-id="68" aria-label="Exercice 68 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Pointeurs de fonctions, void *.</p><div class="statement"><p>Créer un gestionnaire d&#x27;événements permettant d&#x27;inscrire et de désinscrire jusqu&#x27;à 16 callbacks associés à des contextes utilisateur. Déclencher un événement et appeler les fonctions concernées dans un ordre défini. Préciser le comportement lors d&#x27;une inscription en double et interdire ou gérer explicitement les modifications de la liste pendant la notification.</p><p>Tester les capacités et les erreurs.</p></div></article><article class="exercise" id="ex-69" data-ex="69" data-level="11"><div class="exercise-head"><h3><span class="exercise-number">69</span>Simulation d&#x27;un système de pilotes</h3><label class="done"><input type="checkbox" data-id="69" aria-label="Exercice 69 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Structures de pointeurs de fonctions, interfaces.</p><div class="statement"><p>Définir une interface commune de pilote de capteur avec initialisation, lecture et fermeture. Implémenter deux capteurs simulés possédant des états distincts et des comportements d&#x27;erreur. Le programme principal doit utiliser exclusivement l&#x27;interface commune.</p><p>Ajouter un troisième pilote sans modifier la logique de lecture du programme principal.</p></div></article><article class="exercise" id="ex-70" data-ex="70" data-level="11"><div class="exercise-head"><h3><span class="exercise-number">70</span>Création d&#x27;une machine à états</h3><label class="done"><input type="checkbox" data-id="70" aria-label="Exercice 70 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> enum, automates finis, tables.</p><div class="statement"><p>Simuler une porte automatique avec états fermée, ouverture, ouverte, fermeture et défaut.</p><p>Traiter les événements commande, fin de course, obstacle, temporisation et réinitialisation.</p><p>Définir d&#x27;abord une table de transitions et les actions associées. Implémenter l&#x27;automate, signaler les événements non autorisés et tester une séquence normale et plusieurs défauts. La simulation ne pilote aucun matériel réel.</p></div></article><article class="exercise" id="ex-71" data-ex="71" data-level="11"><div class="exercise-head"><h3><span class="exercise-number">71</span>Bibliothèque à types opaques</h3><label class="done"><input type="checkbox" data-id="71" aria-label="Exercice 71 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Types incomplets, encapsulation, API.</p><div class="statement"><p>Reprendre une structure de file ou de liste et masquer sa représentation dans le fichier d&#x27;implémentation. Le client ne doit accéder aux données que par les fonctions déclarées dans l&#x27;en-tête. Fournir création, manipulation, consultation et destruction. Compiler un client indépendant et modifier la représentation interne sans modifier son code source.</p></div></article></section><section class="level" id="niveau-12" style="--accent:#a34f30" data-level-section="12"><header class="level-head"><div><div class="eyebrow">CHAPITRE 12 · EX. 72–79</div><h2>Qualité, robustesse et débogage</h2></div><span class="level-count" id="level-count-12">0/8</span></header><article class="exercise" id="ex-72" data-ex="72" data-level="12"><div class="exercise-head"><h3><span class="exercise-number">72</span>Diagnostic d&#x27;un programme défectueux</h3><label class="done"><input type="checkbox" data-id="72" aria-label="Exercice 72 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> GDB, points d&#x27;arrêt, pile d&#x27;appels.</p><div class="statement"><p>Créer une copie de travail d&#x27;un ancien programme de liste ou de tri et y introduire séparément un défaut de logique et un accès mémoire invalide. Compiler avec les informations de débogage. Reproduire chaque défaut, examiner les variables et la pile d&#x27;appels avec GDB, identifier sa cause et le corriger. Conserver un court rapport de diagnostic et un test de non-régression.</p></div></article><article class="exercise" id="ex-73" data-ex="73" data-level="12"><div class="exercise-head"><h3><span class="exercise-number">73</span>Recherche de fuites mémoire</h3><label class="done"><input type="checkbox" data-id="73" aria-label="Exercice 73 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Valgrind, malloc, free.</p><div class="statement"><p>Reprendre la gestion dynamique d&#x27;une classe. Dans une copie réservée aux tests, provoquer une fuite par oubli de libération, puis une autre par perte de la dernière référence. Utiliser Memcheck pour identifier les allocations concernées. Corriger le programme et vérifier les chemins normaux, les annulations et les erreurs de saisie.</p><p>Ne pas distribuer les variantes défectueuses comme versions finales.</p></div></article><article class="exercise" id="ex-74" data-ex="74" data-level="12"><div class="exercise-head"><h3><span class="exercise-number">74</span>Détection des accès mémoire invalides</h3><label class="done"><input type="checkbox" data-id="74" aria-label="Exercice 74 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> AddressSanitizer.</p><div class="statement"><p>Préparer des tests isolés reproduisant un dépassement de tableau, un use-after-free et une double libération dans des programmes de démonstration. Compiler avec AddressSanitizer et interpréter chaque rapport. Corriger les trois défauts et appliquer ensuite l&#x27;outil à une bibliothèque personnelle du volume I. Chaque test fautif doit s&#x27;exécuter dans un processus distinct.</p></div></article><article class="exercise" id="ex-75" data-ex="75" data-level="12"><div class="exercise-head"><h3><span class="exercise-number">75</span>Détection des comportements indéfinis</h3><label class="done"><input type="checkbox" data-id="75" aria-label="Exercice 75 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> UndefinedBehaviorSanitizer, types.</p><div class="statement"><p>Créer de petits programmes de test isolés contenant un débordement signé, un décalage invalide et un accès par pointeur mal aligné. Observer les diagnostics d&#x27;UBSan, puis réécrire les opérations correctement. Examiner également l&#x27;expression a[i++] = b[i++] sans l&#x27;exécuter : expliquer pourquoi les avertissements du compilateur et les sanitizers sont complémentaires.</p></div></article><article class="exercise" id="ex-76" data-ex="76" data-level="12"><div class="exercise-head"><h3><span class="exercise-number">76</span>Bibliothèque de tests unitaires</h3><label class="done"><input type="checkbox" data-id="76" aria-label="Exercice 76 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> assert, fonctions, cas limites.</p><div class="statement"><p>Écrire un mini-cadre de tests capable d&#x27;exécuter plusieurs fonctions de test, compter les réussites et échecs et retourner un code de sortie significatif.</p><p>Tester les fonctions d&#x27;échange, de tri et de listes déjà développées.</p><p>Prévoir les cas vides, les doublons, les bornes et les erreurs d&#x27;arguments prévues par les interfaces. Un échec ne doit pas empêcher les tests suivants de s&#x27;exécuter.</p></div></article><article class="exercise" id="ex-77" data-ex="77" data-level="12"><div class="exercise-head"><h3><span class="exercise-number">77</span>Génération automatique de données de test</h3><label class="done"><input type="checkbox" data-id="77" aria-label="Exercice 77 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> Pseudo-aléatoire, invariants, reproductibilité.</p><div class="statement"><p>Générer des tableaux d&#x27;entiers et des séquences d&#x27;opérations sur une liste avec une graine reproductible.</p><p>Vérifier les propriétés attendues : ordre après tri, conservation des éléments, cohérence de la taille et absence de cycle.</p><p>Comparer le résultat avec une implémentation de référence simple. En cas d&#x27;échec, enregistrer la graine et les données permettant de reproduire le défaut.</p></div></article><article class="exercise" id="ex-78" data-ex="78" data-level="12"><div class="exercise-head"><h3><span class="exercise-number">78</span>Mesure des performances</h3><label class="done"><input type="checkbox" data-id="78" aria-label="Exercice 78 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> clock_gettime, profilage, jeux de données.</p><div class="statement"><p>Comparer deux algorithmes de tri et deux méthodes de recherche sur des données de tailles variées. Séparer la génération des données et les affichages du temps mesuré. Répéter les essais, publier la médiane et une indication de dispersion. Identifier les fonctions les plus coûteuses avec un outil de profilage disponible sous Linux.</p><p>Vérifier que les résultats des algorithmes restent identiques.</p></div></article><article class="exercise" id="ex-79" data-ex="79" data-level="12"><div class="exercise-head"><h3><span class="exercise-number">79</span>Influence des optimisations GCC</h3><label class="done"><input type="checkbox" data-id="79" aria-label="Exercice 79 terminé"> Terminé</label></div><p class="tech"><strong>Technologie :</strong> GCC, assembleur, -O0, -O2, -Os.</p><div class="statement"><p>Compiler un même programme numérique et un parcours de tableau avec les trois niveaux d&#x27;optimisation. Examiner le code assembleur et les tailles d&#x27;exécutables ; mesurer les performances en veillant à ce que le résultat calculé soit observable.</p><p>Comparer les transformations, sans déduire de règle universelle à partir d&#x27;une seule machine. Confirmer l&#x27;absence de comportement indéfini connu dans les programmes testés.</p></div></article></section><footer class="footer"><span>Parcours C · Prolongement pédagogique · 2026</span><a class="backtop" href="#haut">Retour en haut ↑</a></footer></main></div><script>
-'use strict';
-const KEY='c-brest-2026-volume ii-v1';
-const checks=[...document.querySelectorAll('input[data-id]')];
-const cards=[...document.querySelectorAll('.exercise')];
-const sections=[...document.querySelectorAll('.level')];
-let done=new Set();
-function storageWarning(){document.getElementById('storage-info').textContent='Stockage local indisponible : suivi valable pour cette ouverture uniquement.';}
-try{const saved=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(saved))done=new Set(saved.filter(n=>Number.isInteger(n)&&checks.some(c=>Number(c.dataset.id)===n)));}catch(e){storageWarning();}
-function save(){try{localStorage.setItem(KEY,JSON.stringify([...done]));}catch(e){storageWarning();}}
-const search=document.getElementById('search'),filter=document.getElementById('filter');
-function normalize(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
-function applyFilter(){const q=normalize(search.value.trim());let count=0;cards.forEach(c=>{const d=done.has(Number(c.dataset.ex));const matches=normalize(c.textContent).includes(q)&&(filter.value==='all'||(filter.value==='done'?d:!d));c.hidden=!matches;if(matches)count++;});sections.forEach(s=>s.hidden=![...s.querySelectorAll('.exercise')].some(c=>!c.hidden));document.getElementById('empty').hidden=count!==0;}
-function update(){checks.forEach(c=>{c.checked=done.has(Number(c.dataset.id));c.closest('article').classList.toggle('is-done',c.checked);});document.getElementById('progress-text').textContent=done.size+' / 36';document.getElementById('progress-fill').style.width=(done.size/36*100)+'%';document.getElementById('progress-track').setAttribute('aria-valuenow',done.size);sections.forEach(s=>{const list=[...s.querySelectorAll('.exercise')];const txt=list.filter(c=>done.has(Number(c.dataset.ex))).length+'/'+list.length;document.getElementById('level-count-'+s.dataset.levelSection).textContent=txt;document.getElementById('nav-count-'+s.dataset.levelSection).textContent=txt;});applyFilter();}
-checks.forEach(c=>c.addEventListener('change',()=>{const id=Number(c.dataset.id);if(c.checked)done.add(id);else done.delete(id);save();update();}));search.addEventListener('input',applyFilter);filter.addEventListener('change',applyFilter);
-document.getElementById('resume').addEventListener('click',()=>{search.value='';filter.value='all';applyFilter();const next=cards.find(c=>!done.has(Number(c.dataset.ex)));if(next){next.scrollIntoView({block:'start'});next.querySelector('input').focus({preventScroll:true});}else alert('Les 36 exercices sont terminés !');});
-document.getElementById('reset').addEventListener('click',()=>{if(confirm('Effacer les marques de progression de ce cahier ?')){done.clear();save();update();}});document.getElementById('print').addEventListener('click',()=>window.print());document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{if(document.querySelector(a.getAttribute('href')).hidden){search.value='';filter.value='all';applyFilter();}}));update();
-</script></body></html>
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Maîtrise approfondie du C — Parcours C</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #172a38;
+        --muted: #506372;
+        --line: #dce4e9;
+        --paper: #fff;
+        --bg: #edf2f5;
+        --blue: #17445c;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 1rem;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.6 system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button,
+      select {
+        cursor: pointer;
+      }
+      a {
+        color: inherit;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #d68a24;
+        outline-offset: 3px;
+      }
+      .hero {
+        background: linear-gradient(115deg, #112f43, #20566d);
+        color: white;
+        padding: 2.6rem max(1.25rem, calc((100vw - 1300px) / 2));
+        border-bottom: 5px solid #56b5bc;
+      }
+      .hero .eyebrow {
+        color: #b4dce4;
+      }
+      .eyebrow {
+        font-size: 0.73rem;
+        font-weight: 750;
+        letter-spacing: 0.11em;
+      }
+      .hero h1 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        line-height: 1.13;
+        margin: 0.5rem 0;
+      }
+      .hero p {
+        margin: 0.5rem 0;
+        color: #e3edf2;
+      }
+      .hero .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: 1.3rem;
+      }
+      .meta span {
+        font-size: 0.85rem;
+        border: 1px solid #ffffff50;
+        border-radius: 5px;
+        padding: 0.25rem 0.65rem;
+      }
+      .layout {
+        max-width: 1340px;
+        margin: auto;
+        padding: 1.5rem 1.25rem 3rem;
+        display: grid;
+        grid-template-columns: 270px minmax(0, 1fr);
+        gap: 1.4rem;
+        align-items: start;
+      }
+      aside {
+        position: sticky;
+        top: 1rem;
+        max-height: calc(100vh - 2rem);
+        overflow: auto;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 1rem;
+      }
+      aside h2 {
+        font-size: 1rem;
+        margin: 0 0 0.8rem;
+      }
+      nav {
+        display: grid;
+        gap: 0.35rem;
+      }
+      nav a {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.65rem;
+        text-decoration: none;
+        padding: 0.55rem;
+        border-radius: 5px;
+        font-size: 0.86rem;
+        line-height: 1.35;
+        border-left: 3px solid var(--accent);
+      }
+      nav a:hover {
+        background: #edf3f6;
+      }
+      .navnum {
+        font-weight: 800;
+        color: var(--accent);
+        font-variant-numeric: tabular-nums;
+      }
+      nav small {
+        display: block;
+        color: var(--muted);
+        font-size: 0.72rem;
+        margin-top: 0.2rem;
+      }
+      .progress-box {
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--line);
+      }
+      .progress-title {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        font-size: 0.9rem;
+      }
+      .progress-title strong {
+        font-size: 1.4rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .track {
+        background: #e2e8ec;
+        height: 9px;
+        overflow: hidden;
+        border-radius: 10px;
+        margin: 0.45rem 0;
+      }
+      .fill {
+        height: 100%;
+        width: 0;
+        background: #28784d;
+        transition: width 0.2s;
+      }
+      .subtle {
+        font-size: 0.78rem;
+        color: var(--muted);
+        margin: 0.35rem 0;
+      }
+      .tools {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 1rem;
+        margin-bottom: 1.2rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        align-items: center;
+      }
+      .tools input[type="search"] {
+        flex: 1 1 200px;
+        min-width: 0;
+      }
+      .tools input,
+      .tools select,
+      .tools button,
+      .backtop {
+        border: 1px solid #c5d2da;
+        border-radius: 5px;
+        background: white;
+        color: var(--ink);
+        padding: 0.5rem 0.7rem;
+        font-size: 0.87rem;
+      }
+      .tools button:hover,
+      .backtop:hover {
+        background: #e8f0f3;
+      }
+      .tools .primary {
+        background: var(--blue);
+        color: white;
+        border-color: var(--blue);
+      }
+      .intro {
+        padding: 1rem 1.2rem;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        margin-bottom: 1.2rem;
+      }
+      .intro p {
+        margin: 0.2rem 0;
+      }
+      .level {
+        margin-bottom: 1.6rem;
+        scroll-margin-top: 1rem;
+      }
+      .level-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        background: var(--accent);
+        color: white;
+        padding: 1rem 1.2rem;
+        border-radius: 8px 8px 0 0;
+      }
+      .level-head h2 {
+        font-size: 1.27rem;
+        margin: 0.1rem 0;
+        line-height: 1.3;
+      }
+      .level-head .eyebrow {
+        opacity: 0.9;
+      }
+      .level-count {
+        font-size: 0.9rem;
+        white-space: nowrap;
+        font-weight: 700;
+        border: 1px solid #ffffff70;
+        border-radius: 5px;
+        padding: 0.2rem 0.55rem;
+      }
+      .exercise {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--accent);
+        border-top: 0;
+        padding: 1.1rem 1.3rem;
+        scroll-margin-top: 1rem;
+      }
+      .exercise:last-child {
+        border-radius: 0 0 8px 8px;
+      }
+      .exercise-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.75rem;
+        align-items: flex-start;
+      }
+      .exercise h3 {
+        display: flex;
+        align-items: baseline;
+        gap: 0.6rem;
+        font-size: 1.08rem;
+        line-height: 1.4;
+        margin: 0;
+      }
+      .exercise-number {
+        font-variant-numeric: tabular-nums;
+        color: var(--accent);
+        font-weight: 800;
+        font-size: 1.25rem;
+      }
+      .done {
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+        white-space: nowrap;
+        color: var(--muted);
+        font-size: 0.8rem;
+        cursor: pointer;
+      }
+      .done input {
+        accent-color: #28784d;
+        width: 17px;
+        height: 17px;
+        cursor: pointer;
+      }
+      .tech {
+        color: var(--accent);
+        font-size: 0.86rem;
+        margin: 0.4rem 0 0.8rem;
+        font-weight: 500;
+      }
+      .statement p {
+        margin: 0.42rem 0;
+      }
+      .exercise.is-done {
+        background: #f4faf6;
+      }
+      .exercise.is-done .done {
+        color: #28784d;
+        font-weight: 650;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .empty {
+        padding: 1.5rem;
+        background: white;
+        border-radius: 8px;
+      }
+      .footer {
+        border-top: 1px solid var(--line);
+        padding: 1rem 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        align-items: center;
+      }
+      .backtop {
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .visually-hidden {
+        position: absolute;
+        clip: rect(0, 0, 0, 0);
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+      noscript {
+        display: block;
+        background: #fff2cb;
+        padding: 1rem;
+        margin-bottom: 1rem;
+      }
+      @media (max-width: 850px) {
+        .layout {
+          grid-template-columns: 1fr;
+          padding: 1rem;
+        }
+        aside {
+          position: static;
+          max-height: none;
+        }
+        nav {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .hero {
+          padding: 2rem 1rem;
+        }
+      }
+      @media (max-width: 480px) {
+        nav {
+          grid-template-columns: 1fr;
+        }
+        .exercise {
+          padding: 1rem;
+        }
+        .exercise-head {
+          flex-wrap: wrap;
+        }
+        .level-head {
+          padding: 0.8rem;
+        }
+        .footer {
+          flex-wrap: wrap;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .fill {
+          transition: none;
+        }
+      }
+      @page {
+        size: A4;
+        margin: 14mm;
+      }
+      @media print {
+        body {
+          background: white;
+          color: black;
+          font-size: 10pt;
+          line-height: 1.4;
+        }
+        .hero {
+          background: white !important;
+          color: #172a38;
+          padding: 0 0 8mm;
+          border-bottom: 2px solid #17445c;
+        }
+        .hero h1 {
+          font-size: 23pt;
+        }
+        .hero p,
+        .hero .eyebrow {
+          color: #344c5b;
+        }
+        .meta span {
+          border-color: #aab8bf;
+        }
+        .layout {
+          display: block;
+          max-width: none;
+          padding: 0;
+        }
+        aside,
+        .tools,
+        .done,
+        .level-count,
+        .footer,
+        .empty,
+        noscript {
+          display: none !important;
+        }
+        .intro {
+          border: 0;
+          padding: 5mm 0;
+          margin: 0;
+        }
+        .level {
+          margin: 0 0 5mm;
+          break-before: page;
+        }
+        .level:first-of-type {
+          break-before: auto;
+        }
+        .level-head {
+          background: white !important;
+          color: var(--accent);
+          border-bottom: 2px solid var(--accent);
+          padding: 3mm 0;
+          break-after: avoid;
+        }
+        .exercise {
+          border: 0;
+          border-bottom: 1px solid #dce4e9;
+          border-left: 2px solid var(--accent);
+          padding: 3mm 4mm;
+          break-inside: avoid;
+          background: white !important;
+        }
+        .exercise h3 {
+          font-size: 11pt;
+        }
+        .tech {
+          font-size: 9pt;
+          margin: 1mm 0 2mm;
+        }
+        .statement p {
+          margin: 1mm 0;
+        }
+        .exercise[hidden],
+        .level[hidden] {
+          display: block !important;
+        }
+      }
+    </style>
+  </head>
+  <body id="haut">
+    <header class="hero">
+      <div class="eyebrow">PARCOURS C · Volume II</div>
+      <h1>Maîtrise approfondie du C</h1>
+      <p>Prolongement du cahier d’inspiration AFPA Brest 2004–2005</p>
+      <p>Édition 2026 · Énoncés progressifs, sans corrigés</p>
+      <div class="meta">
+        <span>36 exercices</span><span>4 chapitres</span
+        ><span>C17 · GCC · Linux</span><span>Hors ligne</span>
+      </div>
+    </header>
+    <div class="layout">
+      <aside aria-label="Sommaire et progression">
+        <div class="progress-box">
+          <div class="progress-title">
+            <span>Ma progression</span
+            ><strong id="progress-text" aria-live="polite">0 / 36</strong>
+          </div>
+          <div
+            class="track"
+            role="progressbar"
+            aria-label="Exercices terminés"
+            aria-valuemin="0"
+            aria-valuemax="36"
+            aria-valuenow="0"
+            id="progress-track"
+          >
+            <div class="fill" id="progress-fill"></div>
+          </div>
+          <p class="subtle" id="storage-info">
+            Suivi enregistré dans ce navigateur.
+          </p>
+        </div>
+        <h2>Sommaire</h2>
+        <nav>
+          <a href="#niveau-9" style="--accent: #176b87"
+            ><span class="navnum">09</span
+            ><span
+              >Représentation numérique et opérations binaires<small
+                >Ex. 44–53 · <span id="nav-count-9">0/10</span></small
+              ></span
+            ></a
+          ><a href="#niveau-10" style="--accent: #28784d"
+            ><span class="navnum">10</span
+            ><span
+              >Compréhension approfondie de la mémoire<small
+                >Ex. 54–62 · <span id="nav-count-10">0/9</span></small
+              ></span
+            ></a
+          ><a href="#niveau-11" style="--accent: #7652a0"
+            ><span class="navnum">11</span
+            ><span
+              >Mécanismes avancés du langage C<small
+                >Ex. 63–71 · <span id="nav-count-11">0/9</span></small
+              ></span
+            ></a
+          ><a href="#niveau-12" style="--accent: #a34f30"
+            ><span class="navnum">12</span
+            ><span
+              >Qualité, robustesse et débogage<small
+                >Ex. 72–79 · <span id="nav-count-12">0/8</span></small
+              ></span
+            ></a
+          >
+        </nav>
+      </aside>
+      <main>
+        <div class="intro">
+          <p>
+            <strong>Objectif :</strong> Approfondir la représentation des
+            données, la gestion de la mémoire, les mécanismes du langage et la
+            fiabilité des programmes.
+          </p>
+          <p>
+            Compiler avec les avertissements activés, documenter les interfaces,
+            vérifier les saisies et allocations, tester les cas limites. Les
+            exercices de système utilisent POSIX lorsque nécessaire.
+          </p>
+          <p class="subtle">
+            Extensions pédagogiques de 2026, et non sujets originaux de l’AFPA.
+            Les valeurs d’exemple servent de tests, pas de corrigés.
+          </p>
+        </div>
+        <div class="tools">
+          <label for="search" class="visually-hidden">Rechercher</label
+          ><input
+            id="search"
+            type="search"
+            placeholder="Rechercher un exercice ou une notion…"
+          /><label for="filter" class="visually-hidden">Filtrer</label
+          ><select id="filter">
+            <option value="all">Tous les exercices</option>
+            <option value="todo">À faire</option>
+            <option value="done">Terminés</option></select
+          ><button id="resume" type="button" class="primary">Reprendre</button
+          ><button type="button" id="print">Imprimer</button
+          ><button type="button" id="reset">Réinitialiser</button>
+        </div>
+        <noscript
+          >Les énoncés restent accessibles, mais le suivi et les filtres
+          nécessitent JavaScript.</noscript
+        >
+        <div id="empty" class="empty" hidden>Aucun résultat.</div>
+        <section
+          class="level"
+          id="niveau-9"
+          style="--accent: #176b87"
+          data-level-section="9"
+        >
+          <header class="level-head">
+            <div>
+              <div class="eyebrow">CHAPITRE 09 · EX. 44–53</div>
+              <h2>Représentation numérique et opérations binaires</h2>
+            </div>
+            <span class="level-count" id="level-count-9">0/10</span>
+          </header>
+          <article class="exercise" id="ex-44" data-ex="44" data-level="9">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">44</span>Convertisseur entre bases
+                2, 8, 10 et 16
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="44"
+                  aria-label="Exercice 44 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> uint64_t, division entière,
+              chaînes.
+            </p>
+            <div class="statement">
+              <p>
+                Saisir une chaîne représentant un entier naturel et sa base (2,
+                8, 10 ou 16). Convertir cette valeur vers les trois autres
+                bases, sans utiliser les conversions numériques de printf ou
+                strtoull pour le traitement. Accepter les lettres hexadécimales
+                dans les deux casses. Rejeter les chiffres incompatibles avec la
+                base, les chaînes vides et les dépassements de uint64_t.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-45" data-ex="45" data-level="9">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">45</span>Représentation des
+                entiers négatifs
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="45"
+                  aria-label="Exercice 45 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Types de largeur fixe, complément à
+              deux.
+            </p>
+            <div class="statement">
+              <p>Saisir un entier compris entre -128 et 127.</p>
+              <p>
+                Afficher sa représentation en complément à deux sur huit bits et
+                interpréter en retour un motif de huit bits comme entier signé.
+                Étendre le programme à 16 et 32 bits.
+              </p>
+              <p>
+                Tester les deux bornes, zéro et -1 sans effectuer de débordement
+                signé ni dépendre d&#x27;une conversion hors plage vers un type
+                signé.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-46" data-ex="46" data-level="9">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">46</span>Détection des
+                débordements arithmétiques
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="46"
+                  aria-label="Exercice 46 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> stdint.h, limits.h, arithmétique.
+            </p>
+            <div class="statement">
+              <p>
+                Créer des fonctions d&#x27;addition, de soustraction et de
+                multiplication contrôlées pour int32_t et uint32_t. Chaque
+                fonction indique si le résultat est représentable et ne modifie
+                la sortie qu&#x27;en cas de succès.
+              </p>
+              <p>
+                Ajouter la division contrôlée, notamment par zéro et pour
+                INT32_MIN divisé par -1.
+              </p>
+              <p>
+                Tester chaque opération aux limites des types, sans provoquer de
+                débordement signé.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-47" data-ex="47" data-level="9">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">47</span>Manipulation individuelle
+                des bits
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="47"
+                  aria-label="Exercice 47 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> AND, OR, XOR, NOT, décalages.
+            </p>
+            <div class="statement">
+              <p>
+                Saisir un entier non signé de 32 bits. Proposer des fonctions
+                pour lire, mettre à 1, mettre à 0 et inverser un bit de rang
+                choisi, puis compter les bits à 1.
+              </p>
+              <p>
+                Afficher le motif avant et après chaque opération. Rejeter les
+                indices hors de 0 à 31 et tester les bits extrêmes.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-48" data-ex="48" data-level="9">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">48</span>Gestion d&#x27;un
+                registre de configuration
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="48"
+                  aria-label="Exercice 48 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Masques binaires, uint8_t.
+            </p>
+            <div class="statement">
+              <p>
+                Simuler un registre de huit bits : bit 0 activation, bits 1 à 3
+                canal (0–7), bits 4 à 5 vitesse (0–3), bits 6 à 7 mode (0–3).
+                Créer un menu permettant de lire et modifier chaque champ
+                indépendamment.
+              </p>
+              <p>
+                Vérifier qu&#x27;une modification ne change aucun autre champ.
+              </p>
+              <p>Tester toutes les valeurs possibles de chaque champ.</p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-49" data-ex="49" data-level="9">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">49</span>Empaquetage de plusieurs
+                informations
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="49"
+                  aria-label="Exercice 49 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Masques, décalages, champs de bits.
+            </p>
+            <div class="statement">
+              <p>
+                Coder dans un uint32_t un identifiant de capteur sur 10 bits, un
+                état sur 3 bits, une mesure entière non signée sur 16 bits et
+                trois indicateurs booléens.
+              </p>
+              <p>
+                Définir précisément les positions. Écrire les fonctions
+                d&#x27;encodage et de décodage, puis vérifier leur réciprocité.
+              </p>
+              <p>
+                Comparer avec une structure à champs de bits et expliquer
+                pourquoi sa disposition mémoire n&#x27;est pas un format
+                d&#x27;échange portable.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-50" data-ex="50" data-level="9">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">50</span>Détection de
+                l&#x27;endianness
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="50"
+                  aria-label="Exercice 50 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> unsigned char, représentation
+              mémoire.
+            </p>
+            <div class="statement">
+              <p>
+                Observer les quatre octets d&#x27;un uint32_t initialisé à
+                0x12345678, dans leur ordre d&#x27;adresses croissantes.
+                Identifier l&#x27;ordre des octets de la machine ou signaler un
+                ordre différent. Écrire des fonctions de sérialisation et
+                désérialisation d&#x27;un uint32_t en ordre big endian,
+                indépendantes de la machine.
+              </p>
+              <p>Vérifier les octets produits.</p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-51" data-ex="51" data-level="9">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">51</span>Exploration de la
+                représentation des flottants
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="51"
+                  aria-label="Exercice 51 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> float.h, IEEE 754, memcpy.
+            </p>
+            <div class="statement">
+              <p>
+                Afficher les octets de plusieurs float : 0, -0, 1, -2,5, une
+                valeur très petite et une grande valeur.
+              </p>
+              <p>
+                Vérifier les caractéristiques de la représentation avant
+                d&#x27;interpréter le format IEEE 754 binary32 ; si elles ne
+                correspondent pas, signaler que le décodage n&#x27;est pas pris
+                en charge. Extraire signe, exposant et fraction sans violation
+                d&#x27;aliasing.
+              </p>
+              <p>
+                Comparer les résultats à la valeur affichée et étudier les cas
+                zéro, subnormal, infini et NaN.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-52" data-ex="52" data-level="9">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">52</span>Calcul d&#x27;un bit de
+                parité
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="52"
+                  aria-label="Exercice 52 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Opérations bit à bit, octets.
+            </p>
+            <div class="statement">
+              <p>
+                Calculer le bit de parité paire et impaire d&#x27;une donnée de
+                sept bits, puis construire un octet contenant donnée et parité.
+              </p>
+              <p>
+                Vérifier un octet reçu. Simuler l&#x27;inversion d&#x27;un puis
+                de deux bits et relever les erreurs détectées ou non.
+              </p>
+              <p>Ne pas utiliser de bibliothèque de calcul de parité.</p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-53" data-ex="53" data-level="9">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">53</span>Calcul d&#x27;un CRC
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="53"
+                  aria-label="Exercice 53 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Arithmétique binaire, polynômes.
+            </p>
+            <div class="statement">
+              <p>
+                Implémenter CRC-8/SMBUS (polynôme 0x07, initialisation 0, sans
+                réflexion, XOR final 0). Calculer le CRC d&#x27;un tableau
+                d&#x27;octets et vérifier que la chaîne ASCII 123456789 donne
+                0xF4.
+              </p>
+              <p>
+                Ajouter une vérification de trame et simuler plusieurs
+                corruptions.
+              </p>
+              <p>
+                Comparer avec la parité de l&#x27;exercice précédent, sans
+                supposer que toutes les erreurs sont détectées.
+              </p>
+            </div>
+          </article>
+        </section>
+        <section
+          class="level"
+          id="niveau-10"
+          style="--accent: #28784d"
+          data-level-section="10"
+        >
+          <header class="level-head">
+            <div>
+              <div class="eyebrow">CHAPITRE 10 · EX. 54–62</div>
+              <h2>Compréhension approfondie de la mémoire</h2>
+            </div>
+            <span class="level-count" id="level-count-10">0/9</span>
+          </header>
+          <article class="exercise" id="ex-54" data-ex="54" data-level="10">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">54</span>Exploration des adresses
+                mémoire
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="54"
+                  aria-label="Exercice 54 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Pile, tas, mémoire statique, %p.
+            </p>
+            <div class="statement">
+              <p>
+                Déclarer des variables globales, statiques, automatiques et des
+                objets alloués dynamiquement.
+              </p>
+              <p>
+                Afficher leurs adresses et tailles, y compris dans deux appels
+                imbriqués. Observer plusieurs exécutions. Décrire ce qui est
+                constaté sur cette machine sans déduire une disposition imposée
+                par le langage C. Ne jamais déréférencer un pointeur après la
+                fin de vie de son objet.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-55" data-ex="55" data-level="10">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">55</span>Durée de vie et
+                visibilité des variables
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="55"
+                  aria-label="Exercice 55 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> static, extern, portée, liaison.
+            </p>
+            <div class="statement">
+              <p>
+                Construire un programme composé de trois fichiers C et d&#x27;un
+                en-tête. Mettre en évidence une variable locale recréée à chaque
+                appel, une locale statique conservant sa valeur, une globale
+                partagée et une globale privée à un fichier.
+              </p>
+              <p>
+                Vérifier les effets de plusieurs appels et expliquer les
+                différences entre portée, durée de vie et liaison. Isoler les
+                éventuels essais de compilation volontairement invalides.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-56" data-ex="56" data-level="10">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">56</span>Taille et disposition des
+                structures
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="56"
+                  aria-label="Exercice 56 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> sizeof, offsetof, _Alignof.
+            </p>
+            <div class="statement">
+              <p>
+                Définir plusieurs structures contenant char, uint32_t, double et
+                pointeurs, dans des ordres différents.
+              </p>
+              <p>
+                Afficher la taille, l&#x27;alignement et le décalage de chaque
+                membre. Représenter les octets de remplissage sans leur
+                attribuer une valeur définie.
+              </p>
+              <p>Comparer les tailles mesurées aux tailles de chaque champ.</p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-57" data-ex="57" data-level="10">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">57</span>Optimisation de
+                l&#x27;organisation d&#x27;une structure
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="57"
+                  aria-label="Exercice 57 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Alignement, padding, tableaux.
+            </p>
+            <div class="statement">
+              <p>
+                Concevoir une structure de mesure comportant un identifiant,
+                deux booléens, un double et un horodatage uint64_t. Proposer
+                plusieurs ordres de déclaration et comparer leurs tailles pour
+                un tableau de 10 000 mesures. Préserver les types et les
+                données.
+              </p>
+              <p>
+                Ne pas imposer de structure packed ; justifier le compromis
+                retenu et distinguer format mémoire et format de stockage.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-58" data-ex="58" data-level="10">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">58</span>Réimplémentation de
+                memcpy et memmove
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="58"
+                  aria-label="Exercice 58 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> void *, unsigned char *, size_t.
+            </p>
+            <div class="statement">
+              <p>
+                Écrire deux fonctions de copie de n octets, l&#x27;une réservée
+                aux zones disjointes, l&#x27;autre acceptant leur chevauchement.
+              </p>
+              <p>
+                Tester les copies vers la gauche, vers la droite, sur la même
+                zone et de taille nulle. Éviter les comparaisons relationnelles
+                de pointeurs vers des objets distincts ; si nécessaire, utiliser
+                un stockage temporaire et expliciter son coût et ses échecs.
+              </p>
+              <p>
+                Comparer le résultat à memcpy et memmove uniquement dans les
+                tests.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-59" data-ex="59" data-level="10">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">59</span>Réimplémentation de
+                memset et memcmp
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="59"
+                  aria-label="Exercice 59 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Pointeurs génériques, octets.
+            </p>
+            <div class="statement">
+              <p>
+                Écrire une fonction remplissant n octets par une valeur
+                convertie en unsigned char, puis une fonction comparant
+                lexicographiquement deux zones de n octets. La comparaison doit
+                renvoyer un résultat négatif, nul ou positif selon le premier
+                octet différent.
+              </p>
+              <p>
+                Tester des octets supérieurs à 127, des zones égales et des
+                tailles nulles.
+              </p>
+              <p>
+                Ne pas utiliser les fonctions standard correspondantes dans
+                l&#x27;implémentation.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-60" data-ex="60" data-level="10">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">60</span>Gestion d&#x27;un
+                ensemble d&#x27;objets préalloués
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="60"
+                  aria-label="Exercice 60 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Memory pool, tableaux, structures.
+            </p>
+            <div class="statement">
+              <p>
+                Créer un ensemble fixe de 32 objets représentant des mesures.
+                Fournir des fonctions pour réserver et restituer un emplacement,
+                connaître le nombre de places disponibles et détecter une
+                restitution invalide ou répétée. Aucun malloc après
+                l&#x27;initialisation.
+              </p>
+              <p>
+                Vérifier la réutilisation des emplacements et le comportement
+                lorsque le pool est plein.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-61" data-ex="61" data-level="10">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">61</span>Création d&#x27;un
+                allocateur mémoire simplifié
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="61"
+                  aria-label="Exercice 61 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Blocs libres, alignement,
+              pointeurs.
+            </p>
+            <div class="statement">
+              <p>
+                Gérer une arène de 1024 octets en proposant une réservation de
+                blocs de taille variable et une libération. Commencer par des
+                blocs alignés destinés à des données d&#x27;octets, avec
+                métadonnées séparées ; ajouter le découpage et la fusion de
+                blocs libres voisins. Rejeter les demandes trop grandes, les
+                doubles libérations et les adresses inconnues.
+              </p>
+              <p>Afficher l&#x27;état des blocs après chaque opération.</p>
+              <p>Ne pas prétendre remplacer malloc pour tous les types C.</p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-62" data-ex="62" data-level="10">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">62</span>Simulation de la
+                fragmentation mémoire
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="62"
+                  aria-label="Exercice 62 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Allocation, statistiques,
+              fragmentation.
+            </p>
+            <div class="statement">
+              <p>
+                Réutiliser l&#x27;allocateur précédent. Exécuter des scénarios
+                reproductibles d&#x27;allocations et de libérations de tailles
+                différentes.
+              </p>
+              <p>
+                Mesurer la mémoire libre totale, le plus grand bloc libre et le
+                nombre de blocs libres.
+              </p>
+              <p>
+                Comparer deux politiques de sélection des blocs et mettre en
+                évidence une demande refusée malgré une quantité totale
+                suffisante.
+              </p>
+              <p>Vérifier l&#x27;intégrité des blocs encore occupés.</p>
+            </div>
+          </article>
+        </section>
+        <section
+          class="level"
+          id="niveau-11"
+          style="--accent: #7652a0"
+          data-level-section="11"
+        >
+          <header class="level-head">
+            <div>
+              <div class="eyebrow">CHAPITRE 11 · EX. 63–71</div>
+              <h2>Mécanismes avancés du langage C</h2>
+            </div>
+            <span class="level-count" id="level-count-11">0/9</span>
+          </header>
+          <article class="exercise" id="ex-63" data-ex="63" data-level="11">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">63</span>Gestion de plusieurs
+                types de données
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="63"
+                  aria-label="Exercice 63 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech"><strong>Technologie :</strong> union, enum.</p>
+            <div class="statement">
+              <p>
+                Définir un type représentant une mesure entière, flottante ou
+                textuelle à taille fixe. Utiliser une union pour le stockage et
+                une énumération pour identifier la nature de la mesure.
+                Permettre la saisie et l&#x27;affichage d&#x27;un tableau de
+                mesures hétérogènes. N&#x27;accéder qu&#x27;au membre
+                correspondant au type enregistré.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-64" data-ex="64" data-level="11">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">64</span>Création d&#x27;un type
+                de données polymorphe
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="64"
+                  aria-label="Exercice 64 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Union discriminée, allocation,
+              copie.
+            </p>
+            <div class="statement">
+              <p>
+                Étendre l&#x27;exercice précédent à une valeur pouvant contenir
+                un entier, un réel ou une chaîne allouée dynamiquement. Fournir
+                des opérations de création, copie indépendante, comparaison
+                (avec règle documentée entre types différents) et destruction.
+              </p>
+              <p>
+                Tester les changements de type et les échecs d&#x27;allocation.
+                Aucun partage involontaire de mémoire entre copies.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-65" data-ex="65" data-level="11">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">65</span>Création d&#x27;une
+                bibliothèque configurable
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="65"
+                  aria-label="Exercice 65 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Préprocesseur, macros, compilation
+              conditionnelle.
+            </p>
+            <div class="statement">
+              <p>
+                Créer une bibliothèque de journalisation dont le niveau de
+                messages et l&#x27;activation des traces sont configurables à la
+                compilation.
+              </p>
+              <p>
+                Prévoir au moins trois niveaux et deux configurations de
+                construction. Les arguments d&#x27;une trace désactivée ne
+                doivent pas être évalués.
+              </p>
+              <p>
+                Tester les macros avec des expressions à effets de bord et
+                documenter les options de compilation.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-66" data-ex="66" data-level="11">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">66</span>Fonction à nombre
+                variable d&#x27;arguments
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="66"
+                  aria-label="Exercice 66 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> stdarg.h, promotions.
+            </p>
+            <div class="statement">
+              <p>
+                Écrire des fonctions calculant la somme et le maximum d&#x27;un
+                nombre variable d&#x27;entiers, le nombre d&#x27;arguments étant
+                fourni explicitement.
+              </p>
+              <p>Réaliser une variante pour les réels.</p>
+              <p>Définir le comportement pour zéro argument.</p>
+              <p>
+                Tester les promotions usuelles et expliquer les contraintes
+                imposées à l&#x27;appelant, sans appeler va_arg avec un type
+                incompatible.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-67" data-ex="67" data-level="11">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">67</span>Réalisation d&#x27;un
+                printf simplifié
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="67"
+                  aria-label="Exercice 67 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> stdarg.h, chaînes, sorties.
+            </p>
+            <div class="statement">
+              <p>
+                Écrire une fonction de formatage prenant en charge %d, %u, %x,
+                %c, %s et %%. Retourner le nombre de caractères écrits ou
+                signaler une erreur. Gérer les entiers négatifs extrêmes, les
+                formats incomplets et les conversions inconnues selon une règle
+                documentée.
+              </p>
+              <p>
+                Ne pas utiliser printf ou sprintf pour effectuer les conversions
+                ; les utiliser seulement dans les tests de comparaison.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-68" data-ex="68" data-level="11">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">68</span>Bibliothèque de callbacks
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="68"
+                  aria-label="Exercice 68 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Pointeurs de fonctions, void *.
+            </p>
+            <div class="statement">
+              <p>
+                Créer un gestionnaire d&#x27;événements permettant
+                d&#x27;inscrire et de désinscrire jusqu&#x27;à 16 callbacks
+                associés à des contextes utilisateur. Déclencher un événement et
+                appeler les fonctions concernées dans un ordre défini. Préciser
+                le comportement lors d&#x27;une inscription en double et
+                interdire ou gérer explicitement les modifications de la liste
+                pendant la notification.
+              </p>
+              <p>Tester les capacités et les erreurs.</p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-69" data-ex="69" data-level="11">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">69</span>Simulation d&#x27;un
+                système de pilotes
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="69"
+                  aria-label="Exercice 69 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Structures de pointeurs de
+              fonctions, interfaces.
+            </p>
+            <div class="statement">
+              <p>
+                Définir une interface commune de pilote de capteur avec
+                initialisation, lecture et fermeture. Implémenter deux capteurs
+                simulés possédant des états distincts et des comportements
+                d&#x27;erreur. Le programme principal doit utiliser
+                exclusivement l&#x27;interface commune.
+              </p>
+              <p>
+                Ajouter un troisième pilote sans modifier la logique de lecture
+                du programme principal.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-70" data-ex="70" data-level="11">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">70</span>Création d&#x27;une
+                machine à états
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="70"
+                  aria-label="Exercice 70 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> enum, automates finis, tables.
+            </p>
+            <div class="statement">
+              <p>
+                Simuler une porte automatique avec états fermée, ouverture,
+                ouverte, fermeture et défaut.
+              </p>
+              <p>
+                Traiter les événements commande, fin de course, obstacle,
+                temporisation et réinitialisation.
+              </p>
+              <p>
+                Définir d&#x27;abord une table de transitions et les actions
+                associées. Implémenter l&#x27;automate, signaler les événements
+                non autorisés et tester une séquence normale et plusieurs
+                défauts. La simulation ne pilote aucun matériel réel.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-71" data-ex="71" data-level="11">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">71</span>Bibliothèque à types
+                opaques
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="71"
+                  aria-label="Exercice 71 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Types incomplets, encapsulation,
+              API.
+            </p>
+            <div class="statement">
+              <p>
+                Reprendre une structure de file ou de liste et masquer sa
+                représentation dans le fichier d&#x27;implémentation. Le client
+                ne doit accéder aux données que par les fonctions déclarées dans
+                l&#x27;en-tête. Fournir création, manipulation, consultation et
+                destruction. Compiler un client indépendant et modifier la
+                représentation interne sans modifier son code source.
+              </p>
+            </div>
+          </article>
+        </section>
+        <section
+          class="level"
+          id="niveau-12"
+          style="--accent: #a34f30"
+          data-level-section="12"
+        >
+          <header class="level-head">
+            <div>
+              <div class="eyebrow">CHAPITRE 12 · EX. 72–79</div>
+              <h2>Qualité, robustesse et débogage</h2>
+            </div>
+            <span class="level-count" id="level-count-12">0/8</span>
+          </header>
+          <article class="exercise" id="ex-72" data-ex="72" data-level="12">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">72</span>Diagnostic d&#x27;un
+                programme défectueux
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="72"
+                  aria-label="Exercice 72 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> GDB, points d&#x27;arrêt, pile
+              d&#x27;appels.
+            </p>
+            <div class="statement">
+              <p>
+                Créer une copie de travail d&#x27;un ancien programme de liste
+                ou de tri et y introduire séparément un défaut de logique et un
+                accès mémoire invalide. Compiler avec les informations de
+                débogage. Reproduire chaque défaut, examiner les variables et la
+                pile d&#x27;appels avec GDB, identifier sa cause et le corriger.
+                Conserver un court rapport de diagnostic et un test de
+                non-régression.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-73" data-ex="73" data-level="12">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">73</span>Recherche de fuites
+                mémoire
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="73"
+                  aria-label="Exercice 73 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Valgrind, malloc, free.
+            </p>
+            <div class="statement">
+              <p>
+                Reprendre la gestion dynamique d&#x27;une classe. Dans une copie
+                réservée aux tests, provoquer une fuite par oubli de libération,
+                puis une autre par perte de la dernière référence. Utiliser
+                Memcheck pour identifier les allocations concernées. Corriger le
+                programme et vérifier les chemins normaux, les annulations et
+                les erreurs de saisie.
+              </p>
+              <p>
+                Ne pas distribuer les variantes défectueuses comme versions
+                finales.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-74" data-ex="74" data-level="12">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">74</span>Détection des accès
+                mémoire invalides
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="74"
+                  aria-label="Exercice 74 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech"><strong>Technologie :</strong> AddressSanitizer.</p>
+            <div class="statement">
+              <p>
+                Préparer des tests isolés reproduisant un dépassement de
+                tableau, un use-after-free et une double libération dans des
+                programmes de démonstration. Compiler avec AddressSanitizer et
+                interpréter chaque rapport. Corriger les trois défauts et
+                appliquer ensuite l&#x27;outil à une bibliothèque personnelle du
+                volume I. Chaque test fautif doit s&#x27;exécuter dans un
+                processus distinct.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-75" data-ex="75" data-level="12">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">75</span>Détection des
+                comportements indéfinis
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="75"
+                  aria-label="Exercice 75 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> UndefinedBehaviorSanitizer, types.
+            </p>
+            <div class="statement">
+              <p>
+                Créer de petits programmes de test isolés contenant un
+                débordement signé, un décalage invalide et un accès par pointeur
+                mal aligné. Observer les diagnostics d&#x27;UBSan, puis réécrire
+                les opérations correctement. Examiner également
+                l&#x27;expression a[i++] = b[i++] sans l&#x27;exécuter :
+                expliquer pourquoi les avertissements du compilateur et les
+                sanitizers sont complémentaires.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-76" data-ex="76" data-level="12">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">76</span>Bibliothèque de tests
+                unitaires
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="76"
+                  aria-label="Exercice 76 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> assert, fonctions, cas limites.
+            </p>
+            <div class="statement">
+              <p>
+                Écrire un mini-cadre de tests capable d&#x27;exécuter plusieurs
+                fonctions de test, compter les réussites et échecs et retourner
+                un code de sortie significatif.
+              </p>
+              <p>
+                Tester les fonctions d&#x27;échange, de tri et de listes déjà
+                développées.
+              </p>
+              <p>
+                Prévoir les cas vides, les doublons, les bornes et les erreurs
+                d&#x27;arguments prévues par les interfaces. Un échec ne doit
+                pas empêcher les tests suivants de s&#x27;exécuter.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-77" data-ex="77" data-level="12">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">77</span>Génération automatique de
+                données de test
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="77"
+                  aria-label="Exercice 77 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> Pseudo-aléatoire, invariants,
+              reproductibilité.
+            </p>
+            <div class="statement">
+              <p>
+                Générer des tableaux d&#x27;entiers et des séquences
+                d&#x27;opérations sur une liste avec une graine reproductible.
+              </p>
+              <p>
+                Vérifier les propriétés attendues : ordre après tri,
+                conservation des éléments, cohérence de la taille et absence de
+                cycle.
+              </p>
+              <p>
+                Comparer le résultat avec une implémentation de référence
+                simple. En cas d&#x27;échec, enregistrer la graine et les
+                données permettant de reproduire le défaut.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-78" data-ex="78" data-level="12">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">78</span>Mesure des performances
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="78"
+                  aria-label="Exercice 78 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> clock_gettime, profilage, jeux de
+              données.
+            </p>
+            <div class="statement">
+              <p>
+                Comparer deux algorithmes de tri et deux méthodes de recherche
+                sur des données de tailles variées. Séparer la génération des
+                données et les affichages du temps mesuré. Répéter les essais,
+                publier la médiane et une indication de dispersion. Identifier
+                les fonctions les plus coûteuses avec un outil de profilage
+                disponible sous Linux.
+              </p>
+              <p>
+                Vérifier que les résultats des algorithmes restent identiques.
+              </p>
+            </div>
+          </article>
+          <article class="exercise" id="ex-79" data-ex="79" data-level="12">
+            <div class="exercise-head">
+              <h3>
+                <span class="exercise-number">79</span>Influence des
+                optimisations GCC
+              </h3>
+              <label class="done"
+                ><input
+                  type="checkbox"
+                  data-id="79"
+                  aria-label="Exercice 79 terminé"
+                />
+                Terminé</label
+              >
+            </div>
+            <p class="tech">
+              <strong>Technologie :</strong> GCC, assembleur, -O0, -O2, -Os.
+            </p>
+            <div class="statement">
+              <p>
+                Compiler un même programme numérique et un parcours de tableau
+                avec les trois niveaux d&#x27;optimisation. Examiner le code
+                assembleur et les tailles d&#x27;exécutables ; mesurer les
+                performances en veillant à ce que le résultat calculé soit
+                observable.
+              </p>
+              <p>
+                Comparer les transformations, sans déduire de règle universelle
+                à partir d&#x27;une seule machine. Confirmer l&#x27;absence de
+                comportement indéfini connu dans les programmes testés.
+              </p>
+            </div>
+          </article>
+        </section>
+        <footer class="footer">
+          <span>Parcours C · Prolongement pédagogique · 2026</span
+          ><a class="backtop" href="#haut">Retour en haut ↑</a>
+        </footer>
+      </main>
+    </div>
+    <script>
+      "use strict";
+      const KEY = "c-brest-2026-volume ii-v1";
+      const checks = [...document.querySelectorAll("input[data-id]")];
+      const cards = [...document.querySelectorAll(".exercise")];
+      const sections = [...document.querySelectorAll(".level")];
+      let done = new Set();
+      function storageWarning() {
+        document.getElementById("storage-info").textContent =
+          "Stockage local indisponible : suivi valable pour cette ouverture uniquement.";
+      }
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY) || "[]");
+        if (Array.isArray(saved))
+          done = new Set(
+            saved.filter(
+              (n) =>
+                Number.isInteger(n) &&
+                checks.some((c) => Number(c.dataset.id) === n),
+            ),
+          );
+      } catch (e) {
+        storageWarning();
+      }
+      function save() {
+        try {
+          localStorage.setItem(KEY, JSON.stringify([...done]));
+        } catch (e) {
+          storageWarning();
+        }
+      }
+      const search = document.getElementById("search"),
+        filter = document.getElementById("filter");
+      function normalize(t) {
+        return t
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+      }
+      function applyFilter() {
+        const q = normalize(search.value.trim());
+        let count = 0;
+        cards.forEach((c) => {
+          const d = done.has(Number(c.dataset.ex));
+          const matches =
+            normalize(c.textContent).includes(q) &&
+            (filter.value === "all" || (filter.value === "done" ? d : !d));
+          c.hidden = !matches;
+          if (matches) count++;
+        });
+        sections.forEach(
+          (s) =>
+            (s.hidden = ![...s.querySelectorAll(".exercise")].some(
+              (c) => !c.hidden,
+            )),
+        );
+        document.getElementById("empty").hidden = count !== 0;
+      }
+      function update() {
+        checks.forEach((c) => {
+          c.checked = done.has(Number(c.dataset.id));
+          c.closest("article").classList.toggle("is-done", c.checked);
+        });
+        document.getElementById("progress-text").textContent =
+          done.size + " / 36";
+        document.getElementById("progress-fill").style.width =
+          (done.size / 36) * 100 + "%";
+        document
+          .getElementById("progress-track")
+          .setAttribute("aria-valuenow", done.size);
+        sections.forEach((s) => {
+          const list = [...s.querySelectorAll(".exercise")];
+          const txt =
+            list.filter((c) => done.has(Number(c.dataset.ex))).length +
+            "/" +
+            list.length;
+          document.getElementById(
+            "level-count-" + s.dataset.levelSection,
+          ).textContent = txt;
+          document.getElementById(
+            "nav-count-" + s.dataset.levelSection,
+          ).textContent = txt;
+        });
+        applyFilter();
+      }
+      checks.forEach((c) =>
+        c.addEventListener("change", () => {
+          const id = Number(c.dataset.id);
+          if (c.checked) done.add(id);
+          else done.delete(id);
+          save();
+          update();
+        }),
+      );
+      search.addEventListener("input", applyFilter);
+      filter.addEventListener("change", applyFilter);
+      document.getElementById("resume").addEventListener("click", () => {
+        search.value = "";
+        filter.value = "all";
+        applyFilter();
+        const next = cards.find((c) => !done.has(Number(c.dataset.ex)));
+        if (next) {
+          next.scrollIntoView({ block: "start" });
+          next.querySelector("input").focus({ preventScroll: true });
+        } else alert("Les 36 exercices sont terminés !");
+      });
+      document.getElementById("reset").addEventListener("click", () => {
+        if (confirm("Effacer les marques de progression de ce cahier ?")) {
+          done.clear();
+          save();
+          update();
+        }
+      });
+      document
+        .getElementById("print")
+        .addEventListener("click", () => window.print());
+      document.querySelectorAll("nav a").forEach((a) =>
+        a.addEventListener("click", () => {
+          if (document.querySelector(a.getAttribute("href")).hidden) {
+            search.value = "";
+            filter.value = "all";
+            applyFilter();
+          }
+        }),
+      );
+      update();
+    </script>
+  </body>
+</html>

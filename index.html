@@ -1,3 +1,575 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Parcours C — Sommaire général</title><style>
-:root{color-scheme:light;--ink:#172a38;--muted:#506372;--line:#dce4e9;--paper:#fff;--bg:#edf2f5;--blue:#17445c}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1rem}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button,select{cursor:pointer}a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d68a24;outline-offset:3px}.hero{background:linear-gradient(115deg,#112f43,#20566d);color:white;padding:2.6rem max(1.25rem,calc((100vw - 1300px)/2));border-bottom:5px solid #56b5bc}.hero .eyebrow{color:#b4dce4}.eyebrow{font-size:.73rem;font-weight:750;letter-spacing:.11em}.hero h1{font-size:clamp(2rem,4vw,3rem);line-height:1.13;margin:.5rem 0}.hero p{margin:.5rem 0;color:#e3edf2}.hero .meta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.3rem}.meta span{font-size:.85rem;border:1px solid #ffffff50;border-radius:5px;padding:.25rem .65rem}.layout{max-width:1340px;margin:auto;padding:1.5rem 1.25rem 3rem;display:grid;grid-template-columns:270px minmax(0,1fr);gap:1.4rem;align-items:start}aside{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;background:white;border:1px solid var(--line);border-radius:10px;padding:1rem}aside h2{font-size:1rem;margin:0 0 .8rem}nav{display:grid;gap:.35rem}nav a{display:flex;align-items:flex-start;gap:.65rem;text-decoration:none;padding:.55rem;border-radius:5px;font-size:.86rem;line-height:1.35;border-left:3px solid var(--accent)}nav a:hover{background:#edf3f6}.navnum{font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}nav small{display:block;color:var(--muted);font-size:.72rem;margin-top:.2rem}.progress-box{margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}.progress-title{display:flex;align-items:baseline;justify-content:space-between;font-size:.9rem}.progress-title strong{font-size:1.4rem;font-variant-numeric:tabular-nums}.track{background:#e2e8ec;height:9px;overflow:hidden;border-radius:10px;margin:.45rem 0}.fill{height:100%;width:0;background:#28784d;transition:width .2s}.subtle{font-size:.78rem;color:var(--muted);margin:.35rem 0}.tools{background:white;border:1px solid var(--line);border-radius:9px;padding:1rem;margin-bottom:1.2rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}.tools input[type=search]{flex:1 1 200px;min-width:0}.tools input,.tools select,.tools button,.backtop{border:1px solid #c5d2da;border-radius:5px;background:white;color:var(--ink);padding:.5rem .7rem;font-size:.87rem}.tools button:hover,.backtop:hover{background:#e8f0f3}.tools .primary{background:var(--blue);color:white;border-color:var(--blue)}.intro{padding:1rem 1.2rem;background:#fff;border:1px solid var(--line);border-radius:9px;margin-bottom:1.2rem}.intro p{margin:.2rem 0}.level{margin-bottom:1.6rem;scroll-margin-top:1rem}.level-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--accent);color:white;padding:1rem 1.2rem;border-radius:8px 8px 0 0}.level-head h2{font-size:1.27rem;margin:.1rem 0;line-height:1.3}.level-head .eyebrow{opacity:.9}.level-count{font-size:.9rem;white-space:nowrap;font-weight:700;border:1px solid #ffffff70;border-radius:5px;padding:.2rem .55rem}.exercise{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-top:0;padding:1.1rem 1.3rem;scroll-margin-top:1rem}.exercise:last-child{border-radius:0 0 8px 8px}.exercise-head{display:flex;justify-content:space-between;gap:.75rem;align-items:flex-start}.exercise h3{display:flex;align-items:baseline;gap:.6rem;font-size:1.08rem;line-height:1.4;margin:0}.exercise-number{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:800;font-size:1.25rem}.done{display:flex;align-items:center;gap:.3rem;white-space:nowrap;color:var(--muted);font-size:.8rem;cursor:pointer}.done input{accent-color:#28784d;width:17px;height:17px;cursor:pointer}.tech{color:var(--accent);font-size:.86rem;margin:.4rem 0 .8rem;font-weight:500}.statement p{margin:.42rem 0}.exercise.is-done{background:#f4faf6}.exercise.is-done .done{color:#28784d;font-weight:650}[hidden]{display:none!important}.empty{padding:1.5rem;background:white;border-radius:8px}.footer{border-top:1px solid var(--line);padding:1rem 0;color:var(--muted);font-size:.82rem;display:flex;justify-content:space-between;gap:1rem;align-items:center}.backtop{text-decoration:none;white-space:nowrap}.visually-hidden{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}noscript{display:block;background:#fff2cb;padding:1rem;margin-bottom:1rem}@media(max-width:850px){.layout{grid-template-columns:1fr;padding:1rem}aside{position:static;max-height:none}nav{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:2rem 1rem}}@media(max-width:480px){nav{grid-template-columns:1fr}.exercise{padding:1rem}.exercise-head{flex-wrap:wrap}.level-head{padding:.8rem}.footer{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fill{transition:none}}@page{size:A4;margin:14mm}@media print{body{background:white;color:black;font-size:10pt;line-height:1.4}.hero{background:white!important;color:#172a38;padding:0 0 8mm;border-bottom:2px solid #17445c}.hero h1{font-size:23pt}.hero p,.hero .eyebrow{color:#344c5b}.meta span{border-color:#aab8bf}.layout{display:block;max-width:none;padding:0}aside,.tools,.done,.level-count,.footer,.empty,noscript{display:none!important}.intro{border:0;padding:5mm 0;margin:0}.level{margin:0 0 5mm;break-before:page}.level:first-of-type{break-before:auto}.level-head{background:white!important;color:var(--accent);border-bottom:2px solid var(--accent);padding:3mm 0;break-after:avoid}.exercise{border:0;border-bottom:1px solid #dce4e9;border-left:2px solid var(--accent);padding:3mm 4mm;break-inside:avoid;background:white!important}.exercise h3{font-size:11pt}.tech{font-size:9pt;margin:1mm 0 2mm}.statement p{margin:1mm 0}.exercise[hidden],.level[hidden]{display:block!important}}
- .catalogue{max-width:950px;margin:2rem auto;padding:0 1rem}.book{display:block;background:white;border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:8px;margin:1rem 0;padding:1.3rem 1.6rem;text-decoration:none}.book:hover{background:#f8fbfc}.book h2{color:var(--accent);margin:.3rem 0;font-size:1.35rem}.book p{margin:.35rem 0}.book strong{color:var(--accent)} </style></head><body><header class="hero"><div class="eyebrow">PARCOURS PERSONNEL · ÉDITION 2026</div><h1>Langage C — Parcours complet</h1><p>Des fondamentaux à l’algorithmique avancée</p><div class="meta"><span>138 exercices</span><span>18 chapitres / niveaux</span><span>5 projets</span><span>Hors ligne</span></div></header><main class="catalogue"><div class="intro"><p>Le volume I reprend les archives de formation AFPA Brest 2004–2005. Les volumes II et III et les projets constituent des extensions pédagogiques, sans corrigés.</p><p>Ouvrir chaque cahier dans le navigateur. Les marques de progression sont enregistrées séparément dans chaque cahier lorsque le stockage local est disponible.</p></div><a class="book" style="--accent:#28784d" href="Volume_I_Introduction.html"><div class="eyebrow">I</div><h2>Introduction d’inspiration AFPA</h2><p>43 exercices · 01 à 43 · Fondamentaux, pointeurs, structures, listes, modularité.</p><strong>Ouvrir le cahier →</strong></a><a class="book" style="--accent:#176b87" href="Volume_II_C_approfondi.html"><div class="eyebrow">II</div><h2>Maîtrise approfondie du C</h2><p>36 exercices · 44 à 79 · Bits, mémoire, mécanismes avancés, robustesse.</p><strong>Ouvrir le cahier →</strong></a><a class="book" style="--accent:#7652a0" href="Volume_III_Algorithmique.html"><div class="eyebrow">III</div><h2>Informatique fondamentale et algorithmique</h2><p>59 exercices · 80 à 138 · Tris, piles, files, arbres, hachage, graphes, optimisation.</p><strong>Ouvrir le cahier →</strong></a><a class="book" style="--accent:#a34f30" href="Projets_de_synthese.html"><div class="eyebrow">SYNTHÈSE</div><h2>Cinq projets de synthèse</h2><p>Base de données, compression, interpréteur, émulateur 8 bits, ordonnanceur.</p><strong>Ouvrir le cahier →</strong></a><div class="intro"><p><strong>Suite envisagée (non rédigée ici) :</strong> volume IV, programmation système approfondie ; volume V, informatique industrielle et embarquée.</p></div></main></body></html>
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Parcours C — Sommaire général</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #172a38;
+        --muted: #506372;
+        --line: #dce4e9;
+        --paper: #fff;
+        --bg: #edf2f5;
+        --blue: #17445c;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 1rem;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.6 system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button,
+      select {
+        cursor: pointer;
+      }
+      a {
+        color: inherit;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #d68a24;
+        outline-offset: 3px;
+      }
+      .hero {
+        background: linear-gradient(115deg, #112f43, #20566d);
+        color: white;
+        padding: 2.6rem max(1.25rem, calc((100vw - 1300px) / 2));
+        border-bottom: 5px solid #56b5bc;
+      }
+      .hero .eyebrow {
+        color: #b4dce4;
+      }
+      .eyebrow {
+        font-size: 0.73rem;
+        font-weight: 750;
+        letter-spacing: 0.11em;
+      }
+      .hero h1 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        line-height: 1.13;
+        margin: 0.5rem 0;
+      }
+      .hero p {
+        margin: 0.5rem 0;
+        color: #e3edf2;
+      }
+      .hero .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: 1.3rem;
+      }
+      .meta span {
+        font-size: 0.85rem;
+        border: 1px solid #ffffff50;
+        border-radius: 5px;
+        padding: 0.25rem 0.65rem;
+      }
+      .layout {
+        max-width: 1340px;
+        margin: auto;
+        padding: 1.5rem 1.25rem 3rem;
+        display: grid;
+        grid-template-columns: 270px minmax(0, 1fr);
+        gap: 1.4rem;
+        align-items: start;
+      }
+      aside {
+        position: sticky;
+        top: 1rem;
+        max-height: calc(100vh - 2rem);
+        overflow: auto;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 1rem;
+      }
+      aside h2 {
+        font-size: 1rem;
+        margin: 0 0 0.8rem;
+      }
+      nav {
+        display: grid;
+        gap: 0.35rem;
+      }
+      nav a {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.65rem;
+        text-decoration: none;
+        padding: 0.55rem;
+        border-radius: 5px;
+        font-size: 0.86rem;
+        line-height: 1.35;
+        border-left: 3px solid var(--accent);
+      }
+      nav a:hover {
+        background: #edf3f6;
+      }
+      .navnum {
+        font-weight: 800;
+        color: var(--accent);
+        font-variant-numeric: tabular-nums;
+      }
+      nav small {
+        display: block;
+        color: var(--muted);
+        font-size: 0.72rem;
+        margin-top: 0.2rem;
+      }
+      .progress-box {
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--line);
+      }
+      .progress-title {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        font-size: 0.9rem;
+      }
+      .progress-title strong {
+        font-size: 1.4rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .track {
+        background: #e2e8ec;
+        height: 9px;
+        overflow: hidden;
+        border-radius: 10px;
+        margin: 0.45rem 0;
+      }
+      .fill {
+        height: 100%;
+        width: 0;
+        background: #28784d;
+        transition: width 0.2s;
+      }
+      .subtle {
+        font-size: 0.78rem;
+        color: var(--muted);
+        margin: 0.35rem 0;
+      }
+      .tools {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 1rem;
+        margin-bottom: 1.2rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        align-items: center;
+      }
+      .tools input[type="search"] {
+        flex: 1 1 200px;
+        min-width: 0;
+      }
+      .tools input,
+      .tools select,
+      .tools button,
+      .backtop {
+        border: 1px solid #c5d2da;
+        border-radius: 5px;
+        background: white;
+        color: var(--ink);
+        padding: 0.5rem 0.7rem;
+        font-size: 0.87rem;
+      }
+      .tools button:hover,
+      .backtop:hover {
+        background: #e8f0f3;
+      }
+      .tools .primary {
+        background: var(--blue);
+        color: white;
+        border-color: var(--blue);
+      }
+      .intro {
+        padding: 1rem 1.2rem;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        margin-bottom: 1.2rem;
+      }
+      .intro p {
+        margin: 0.2rem 0;
+      }
+      .level {
+        margin-bottom: 1.6rem;
+        scroll-margin-top: 1rem;
+      }
+      .level-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        background: var(--accent);
+        color: white;
+        padding: 1rem 1.2rem;
+        border-radius: 8px 8px 0 0;
+      }
+      .level-head h2 {
+        font-size: 1.27rem;
+        margin: 0.1rem 0;
+        line-height: 1.3;
+      }
+      .level-head .eyebrow {
+        opacity: 0.9;
+      }
+      .level-count {
+        font-size: 0.9rem;
+        white-space: nowrap;
+        font-weight: 700;
+        border: 1px solid #ffffff70;
+        border-radius: 5px;
+        padding: 0.2rem 0.55rem;
+      }
+      .exercise {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--accent);
+        border-top: 0;
+        padding: 1.1rem 1.3rem;
+        scroll-margin-top: 1rem;
+      }
+      .exercise:last-child {
+        border-radius: 0 0 8px 8px;
+      }
+      .exercise-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.75rem;
+        align-items: flex-start;
+      }
+      .exercise h3 {
+        display: flex;
+        align-items: baseline;
+        gap: 0.6rem;
+        font-size: 1.08rem;
+        line-height: 1.4;
+        margin: 0;
+      }
+      .exercise-number {
+        font-variant-numeric: tabular-nums;
+        color: var(--accent);
+        font-weight: 800;
+        font-size: 1.25rem;
+      }
+      .done {
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+        white-space: nowrap;
+        color: var(--muted);
+        font-size: 0.8rem;
+        cursor: pointer;
+      }
+      .done input {
+        accent-color: #28784d;
+        width: 17px;
+        height: 17px;
+        cursor: pointer;
+      }
+      .tech {
+        color: var(--accent);
+        font-size: 0.86rem;
+        margin: 0.4rem 0 0.8rem;
+        font-weight: 500;
+      }
+      .statement p {
+        margin: 0.42rem 0;
+      }
+      .exercise.is-done {
+        background: #f4faf6;
+      }
+      .exercise.is-done .done {
+        color: #28784d;
+        font-weight: 650;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .empty {
+        padding: 1.5rem;
+        background: white;
+        border-radius: 8px;
+      }
+      .footer {
+        border-top: 1px solid var(--line);
+        padding: 1rem 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        align-items: center;
+      }
+      .backtop {
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .visually-hidden {
+        position: absolute;
+        clip: rect(0, 0, 0, 0);
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+      noscript {
+        display: block;
+        background: #fff2cb;
+        padding: 1rem;
+        margin-bottom: 1rem;
+      }
+      @media (max-width: 850px) {
+        .layout {
+          grid-template-columns: 1fr;
+          padding: 1rem;
+        }
+        aside {
+          position: static;
+          max-height: none;
+        }
+        nav {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .hero {
+          padding: 2rem 1rem;
+        }
+      }
+      @media (max-width: 480px) {
+        nav {
+          grid-template-columns: 1fr;
+        }
+        .exercise {
+          padding: 1rem;
+        }
+        .exercise-head {
+          flex-wrap: wrap;
+        }
+        .level-head {
+          padding: 0.8rem;
+        }
+        .footer {
+          flex-wrap: wrap;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .fill {
+          transition: none;
+        }
+      }
+      @page {
+        size: A4;
+        margin: 14mm;
+      }
+      @media print {
+        body {
+          background: white;
+          color: black;
+          font-size: 10pt;
+          line-height: 1.4;
+        }
+        .hero {
+          background: white !important;
+          color: #172a38;
+          padding: 0 0 8mm;
+          border-bottom: 2px solid #17445c;
+        }
+        .hero h1 {
+          font-size: 23pt;
+        }
+        .hero p,
+        .hero .eyebrow {
+          color: #344c5b;
+        }
+        .meta span {
+          border-color: #aab8bf;
+        }
+        .layout {
+          display: block;
+          max-width: none;
+          padding: 0;
+        }
+        aside,
+        .tools,
+        .done,
+        .level-count,
+        .footer,
+        .empty,
+        noscript {
+          display: none !important;
+        }
+        .intro {
+          border: 0;
+          padding: 5mm 0;
+          margin: 0;
+        }
+        .level {
+          margin: 0 0 5mm;
+          break-before: page;
+        }
+        .level:first-of-type {
+          break-before: auto;
+        }
+        .level-head {
+          background: white !important;
+          color: var(--accent);
+          border-bottom: 2px solid var(--accent);
+          padding: 3mm 0;
+          break-after: avoid;
+        }
+        .exercise {
+          border: 0;
+          border-bottom: 1px solid #dce4e9;
+          border-left: 2px solid var(--accent);
+          padding: 3mm 4mm;
+          break-inside: avoid;
+          background: white !important;
+        }
+        .exercise h3 {
+          font-size: 11pt;
+        }
+        .tech {
+          font-size: 9pt;
+          margin: 1mm 0 2mm;
+        }
+        .statement p {
+          margin: 1mm 0;
+        }
+        .exercise[hidden],
+        .level[hidden] {
+          display: block !important;
+        }
+      }
+      .catalogue {
+        max-width: 950px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      .book {
+        display: block;
+        background: white;
+        border: 1px solid var(--line);
+        border-left: 6px solid var(--accent);
+        border-radius: 8px;
+        margin: 1rem 0;
+        padding: 1.3rem 1.6rem;
+        text-decoration: none;
+      }
+      .book:hover {
+        background: #f8fbfc;
+      }
+      .book h2 {
+        color: var(--accent);
+        margin: 0.3rem 0;
+        font-size: 1.35rem;
+      }
+      .book p {
+        margin: 0.35rem 0;
+      }
+      .book strong {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="eyebrow">PARCOURS PERSONNEL · ÉDITION 2026</div>
+      <h1>Langage C — Parcours complet</h1>
+      <p>Des fondamentaux à l’algorithmique avancée</p>
+      <div class="meta">
+        <span>138 exercices</span><span>18 chapitres / niveaux</span
+        ><span>5 projets</span><span>Hors ligne</span>
+      </div>
+    </header>
+    <main class="catalogue">
+      <div class="intro">
+        <p>
+          Le volume I reprend les archives de formation AFPA Brest 2004–2005.
+          Les volumes II et III et les projets constituent des extensions
+          pédagogiques, sans corrigés.
+        </p>
+        <p>
+          Ouvrir chaque cahier dans le navigateur. Les marques de progression
+          sont enregistrées séparément dans chaque cahier lorsque le stockage
+          local est disponible.
+        </p>
+      </div>
+      <a
+        class="book"
+        style="--accent: #28784d"
+        href="Volume_I_Introduction.html"
+        ><div class="eyebrow">I</div>
+        <h2>Introduction d’inspiration AFPA</h2>
+        <p>
+          43 exercices · 01 à 43 · Fondamentaux, pointeurs, structures, listes,
+          modularité.
+        </p>
+        <strong>Ouvrir le cahier →</strong></a
+      ><a
+        class="book"
+        style="--accent: #176b87"
+        href="Volume_II_C_approfondi.html"
+        ><div class="eyebrow">II</div>
+        <h2>Maîtrise approfondie du C</h2>
+        <p>
+          36 exercices · 44 à 79 · Bits, mémoire, mécanismes avancés,
+          robustesse.
+        </p>
+        <strong>Ouvrir le cahier →</strong></a
+      ><a
+        class="book"
+        style="--accent: #7652a0"
+        href="Volume_III_Algorithmique.html"
+        ><div class="eyebrow">III</div>
+        <h2>Informatique fondamentale et algorithmique</h2>
+        <p>
+          59 exercices · 80 à 138 · Tris, piles, files, arbres, hachage,
+          graphes, optimisation.
+        </p>
+        <strong>Ouvrir le cahier →</strong></a
+      ><a class="book" style="--accent: #a34f30" href="Projets_de_synthese.html"
+        ><div class="eyebrow">SYNTHÈSE</div>
+        <h2>Cinq projets de synthèse</h2>
+        <p>
+          Base de données, compression, interpréteur, émulateur 8 bits,
+          ordonnanceur.
+        </p>
+        <strong>Ouvrir le cahier →</strong></a
+      >
+      <div class="intro">
+        <p>
+          <strong>Suite envisagée (non rédigée ici) :</strong> volume IV,
+          programmation système approfondie ; volume V, informatique
+          industrielle et embarquée.
+        </p>
+      </div>
+    </main>
+  </body>
+</html>
